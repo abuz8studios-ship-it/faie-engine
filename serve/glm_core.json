@@ -4,7 +4,7 @@
   "--glm-pack",
   "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\pack",
   "--max-context",
-  "32768",
+  "131072",
   "--expert-cache",
   "auto",
   "--prefill",
@@ -48,6 +48,7 @@
   }
  },
  "env": {
-  "MAYA_GLM_PCIE_SHARE": "0.10"
+  "MAYA_GLM_PCIE_SHARE": "0.10",
+  "MAYA_GLM_RAM_GB": "75"
  }
 }
