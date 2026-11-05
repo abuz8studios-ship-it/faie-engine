@@ -1,0 +1,42 @@
+# FAIE HANDOFF (Ahmad's order of 2026-11-03: finish the engine and the brain)
+Numbers here come only from FAIE's own harness output. Where there is none, it says so. Private. Never post.
+
+## 1. Accounting: what FAIE's OWN code gained since 2026-11-01 (file by file)
+OUTBOX (`E:\ABU\agent-orders\*\OUTBOX`): no file newer than Oct 23. Nothing was filed there since Nov 1.
+Own code (`reference/` is Maya source and excluded; `bench/runs` and `routes/*.log` are logs):
+
+| file | date | what it is | harness output |
+|---|---|---|---|
+| `engine/glm/faie_glm2.cu` (77 KB) + `faie_glm2.exe` | Nov 1 06:13 | stage 1 of FAIE-GLM on FN's skeleton: mHC/Sinkhorn, router, norms, absorbed MLA on GPU; experts all on the CPU lane; ctx <= 2051 | NONE on disk (no tok/s, no gate verdict) |
+| `engine/glm/faie_core.cuh` | Nov 1 03:38 | FN tiled GEMV, split-K, PDL copied by line range, Q3_K added | none |
+| `engine/glm/glm_cpu.cpp/.h` | Nov 1 06:13 | CPU expert lane, job block with release/acquire counters | none (older `cpu_expert.exe` gate, Nov 1 01:04: 46 GB/s, 86 ms/token of experts) |
+| `compare_dumps.py`, `probe_layer0.py`, `llama_chain.py`, `gate_chains.py`, `gate_chains_ref.json` | Nov 1 | per-layer dump comparison vs v0, llama chain | dumps `_g2_L00-44.npy` exist; no pass/fail recorded |
+| `route_counts.bin`, `route_seed_v0.bin`, `corpus_route.txt`, `glm_tok.py`, `gpu_window.ps1`, `bench_A/B.txt` | Nov 1 | route stats, prompts, GPU-window script | prompts only, no results |
+| `serve/packs/glm/faie_glm.cu`, `route_profile.py/.json`, `cpu_expert.cpp`, `glm_prefetch.py` | Nov 1 00:57-01:32 | FAIE-GLM v0 (1.5 tok/s, single GPU), route profile (91-94% hits at 30-40% capacity) | `GLM_REPORT_2026-11-01.md` |
+| `serve/serve_glm.ps1`, `serve/fn_backends.glmfast.json` | Nov 1 | switch GLM carrier llama.cpp -> Maya | Maya's numbers: NOT FAIE progress |
+| Nov 2-3 | | logs and `flashnext/bench_ctx*` only (FN context sweep 181/166/159/145 tok/s at 0.5K/4K/8K/16K) | FN, not GLM |
+
+Verdict: since Nov 1 FAIE's own GLM engine went from v0 (1.5 tok/s) to a built stage-1 binary with NO recorded result.
+The GLM served on :8310 is Maya on :8312 (the cards hold 25 and 31 GB for it right now). That is not FAIE progress.
+
+## 2. Engine: GLM on :8310 on FAIE's path: NOT run this session
+Blocked on Ahmad's call: running `faie_glm2.exe` needs both cards empty, so Maya (served GLM, owned by the watchdog) must stop for a
+test window (`engine/glm/gpu_window.ps1` stops it and relaunches it). First gate: `faie_glm2.exe <ids> 8` against the v0 chain
+`13041 220 16 198 16 13 154822 54445 8607`, twice. Target 13.6 tok/s honest served. Stage 1 has every expert on the CPU lane, so it
+likely lands below that; stage 2 (VRAM expert slots) and stage 3 (second GPU) are unwritten. 16-lane continuous batching does not exist
+in the engine (single stream); it needs a design, not a flag. The climb to 30 stays a labelled decomposition until stage 1 has a number.
+
+## 3. Flagship V4.1: study note done, nothing built
+`research/v41/V41_RESIDENCY_STUDY_2026-11-03.md`. Master 475.24 GiB measured: experts 275.7, Engram 189.1, dense 10.5.
+At EXL3 2.9 bpw VRAM+RAM hold ~74% of experts; Engram lives on NVMe (~48 random reads/token, prefetchable). Bound ~6 tok/s with
+uniform routing, ~22 tok/s if routing is skewed (assumption, unmeasured). Next gates: architecture module, V4.1 route profile, quantize.
+
+## 4. Brain, AHMAD-1 gate status
+No brain file changed since Nov 1. Champion record conflict: the order says `soup_90_10` v4 (0.9529, 4K) stands, but
+`02_PROJECTS/AHMAD-1/HANDOFF-2026-10-17.md` says `soup_80_20` (gate 0.9647) is champion and soup_90_10 tied the old champion at 0.9529.
+Both are trained at 4K context. By the 2.5-point rule the bar is 0.9779 if soup_90_10 stands; no candidate on file exceeds 0.9647.
+Brain work does not touch engine code.
+
+## Asked of Ahmad
+1. OK to stop Maya on :8312 for a GPU test window (gpu_window.ps1 relaunches it)?
+2. Which brain stands: soup_90_10 (order) or soup_80_20 (handoff of Oct 17)?

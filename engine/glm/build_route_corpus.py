@@ -11,7 +11,7 @@ import sys
 from glm_tok import chat_ids
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-QURAN = r"E:\ABU\FAIE2\research\quran\data\qurancom_imlaei_full.json"
+QURAN = r"E:\ABU\FAIE2\docs\research\quran\data\qurancom_imlaei_full.json"
 
 PROMPTS = [
     "Summarize the causes of the 2008 financial crisis in five bullet points.",
