@@ -1,0 +1,53 @@
+{
+ "exe": "E:\\ABU\\FAIE2\\engine\\core\\build\\maya.exe",
+ "args": [
+  "--glm-pack",
+  "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\pack",
+  "--max-context",
+  "32768",
+  "--expert-cache",
+  "auto",
+  "--prefill",
+  "auto",
+  "--kv-streaming",
+  "on",
+  "--expert-profile",
+  "E:\\ABU\\FAIE2\\engine\\core\\data\\expert-profile-glm.bin"
+ ],
+ "cwd": "E:\\ABU\\FAIE2\\engine\\core",
+ "tokenizer": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\pack\\tokenizer",
+ "model_name": "glm-5.3-flash",
+ "gpu": [
+  0,
+  1
+ ],
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "reasoning_effort": "max",
+ "lib_dirs": [
+  "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin",
+  "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin\\x64"
+ ],
+ "port": 8080,
+ "log": "E:\\ABU\\FAIE2\\engine\\core\\maya-uncensored-q3_k_m.log",
+ "installer": {
+  "models_dir": "E:\\ABU\\FAIE2\\reference\\Maya-data\\models",
+  "quant": "Uncensored-Q3_K_M",
+  "gguf": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00001-of-00004.gguf",
+  "gguf_dir": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed",
+  "draft": "mtp",
+  "written": "2026-11-01 02:58",
+  "tuned_on": {
+   "driver": "610.88",
+   "pci": "00000000:01:00.0,00000000:03:00.0",
+   "p2p": {
+    "0-1": "GNS"
+   }
+  }
+ },
+ "env": {
+  "MAYA_GLM_PCIE_SHARE": "0.10"
+ }
+}

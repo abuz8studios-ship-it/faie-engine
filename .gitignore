@@ -35,3 +35,6 @@ flashnext/bf/
 serve/logs/
 bench/runs/
 *.tokenizer.json
+engine/core/third_party/llama.cpp/
+engine/core/third_party/wheels/
+engine/core/build/

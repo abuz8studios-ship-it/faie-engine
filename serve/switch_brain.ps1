@@ -1,7 +1,8 @@
 # One command to choose what the two GPUs run. Rollback is the same command with the other name.
 #   switch_brain.ps1 -To flashnext   Flash-Next on both GPUs; 27B unloaded
 #   switch_brain.ps1 -To 27b         27B on GPU1, Flash-Next one-card on GPU0 (the 11-03 layout)
-param([Parameter(Mandatory)] [ValidateSet('flashnext', '27b')] [string] $To, [int] $Ctx = 262144)
+#   switch_brain.ps1 -To glm         GLM on both GPUs from engine\core, 32K context
+param([Parameter(Mandatory)] [ValidateSet('flashnext', '27b', 'glm')] [string] $To, [int] $Ctx = 262144)
 $ErrorActionPreference = 'Stop'
 $serve = $PSScriptRoot
 $logs = Join-Path $serve 'logs'
@@ -36,9 +37,15 @@ function Set-FrontDefault($backend) {
 Remove-Item (Join-Path $logs 'brain_faie2.expect_up'), (Join-Path $logs 'brain_sparse.expect_up') -ErrorAction SilentlyContinue
 Stop-Port 8311 '*fn_server.py*'
 Stop-Port 8300 '*faie2_server.py*'
+& (Join-Path $serve 'serve_glm.ps1') -Stop | ForEach-Object { Write-SwitchLog $_ }
 Start-Sleep 5
 Write-SwitchLog "cards empty: $((nvidia-smi --query-gpu=index,memory.used --format=csv,noheader) -join ' | ')"
-if ($To -eq 'flashnext') {
+if ($To -eq 'glm') {
+    'core' | Set-Content (Join-Path $logs 'glm_engine')
+    & (Join-Path $serve 'serve_glm.ps1') -Port 8312 | ForEach-Object { Write-SwitchLog $_ }
+    Set-FrontDefault 'glm'
+    & $py 'E:\ABU\FAIE2\learning\point_agents.py' 'glm-5.3-flash' 32768 | ForEach-Object { Write-SwitchLog $_ }
+} elseif ($To -eq 'flashnext') {
     'two' | Set-Content (Join-Path $logs 'sparse_mode')
     & (Join-Path $serve 'serve_sparse.ps1') -Ctx $Ctx | ForEach-Object { Write-SwitchLog $_ }
     if (-not (Wait-Healthy 8311 420)) { throw 'Flash-Next did not become healthy; see serve\logs\sparse_server.err.log' }

@@ -54,7 +54,7 @@ if ($Stop) { Remove-Item $expectFile -ErrorAction SilentlyContinue; Stop-Own; re
 $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($listener) {
     $existing = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
-    if ($existing.CommandLine -notmatch 'faie_glm_server\.py') { throw "port $Port belongs to another program" }
+    if ($existing.CommandLine -notmatch 'faie_glm_server\.py|maya\.py') { throw "port $Port belongs to another program" }
     # Adopt the existing FAIE front instead of killing a concurrent starter's process.
     $existing.ProcessId | Set-Content $pidFile
     'up' | Set-Content $expectFile
@@ -66,8 +66,12 @@ foreach ($name in @('glm_server.out.log','glm_server.err.log')) {
     $priorLog = Join-Path $logs $name
     if (Test-Path -LiteralPath $priorLog) { Move-Item -LiteralPath $priorLog -Destination "$priorLog.$stamp" }
 }
-$p = Start-Process -FilePath 'C:\Program Files\Python311\python.exe' `
-    -ArgumentList @((Join-Path $PSScriptRoot 'faie_glm_server.py'), '--port', "$Port") -WorkingDirectory $PSScriptRoot `
+$useCore = (Test-Path $engineFile) -and ((Get-Content $engineFile -Raw).Trim() -eq 'core')
+$glmPy = if ($useCore) { 'E:\ABU\FAIE2eference\project-maya\.venv\Scripts\python.exe' } else { 'C:\Program Files\Python311\python.exe' }
+$glmArgs = if ($useCore) { @('E:\ABU\FAIE2\engine\core\maya.py', '--config', (Join-Path $PSScriptRoot 'glm_core.json'), '--port', "$Port") } else { @((Join-Path $PSScriptRoot 'faie_glm_server.py'), '--port', "$Port") }
+$glmCwd = if ($useCore) { 'E:\ABU\FAIE2\engine\core' } else { $PSScriptRoot }
+$p = Start-Process -FilePath $glmPy `
+    -ArgumentList $glmArgs -WorkingDirectory $glmCwd `
     -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $logs 'glm_server.out.log') -RedirectStandardError (Join-Path $logs 'glm_server.err.log')
 $p.Id | Set-Content $pidFile

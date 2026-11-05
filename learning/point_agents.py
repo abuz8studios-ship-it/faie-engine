@@ -9,15 +9,17 @@ import time
 
 import yaml
 
-MODELS = ("qwen3.8-27b-faie2", "qwen3.8-flash-next-faie2fn")
+MODELS = ("qwen3.8-27b-faie2", "qwen3.8-flash-next-faie2fn", "glm-5.3-flash")
 HERMES = pathlib.Path(r"E:\ABU\HERMES\home\config.yaml")
 CLAW = pathlib.Path(r"C:\Users\wirec\.openclaw-OPC-1\home\openclaw.json")
 STAMP = time.strftime("%Y%m%d_%H%M%S")
 
 
 def swap(text, model):
-    other = MODELS[0] if model == MODELS[1] else MODELS[1]
-    return text.replace(other, model)
+    for other in MODELS:
+        if other != model:
+            text = text.replace(other, model)
+    return text
 
 
 def write(path, old, new):
