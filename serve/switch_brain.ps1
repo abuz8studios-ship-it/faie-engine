@@ -44,7 +44,7 @@ if ($To -eq 'glm') {
     'core' | Set-Content (Join-Path $logs 'glm_engine')
     & (Join-Path $serve 'serve_glm.ps1') -Port 8312 | ForEach-Object { Write-SwitchLog $_ }
     Set-FrontDefault 'glm'
-    & $py 'E:\ABU\FAIE2\learning\point_agents.py' 'glm-5.3-flash' 131072 | ForEach-Object { Write-SwitchLog $_ }
+    & $py 'E:\ABU\FAIE2\learning\point_agents.py' 'glm-5.3-flash' 262144 | ForEach-Object { Write-SwitchLog $_ }
 } elseif ($To -eq 'flashnext') {
     'two' | Set-Content (Join-Path $logs 'sparse_mode')
     & (Join-Path $serve 'serve_sparse.ps1') -Ctx $Ctx | ForEach-Object { Write-SwitchLog $_ }

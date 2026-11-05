@@ -39,10 +39,13 @@ def main():
     h = HERMES.read_bytes().decode("utf-8-sig")
     hn = re.sub(r"(?m)^(\s+context_length: )\d+(\r?)$", rf"\g<1>{ctx}\2", swap(h, model))
     parsed = yaml.safe_load(hn)
-    if parsed["model"]["default"] != model or parsed["providers"]["faie-local"]["context_length"] != ctx:
+    # Hermes's own default may be another brain (e.g. Muse): then only the faie-local provider is ours to change.
+    ours = yaml.safe_load(h)["model"]["default"] in MODELS
+    if (ours and parsed["model"]["default"] != model) or parsed["providers"]["faie-local"]["context_length"] != ctx:
         raise SystemExit("Hermes edit did not land")
     before = yaml.safe_load(h)
-    before["model"]["default"] = model
+    if ours:
+        before["model"]["default"] = model
     before["providers"]["faie-local"] = parsed["providers"]["faie-local"]
     if before != parsed:
         raise SystemExit("Hermes edit changed more than model and context")

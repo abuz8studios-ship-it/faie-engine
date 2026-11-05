@@ -105,6 +105,7 @@ def main():
          "                        hparams.set_limit_image_tokens(min_tok, max_tok);\n"
          "                        hparams.set_warmup_n_tokens(46*46); // avoid OOM on warmup\n"
          "                        get_f32(\"clip.vision.ffn_clamp\", hparams.ffn_clamp, false);\n"
+         "                        if (hparams.ffn_clamp <= 0.0f) get_f32(\"clip.vision.swiglu_clamp\", hparams.ffn_clamp, false);   // FAIE alias glm5v\n"
          "                    } break;\n"
          "                case PROJECTOR_TYPE_GLM4V:\n"
          "                    {\n"
