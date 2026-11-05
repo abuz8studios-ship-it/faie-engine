@@ -2,7 +2,8 @@
 
 One line per change. Date, what changed, proof.
 
-- 2026-11-05: Merge started. Maya tree imported to `engine/core`; `faie.ps1`, `build_all.cmd`, `run glm` added. Build result pending, GLM not tested on the cards.
+- 2026-11-05: Public repos checked from fresh clones: both engines compile, but 25 of 40 and 21 of 27 scripts have hard-coded E: paths and there are no install steps. Nothing changed on them.
+- 2026-11-05: Merge started. Maya tree imported to `engine/core`; `faie.ps1`, `build_all.cmd`, `run glm` added. All five binaries build (GLM, DeepSeek, 27B, Flash-Next; 167 of 167 steps). Not yet tested on the cards.
 - 2026-11-05: Local git and private `faie-engine` on GitHub. Restore point 8e0c83e.
 - 2026-11-04: Flash-Next parked sessions live; decode unchanged, gates bit-identical. Flash-Next back on two GPUs.
 - 2026-11-03: GLM lanes and batched prefill, 11.67 tok/s served. Maya stopped. Multi-brain front door.
