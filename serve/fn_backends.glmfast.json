@@ -1,0 +1,23 @@
+{
+  "default": "glm",
+  "backends": [
+    {
+      "name": "faie2fn",
+      "type": "faie2fn",
+      "enabled": false,
+      "model": "qwen3.8-flash-next-faie2fn",
+      "ctx": 16384,
+      "snapshots": 4,
+      "sampling": "greedy"
+    },
+    {
+      "name": "glm",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8312/v1",
+      "models": {"glm-5.3-flash": "glm-5.3-flash"},
+      "timeout": 900
+    }
+  ]
+}

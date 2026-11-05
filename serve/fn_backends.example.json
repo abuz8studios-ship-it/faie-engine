@@ -1,0 +1,40 @@
+{
+  "default": "faie2fn",
+  "backends": [
+    {
+      "name": "faie2fn",
+      "type": "faie2fn",
+      "enabled": true,
+      "model": "qwen3.8-flash-next-faie2fn",
+      "ctx": 16384,
+      "snapshots": 4,
+      "sampling": "greedy"
+    },
+    {
+      "name": "llamacpp",
+      "type": "openai",
+      "enabled": false,
+      "fallback": true,
+      "base_url": "http://127.0.0.1:8080/v1",
+      "models": {"llamacpp-local": "local"}
+    },
+    {
+      "name": "max",
+      "type": "openai",
+      "enabled": false,
+      "fallback": true,
+      "base_url": "http://127.0.0.1:8000/v1",
+      "models": {"max-local": "Qwen/Qwen3-8B"}
+    },
+    {
+      "name": "openrouter-free",
+      "type": "openai",
+      "enabled": false,
+      "cloud": true,
+      "free_only": true,
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "models": {"openrouter-free": "qwen/qwen3-coder:free"}
+    }
+  ]
+}

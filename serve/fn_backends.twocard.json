@@ -1,0 +1,15 @@
+{
+  "default": "faie2fn",
+  "backends": [
+    {
+      "name": "faie2fn",
+      "type": "faie2fn",
+      "enabled": true,
+      "model": "qwen3.8-flash-next-faie2fn",
+      "ctx": 262144,
+      "snapshots": 2,
+      "sampling": "greedy",
+      "skip_gpucheck": true
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+ "generated": "2026-11-03 12:02",
+ "generator": "serve/brains_scan.py",
+ "roots": [
+  "E:\\ABU\\MODELS\\llm",
+  "G:\\Models"
+ ],
+ "brains": [
+  {
+   "id": "qwen3.5-4b-q4_k_m",
+   "arch": "qwen35",
+   "name": "Qwen3.5-4B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\Qwen3.5-4B",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\Qwen3.5-4B\\Qwen3.5-4B-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 2.74,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 32,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 2560,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 2.74,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (qwen35); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "ternary-bonsai-27b-q2_0",
+   "arch": "qwen35",
+   "name": "Bonsai-27B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\bonsai-27b",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\bonsai-27b\\Ternary-Bonsai-27B-Q2_0.gguf"
+   ],
+   "gb_on_disk": 7.17,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 64,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 7.17,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (qwen35); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "bonsai-27b-ternary-crack-q2_0",
+   "arch": "qwen35",
+   "name": "Bonsai 27b Ternary JANG CRACK Unpacked",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\bonsai-27b-crack",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\bonsai-27b-crack\\Bonsai-27b-Ternary-CRACK-Q2_0.gguf"
+   ],
+   "gb_on_disk": 8.25,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 64,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 8.25,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (qwen35); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "deepseek-v4.1-flash-1017-gsq-rco-iq2_xxs",
+   "arch": "deepseek41",
+   "name": "DeepSeek-V4.1-Flash-1017 GSQ-RCO IQ2_XXS",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq\\DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf",
+    "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq\\DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00002-of-00006.gguf"
+   ],
+   "gb_on_disk": 32.11,
+   "complete": false,
+   "shards": [
+    2,
+    6
+   ],
+   "layers": 40,
+   "experts": 384,
+   "experts_used": 6,
+   "hidden": 5120,
+   "status": "incomplete-download",
+   "backend": null,
+   "budget": {
+    "weights_gb": 32.11,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "gemma-4-e2b-it-q4_k_m",
+   "arch": "gemma4",
+   "name": "Gemma-4-E2B-It",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\gemma-4-E2B",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\gemma-4-E2B\\gemma-4-E2B-it-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 3.11,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 35,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 1536,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 3.11,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "gemma-4-e4b-it-q4_k_m",
+   "arch": "gemma4",
+   "name": "Gemma-4-E4B-It",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\gemma-4-E4B",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\gemma-4-E4B\\gemma-4-E4B-it-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 4.98,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 42,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 2560,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 4.98,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "glm-5.3-flash-uncensored-q3_k_m",
+   "arch": "glm5next",
+   "name": "GLM 5.3 Flash Abliterated",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M\\GLM-5.3-Flash-Uncensored-Q3_K_M-00001-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M\\GLM-5.3-Flash-Uncensored-Q3_K_M-00002-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M\\GLM-5.3-Flash-Uncensored-Q3_K_M-00003-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M\\GLM-5.3-Flash-Uncensored-Q3_K_M-00004-of-00004.gguf"
+   ],
+   "gb_on_disk": 152.73,
+   "complete": true,
+   "shards": [
+    4,
+    4
+   ],
+   "layers": 46,
+   "experts": 288,
+   "experts_used": 8,
+   "hidden": 4096,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 152.73,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (glm5-next); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "glm-5.3-flash",
+   "arch": "glm5-next",
+   "name": "GLM 5.3 Flash Abliterated",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00001-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00002-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00003-of-00004.gguf",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00004-of-00004.gguf"
+   ],
+   "gb_on_disk": 152.73,
+   "complete": true,
+   "shards": [
+    4,
+    4
+   ],
+   "layers": 46,
+   "experts": 288,
+   "experts_used": 8,
+   "hidden": 4096,
+   "status": "served",
+   "backend": "glm",
+   "engine": "faie_glm2.exe --serve (engine/glm/faie_glm2.cu, faie_core.cuh, glm_cpu.cpp)",
+   "server": "serve/faie_glm_server.py",
+   "port": 8312,
+   "launch": "serve/serve_glm.ps1",
+   "budget": {
+    "gpus": 2,
+    "vram_gb_per_gpu": 30.5,
+    "ram_gb_locked": 89.4,
+    "source": "HANDOFF 2: 2303/2307 expert slots 27.5 GB each + dense; 89.4 GB cold experts locked"
+   },
+   "measured": "11.31 tok/s served decode, 23.52 aggregate @16 lanes (HANDOFF 2d)"
+  },
+  {
+   "id": "lfm2.5-2.6b-q4_k_m",
+   "arch": "lfm2",
+   "name": "Ab00687315Bc1298E9D54E9C4B611Dde9867Ccc2",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\lfm2.5-2.6b",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\lfm2.5-2.6b\\LFM2.5-2.6B-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 1.67,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 30,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 2048,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 1.67,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "minimax-video-prompt-enhancer-2.6b-q4_k_m",
+   "arch": "lfm2",
+   "name": "_Hf_Stage",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\minimax-prompt-26b",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\minimax-prompt-26b\\minimax-video-prompt-enhancer-2.6b-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 1.67,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 30,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 2048,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 1.67,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "muse-glimmer-30b-ud-q5_k_l",
+   "arch": "muse-glimmer",
+   "name": "Muse-Glimmer-30B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\muse-glimmer-30b-Q5",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\muse-glimmer-30b-Q5\\Muse-Glimmer-30B-UD-Q5_K_L.gguf"
+   ],
+   "gb_on_disk": 19.77,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 52,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 6656,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 19.77,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "nvidia-nemotron-3.5-lightning-30b-a3b-ud-iq4_nl",
+   "arch": "nemotron_h_moe",
+   "name": "Nvidia-Nemotron-3.5-Lightning-30B-A3B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\nemotron-3.5-lightning-30b",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\nemotron-3.5-lightning-30b\\NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-IQ4_NL.gguf"
+   ],
+   "gb_on_disk": 21.24,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 53,
+   "experts": 128,
+   "experts_used": 6,
+   "hidden": 2688,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 21.24,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "nomic-embed-text-v1.5.f16",
+   "arch": "nomic-bert",
+   "name": "nomic-embed-text-v1.5",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\nomic-embed",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\nomic-embed\\nomic-embed-text-v1.5.f16.gguf"
+   ],
+   "gb_on_disk": 0.27,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 12,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 768,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 0.27,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "ornith-1.5-35b-a3b",
+   "arch": "qwen35moe",
+   "name": "Ornith 1.5 35B A3B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\ornith-1.5-35b-a3b",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\ornith-1.5-35b-a3b\\Ornith-1.5-35B-A3B-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 21.86,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 41,
+   "experts": 256,
+   "experts_used": 8,
+   "hidden": 2048,
+   "status": "planned",
+   "backend": null,
+   "engine": "FN engine family (qwen4exp minus mHC/PLE/indexer); order step 3: small fast brain, then GLM drafter",
+   "budget": {
+    "gpus": 1,
+    "plan": "weights 21.9 GB on one card, or attention on GPU + experts from RAM"
+   }
+  },
+  {
+   "id": "qwen3-1.7b-base",
+   "arch": "qwen3",
+   "name": "qwen3-1.7b-base",
+   "format": "safetensors",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3-1.7b-base",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3-1.7b-base\\config.json",
+    "E:\\ABU\\MODELS\\llm\\qwen3-1.7b-base\\model-00001-of-00002.safetensors",
+    "E:\\ABU\\MODELS\\llm\\qwen3-1.7b-base\\model-00002-of-00002.safetensors"
+   ],
+   "gb_on_disk": 4.06,
+   "complete": true,
+   "shards": [
+    2,
+    2
+   ],
+   "layers": 28,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 2048,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 4.06,
+    "source": "file bytes (not a gate)"
+   }
+  },
+  {
+   "id": "qwen3.6-27b-fable-fus-711-unheretic-nm-dau-neo-max-neo-mtp-q4_k_m",
+   "arch": "qwen35",
+   "name": "Qwen3.6 27B Architect Polaris2 Fable B F451 NM",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.6-27b-fable-fusion",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.6-27b-fable-fusion\\Qwen3.6-27B-Fable-Fus-711-UnHeretic-NM-DAU-NEO-MAX-NEO-MTP-Q4_K_M.gguf"
+   ],
+   "gb_on_disk": 18.5,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 65,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 18.5,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (qwen35); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "huihui-qwen3.8-27b-abliterated-ud-dw-q4_k_s",
+   "arch": "qwen35",
+   "name": "Qwen3.8-27B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_S.gguf"
+   ],
+   "gb_on_disk": 15.62,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 65,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 15.62,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (qwen35); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "qwen3.8-27b-faie2",
+   "arch": "qwen35",
+   "name": "Qwen3.8 27B ABLITERATED BF16",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Qwen3.8-27B-ABLITERATED-Q6_K.gguf"
+   ],
+   "gb_on_disk": 22.43,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 65,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "engine-built",
+   "backend": "faie2",
+   "engine": "engine/faie2.dll (tests/faie2.py)",
+   "server": "serve/faie2_server.py",
+   "port": 8300,
+   "launch": "serve/serve_faie2.ps1 -Gpu N (one card)",
+   "budget": {
+    "gpus": 1,
+    "vram_gb_per_gpu": "weights 22.4 + drafter 2.1 + KV",
+    "source": "file sizes (not a gate)"
+   }
+  },
+  {
+   "id": "dflash-qwen3.8-27b-q8_0",
+   "arch": "dflash",
+   "name": "Qwen3.8-27B",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-dflash",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-dflash\\dflash-Qwen3.8-27B-Q8_0.gguf"
+   ],
+   "gb_on_disk": 2.06,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 5,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 5120,
+   "status": "component",
+   "backend": null,
+   "budget": {
+    "weights_gb": 2.06,
+    "source": "file bytes (not a gate)"
+   },
+   "component_of": "qwen3.8-27b-faie2 (DFlash2 drafter)"
+  },
+  {
+   "id": "qwen3.8-flash-next-faie2fn",
+   "arch": "qwen4exp",
+   "name": "Qwen3.8-Flash-Next GSQ-RCO",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.8-flash-next-abliterated",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-flash-next-abliterated\\IQ3_XXS\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00001-of-00002.gguf",
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-flash-next-abliterated\\IQ3_XXS\\Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00002-of-00002.gguf"
+   ],
+   "gb_on_disk": 76.14,
+   "complete": true,
+   "shards": [
+    2,
+    2
+   ],
+   "layers": 48,
+   "experts": 512,
+   "experts_used": 10,
+   "hidden": 2560,
+   "status": "engine-built",
+   "backend": "faie2fn",
+   "engine": "engine/faie2fn.dll (in-process in a fn_server.py instance)",
+   "server": "serve/fn_server.py",
+   "port": 8311,
+   "launch": "fn_server.py --port 8311 --config fn_backends.onecard.json (one card) or fn_backends.glm.json (two)",
+   "budget": {
+    "gpus": 2,
+    "vram_gb_total": 47.5,
+    "ram_gb_pinned": "n-gram (PLE) table",
+    "one_card": "GPU n + routed experts from pinned RAM (fn_backends.onecard.json)",
+    "source": "SHIPLOG_FN_SERVING_2026-10-27 fn_gpucheck: 47.5 GB + KV + snapshots"
+   },
+   "measured": "161-173 tok/s decode (HANDOFF_HOW_TO_RUN bench_fn gate)"
+  },
+  {
+   "id": "mtp-qwen3.8-flash-next-q8_0",
+   "arch": "qwen4exp",
+   "name": "Qwen3.8-Flash-Next",
+   "format": "gguf",
+   "dir": "E:\\ABU\\MODELS\\llm\\qwen3.8-flash-next-abliterated",
+   "files": [
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-flash-next-abliterated\\MTP\\mtp-Qwen3.8-Flash-Next-Q8_0.gguf"
+   ],
+   "gb_on_disk": 4.14,
+   "complete": true,
+   "shards": [
+    1,
+    null
+   ],
+   "layers": 49,
+   "experts": 512,
+   "experts_used": 10,
+   "hidden": 2560,
+   "status": "component",
+   "backend": null,
+   "budget": {
+    "weights_gb": 4.14,
+    "source": "file bytes (not a gate)"
+   },
+   "component_of": "qwen3.8-flash-next-faie2fn (MTP head)"
+  },
+  {
+   "id": "deepseek-v4.1-flash-1017",
+   "arch": "deepseek_v41",
+   "name": "DeepSeek-V4.1-Flash-1017",
+   "format": "safetensors",
+   "dir": "G:\\Models\\DeepSeek-V4.1-Flash-1017",
+   "files": [
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\config.json",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00001-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00002-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00003-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00004-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00005-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00006-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00007-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00008-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00009-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00010-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00011-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00012-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00013-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00014-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00015-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00016-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00017-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00018-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00019-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00020-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00021-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00022-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00023-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00024-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00025-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00026-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00027-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00028-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00029-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00030-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00031-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00032-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00033-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00034-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00035-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00036-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00037-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00038-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00039-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00040-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00041-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00042-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00043-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00044-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00045-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00046-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00047-of-00048.safetensors",
+    "G:\\Models\\DeepSeek-V4.1-Flash-1017\\model-00048-of-00048.safetensors"
+   ],
+   "gb_on_disk": 510.3,
+   "complete": true,
+   "shards": [
+    48,
+    48
+   ],
+   "layers": 40,
+   "experts": 384,
+   "experts_used": 6,
+   "hidden": 5120,
+   "status": "building",
+   "backend": null,
+   "engine": "engine/ds41/ (tensor map, architecture module, FAIE EXL3-recipe quantizer)",
+   "budget": {
+    "gpus": 2,
+    "plan": "dense ~11 GiB resident + hot experts in VRAM, warm in RAM, cold + Engram on NVMe",
+    "source": "research/v41/V41_RESIDENCY_STUDY_2026-11-03.md (MODEL, not measured)"
+   }
+  },
+  {
+   "id": "glm-5.3-flash-maya-l-iq3_s",
+   "arch": "glm5-next",
+   "name": "GLM-5.3-Flash Maya-L",
+   "format": "gguf",
+   "dir": "G:\\Models\\GLM-5.3-Flash-Maya-L",
+   "files": [
+    "G:\\Models\\GLM-5.3-Flash-Maya-L\\GLM-5.3-Flash-Maya-L-IQ3_S-00001-of-00004.gguf",
+    "G:\\Models\\GLM-5.3-Flash-Maya-L\\GLM-5.3-Flash-Maya-L-IQ3_S-00002-of-00004.gguf",
+    "G:\\Models\\GLM-5.3-Flash-Maya-L\\GLM-5.3-Flash-Maya-L-IQ3_S-00003-of-00004.gguf",
+    "G:\\Models\\GLM-5.3-Flash-Maya-L\\GLM-5.3-Flash-Maya-L-IQ3_S-00004-of-00004.gguf"
+   ],
+   "gb_on_disk": 156.32,
+   "complete": true,
+   "shards": [
+    4,
+    4
+   ],
+   "layers": 46,
+   "experts": 288,
+   "experts_used": 8,
+   "hidden": 4096,
+   "status": "arch-known",
+   "backend": null,
+   "budget": {
+    "weights_gb": 156.32,
+    "source": "file bytes (not a gate)"
+   },
+   "note": "same architecture as a FAIE engine (glm5-next); the engine is wired to one file set (dims/quant types), this file is not gated on it"
+  },
+  {
+   "id": "muse-glimmer-30b-hf",
+   "arch": "muse_glimmer",
+   "name": "muse-glimmer-30b-hf",
+   "format": "safetensors",
+   "dir": "G:\\Models\\muse-glimmer-30b-hf",
+   "files": [
+    "G:\\Models\\muse-glimmer-30b-hf\\config.json",
+    "G:\\Models\\muse-glimmer-30b-hf\\model-00001-of-00002.safetensors"
+   ],
+   "gb_on_disk": 49.95,
+   "complete": true,
+   "shards": [
+    1,
+    1
+   ],
+   "layers": 52,
+   "experts": null,
+   "experts_used": null,
+   "hidden": 6656,
+   "status": "no-engine",
+   "backend": null,
+   "budget": {
+    "weights_gb": 49.95,
+    "source": "file bytes (not a gate)"
+   }
+  }
+ ]
+}

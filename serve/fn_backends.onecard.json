@@ -1,0 +1,16 @@
+{
+  "default": "faie2fn",
+  "backends": [
+    {
+      "name": "faie2fn",
+      "type": "faie2fn",
+      "enabled": true,
+      "model": "qwen3.8-flash-next-faie2fn",
+      "ctx": 16384,
+      "snapshots": 4,
+      "sampling": "greedy",
+      "one_card": 0,
+      "expert_profile": "E:\\ABU\\FAIE2\\flashnext\\gates_20261027\\route_profile_mix10.npy"
+    }
+  ]
+}

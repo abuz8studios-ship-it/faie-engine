@@ -1,0 +1,39 @@
+{
+  "default": "faie2fn",
+  "_doc": "Multi-brain front door (:8310). Every brain is its own FAIE engine process on its own port; :8310 routes by model id. A brain that is not loaded answers 503 brain_not_loaded and is probed again on the next request. Registry of every model: serve/brains.json (serve/brains_scan.py), doc serve/BRAINS.md.",
+  "backends": [
+    {
+      "name": "glm",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8312/v1",
+      "models": {
+        "glm-5.3-flash": "glm-5.3-flash"
+      },
+      "timeout": 900
+    },
+    {
+      "name": "faie2",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8300/v1",
+      "models": {
+        "qwen3.8-27b-faie2": "qwen3.8-27b-faie2"
+      },
+      "timeout": 900
+    },
+    {
+      "name": "faie2fn",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8311/v1",
+      "models": {
+        "qwen3.8-flash-next-faie2fn": "qwen3.8-flash-next-faie2fn"
+      },
+      "timeout": 900
+    }
+  ]
+}

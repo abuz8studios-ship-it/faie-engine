@@ -1,0 +1,1 @@
+{"model":"qwen3.8-flash-next-faie2fn","messages":[{"role":"user","content":"Reply with exactly: ENGINE LIVE"}],"max_tokens":40,"chat_template_kwargs":{"enable_thinking":false}}

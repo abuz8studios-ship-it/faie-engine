@@ -1,0 +1,288 @@
+{
+ "label": "fn",
+ "url": "http://127.0.0.1:8310",
+ "passed": 8,
+ "total": 8,
+ "results": [
+  {
+   "case": "weather",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "get_weather",
+     {
+      "city": "Amman",
+      "unit": "celsius"
+     }
+    ]
+   ],
+   "seconds": 1.27,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 458,
+    "completion_tokens": 101,
+    "total_tokens": 559,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 458,
+    "cached_n": 0,
+    "prompt_ms": 654.3,
+    "prefilled_n": 457,
+    "prompt_per_second": 698.4,
+    "predicted_n": 101,
+    "predicted_ms": 607.2,
+    "predicted_per_second": 166.3
+   },
+   "content": null,
+   "reasoning_chars": 232
+  },
+  {
+   "case": "calc",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "calculator",
+     {
+      "expression": "48213 * 977"
+     }
+    ]
+   ],
+   "seconds": 0.38,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 462,
+    "completion_tokens": 51,
+    "total_tokens": 513,
+    "prompt_tokens_details": {
+     "cached_tokens": 434
+    }
+   },
+   "timings": {
+    "prompt_n": 462,
+    "cached_n": 434,
+    "prompt_ms": 50.5,
+    "prefilled_n": 27,
+    "prompt_per_second": 534.7,
+    "predicted_n": 51,
+    "predicted_ms": 310.1,
+    "predicted_per_second": 164.5
+   },
+   "content": null,
+   "reasoning_chars": 66
+  },
+  {
+   "case": "event_types",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "create_event",
+     {
+      "title": "FAIE2 review",
+      "start": "2026-10-28T14:00:00",
+      "duration_minutes": 45,
+      "attendees": [
+       "ahmad@abuz8.com",
+       "lina@abuz8.com"
+      ]
+     }
+    ]
+   ],
+   "seconds": 1.59,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 491,
+    "completion_tokens": 165,
+    "total_tokens": 656,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 491,
+    "cached_n": 0,
+    "prompt_ms": 563.6,
+    "prefilled_n": 490,
+    "prompt_per_second": 869.5,
+    "predicted_n": 165,
+    "predicted_ms": 999.8,
+    "predicted_per_second": 165.0
+   },
+   "content": null,
+   "reasoning_chars": 203
+  },
+  {
+   "case": "parallel",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "get_weather",
+     {
+      "city": "Amman"
+     }
+    ],
+    [
+     "get_weather",
+     {
+      "city": "Dubai"
+     }
+    ]
+   ],
+   "seconds": 1.08,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 390,
+    "completion_tokens": 103,
+    "total_tokens": 493,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 390,
+    "cached_n": 0,
+    "prompt_ms": 448.3,
+    "prefilled_n": 389,
+    "prompt_per_second": 867.7,
+    "predicted_n": 103,
+    "predicted_ms": 622.9,
+    "predicted_per_second": 165.3
+   },
+   "content": null,
+   "reasoning_chars": 202
+  },
+  {
+   "case": "no_tool",
+   "pass": true,
+   "problems": [],
+   "calls": [],
+   "seconds": 0.21,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 387,
+    "completion_tokens": 26,
+    "total_tokens": 413,
+    "prompt_tokens_details": {
+     "cached_tokens": 370
+    }
+   },
+   "timings": {
+    "prompt_n": 387,
+    "cached_n": 370,
+    "prompt_ms": 36.9,
+    "prefilled_n": 16,
+    "prompt_per_second": 433.6,
+    "predicted_n": 26,
+    "predicted_ms": 162.6,
+    "predicted_per_second": 159.9
+   },
+   "content": "ready",
+   "reasoning_chars": 94
+  },
+  {
+   "case": "arabic",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "get_weather",
+     {
+      "city": "Amman",
+      "unit": "celsius"
+     }
+    ]
+   ],
+   "seconds": 1.18,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 398,
+    "completion_tokens": 121,
+    "total_tokens": 519,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 398,
+    "cached_n": 0,
+    "prompt_ms": 451.1,
+    "prefilled_n": 397,
+    "prompt_per_second": 880.1,
+    "predicted_n": 121,
+    "predicted_ms": 715.8,
+    "predicted_per_second": 169.0
+   },
+   "content": null,
+   "reasoning_chars": 317
+  },
+  {
+   "case": "tool_result",
+   "pass": true,
+   "problems": [],
+   "calls": [],
+   "seconds": 0.96,
+   "finish": "stop",
+   "usage": {
+    "prompt_tokens": 398,
+    "completion_tokens": 84,
+    "total_tokens": 482,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 398,
+    "cached_n": 0,
+    "prompt_ms": 438.0,
+    "prefilled_n": 397,
+    "prompt_per_second": 906.4,
+    "predicted_n": 84,
+    "predicted_ms": 503.0,
+    "predicted_per_second": 167.0
+   },
+   "content": "The weather in Amman is currently **clear** with a temperature of **23°C** (about 73°F). It sounds like a pleasant day! Let me know if you'd like any other details.",
+   "reasoning_chars": 145
+  },
+  {
+   "case": "agent_step",
+   "pass": true,
+   "problems": [],
+   "calls": [
+    [
+     "list_dir",
+     {
+      "path": "E:/proj/src"
+     }
+    ]
+   ],
+   "seconds": 0.74,
+   "finish": "tool_calls",
+   "usage": {
+    "prompt_tokens": 387,
+    "completion_tokens": 48,
+    "total_tokens": 435,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "prompt_n": 387,
+    "cached_n": 0,
+    "prompt_ms": 424.0,
+    "prefilled_n": 386,
+    "prompt_per_second": 910.4,
+    "predicted_n": 48,
+    "predicted_ms": 285.4,
+    "predicted_per_second": 168.2
+   },
+   "content": null,
+   "reasoning_chars": 69
+  }
+ ]
+}
