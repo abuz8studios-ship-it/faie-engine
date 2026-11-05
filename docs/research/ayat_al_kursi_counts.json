@@ -1,0 +1,594 @@
+{
+ "sources": {
+  "ahmad_equals_qurancom_imlaei": true,
+  "uthmani_skeleton_match_qurancom_vs_tanzil": true,
+  "imlaei_skeleton_match_all": true,
+  "waqf_marks": {
+   "qurancom_uthmani": [
+    "jim (stop permissible)",
+    "jim (stop permissible)",
+    "qala (stop preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)"
+   ],
+   "tanzil_uthmani": [
+    "jim (stop permissible)",
+    "jim (stop permissible)",
+    "qala (stop preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)"
+   ],
+   "tanzil_simple": [
+    "jim (stop permissible)",
+    "jim (stop permissible)",
+    "qala (stop preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)"
+   ],
+   "ahmad": [
+    "jim (stop permissible)",
+    "jim (stop permissible)",
+    "qala (stop preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)",
+    "sala (continue preferred)",
+    "jim (stop permissible)"
+   ]
+  }
+ },
+ "word_count": {
+  "space_delimited_tanzil": 50,
+  "qurancom_word_objects": 50
+ },
+ "letter_count": {
+  "L1_imlaei": {
+   "total": 189,
+   "convention": "Tanzil simple-clean text; every base letter counts once; each hamza form (ء أ إ آ ؤ ئ) is one letter; ة and ى are letters; no diacritics, tatweel or pause marks"
+  },
+  "L2_uthmani_rasm": {
+   "total": 184,
+   "convention": "Tanzil Uthmani text; base letters only; alif wasla ٱ counts; superscript (dagger) alif, small waw/ya, hamza written above a tatweel, and all marks do not count"
+  },
+  "L3_uthmani_plus_dagger": {
+   "total": 189,
+   "convention": "L2 plus every superscript (dagger) alif counted as an alif"
+  },
+  "L4_imlaei_geminated": {
+   "total": 200,
+   "convention": "Tanzil simple (vocalized) text; base letters, and a letter carrying shadda counts twice"
+  }
+ },
+ "abjad": {
+  "A1": {
+   "total": 13685,
+   "convention": "Mashriqi abjad on L1 letters; hamza forms count as their seat (ء/أ/إ/آ=1, ؤ=6, ئ=10); ى=10; ة=5 (written ه)"
+  },
+  "A2": {
+   "total": 14080,
+   "convention": "as A1 but ة=400 (counted as ت by pronunciation)"
+  },
+  "A3": {
+   "total": 13671,
+   "convention": "A1 values on the L2 Uthmani rasm (alif wasla=1; dagger alif not counted)"
+  }
+ },
+ "segments_waqf9": [
+  {
+   "n": 1,
+   "label": "Allah - no god but He, the Ever-Living, the Sustainer of all",
+   "words": 7,
+   "text": "الله لا إله إلا هو الحي القيوم",
+   "letters_L1_imlaei": 24,
+   "letters_L2_uthmani_rasm": 24,
+   "letters_L3_uthmani_plus_dagger": 25,
+   "letters_L4_imlaei_geminated": 28,
+   "abjad_A1": 412,
+   "abjad_A2": 412,
+   "abjad_A3": 412
+  },
+  {
+   "n": 2,
+   "label": "Neither drowsiness nor sleep overtakes Him",
+   "words": 5,
+   "text": "لا تأخذه سنة ولا نوم",
+   "letters_L1_imlaei": 16,
+   "letters_L2_uthmani_rasm": 16,
+   "letters_L3_uthmani_plus_dagger": 16,
+   "letters_L4_imlaei_geminated": 16,
+   "abjad_A1": 1985,
+   "abjad_A2": 2380,
+   "abjad_A3": 1985
+  },
+  {
+   "n": 3,
+   "label": "To Him belongs whatever is in the heavens and whatever is on the earth",
+   "words": 7,
+   "text": "له ما في السماوات وما في الأرض",
+   "letters_L1_imlaei": 24,
+   "letters_L2_uthmani_rasm": 22,
+   "letters_L3_uthmani_plus_dagger": 24,
+   "letters_L4_imlaei_geminated": 25,
+   "abjad_A1": 1874,
+   "abjad_A2": 1874,
+   "abjad_A3": 1872
+  },
+  {
+   "n": 4,
+   "label": "Who could intercede with Him except by His permission?",
+   "words": 7,
+   "text": "من ذا الذي يشفع عنده إلا بإذنه",
+   "letters_L1_imlaei": 24,
+   "letters_L2_uthmani_rasm": 24,
+   "letters_L3_uthmani_plus_dagger": 24,
+   "letters_L4_imlaei_geminated": 26,
+   "abjad_A1": 2911,
+   "abjad_A2": 2911,
+   "abjad_A3": 2911
+  },
+  {
+   "n": 5,
+   "label": "He knows what is before them and what is behind them",
+   "words": 6,
+   "text": "يعلم ما بين أيديهم وما خلفهم",
+   "letters_L1_imlaei": 23,
+   "letters_L2_uthmani_rasm": 23,
+   "letters_L3_uthmani_plus_dagger": 23,
+   "letters_L4_imlaei_geminated": 23,
+   "abjad_A1": 1125,
+   "abjad_A2": 1125,
+   "abjad_A3": 1125
+  },
+  {
+   "n": 6,
+   "label": "and they encompass nothing of His knowledge except what He wills",
+   "words": 8,
+   "text": "ولا يحيطون بشيء من علمه إلا بما شاء",
+   "letters_L1_imlaei": 28,
+   "letters_L2_uthmani_rasm": 28,
+   "letters_L3_uthmani_plus_dagger": 28,
+   "letters_L4_imlaei_geminated": 29,
+   "abjad_A1": 1055,
+   "abjad_A2": 1055,
+   "abjad_A3": 1055
+  },
+  {
+   "n": 7,
+   "label": "His Kursi extends over the heavens and the earth",
+   "words": 4,
+   "text": "وسع كرسيه السماوات والأرض",
+   "letters_L1_imlaei": 22,
+   "letters_L2_uthmani_rasm": 20,
+   "letters_L3_uthmani_plus_dagger": 22,
+   "letters_L4_imlaei_geminated": 24,
+   "abjad_A1": 2008,
+   "abjad_A2": 2008,
+   "abjad_A3": 2006
+  },
+  {
+   "n": 8,
+   "label": "and preserving them does not tire Him",
+   "words": 3,
+   "text": "ولا يئوده حفظهما",
+   "letters_L1_imlaei": 14,
+   "letters_L2_uthmani_rasm": 13,
+   "letters_L3_uthmani_plus_dagger": 13,
+   "letters_L4_imlaei_geminated": 14,
+   "abjad_A1": 1106,
+   "abjad_A2": 1106,
+   "abjad_A3": 1096
+  },
+  {
+   "n": 9,
+   "label": "and He is the Most High, the Most Great",
+   "words": 3,
+   "text": "وهو العلي العظيم",
+   "letters_L1_imlaei": 14,
+   "letters_L2_uthmani_rasm": 14,
+   "letters_L3_uthmani_plus_dagger": 14,
+   "letters_L4_imlaei_geminated": 15,
+   "abjad_A1": 1209,
+   "abjad_A2": 1209,
+   "abjad_A3": 1209
+  }
+ ],
+ "segments_waqf9_pause_after": [
+  "jim (stop permissible)",
+  "jim (stop permissible)",
+  "qala (stop preferred)",
+  "jim (stop permissible)",
+  "sala (continue preferred)",
+  "jim (stop permissible)",
+  "sala (continue preferred)",
+  "jim (stop permissible)",
+  "end of verse"
+ ],
+ "sentences_ibn_kathir10": [
+  {
+   "n": 1,
+   "label": "",
+   "words": 5,
+   "text": "الله لا إله إلا هو",
+   "letters_L1_imlaei": 14,
+   "letters_L2_uthmani_rasm": 14,
+   "letters_L3_uthmani_plus_dagger": 15,
+   "letters_L4_imlaei_geminated": 16,
+   "abjad_A1": 176,
+   "abjad_A2": 176,
+   "abjad_A3": 176
+  },
+  {
+   "n": 2,
+   "label": "",
+   "words": 2,
+   "text": "الحي القيوم",
+   "letters_L1_imlaei": 10,
+   "letters_L2_uthmani_rasm": 10,
+   "letters_L3_uthmani_plus_dagger": 10,
+   "letters_L4_imlaei_geminated": 12,
+   "abjad_A1": 236,
+   "abjad_A2": 236,
+   "abjad_A3": 236
+  },
+  {
+   "n": 3,
+   "label": "",
+   "words": 5,
+   "text": "لا تأخذه سنة ولا نوم",
+   "letters_L1_imlaei": 16,
+   "letters_L2_uthmani_rasm": 16,
+   "letters_L3_uthmani_plus_dagger": 16,
+   "letters_L4_imlaei_geminated": 16,
+   "abjad_A1": 1985,
+   "abjad_A2": 2380,
+   "abjad_A3": 1985
+  },
+  {
+   "n": 4,
+   "label": "",
+   "words": 7,
+   "text": "له ما في السماوات وما في الأرض",
+   "letters_L1_imlaei": 24,
+   "letters_L2_uthmani_rasm": 22,
+   "letters_L3_uthmani_plus_dagger": 24,
+   "letters_L4_imlaei_geminated": 25,
+   "abjad_A1": 1874,
+   "abjad_A2": 1874,
+   "abjad_A3": 1872
+  },
+  {
+   "n": 5,
+   "label": "",
+   "words": 7,
+   "text": "من ذا الذي يشفع عنده إلا بإذنه",
+   "letters_L1_imlaei": 24,
+   "letters_L2_uthmani_rasm": 24,
+   "letters_L3_uthmani_plus_dagger": 24,
+   "letters_L4_imlaei_geminated": 26,
+   "abjad_A1": 2911,
+   "abjad_A2": 2911,
+   "abjad_A3": 2911
+  },
+  {
+   "n": 6,
+   "label": "",
+   "words": 6,
+   "text": "يعلم ما بين أيديهم وما خلفهم",
+   "letters_L1_imlaei": 23,
+   "letters_L2_uthmani_rasm": 23,
+   "letters_L3_uthmani_plus_dagger": 23,
+   "letters_L4_imlaei_geminated": 23,
+   "abjad_A1": 1125,
+   "abjad_A2": 1125,
+   "abjad_A3": 1125
+  },
+  {
+   "n": 7,
+   "label": "",
+   "words": 8,
+   "text": "ولا يحيطون بشيء من علمه إلا بما شاء",
+   "letters_L1_imlaei": 28,
+   "letters_L2_uthmani_rasm": 28,
+   "letters_L3_uthmani_plus_dagger": 28,
+   "letters_L4_imlaei_geminated": 29,
+   "abjad_A1": 1055,
+   "abjad_A2": 1055,
+   "abjad_A3": 1055
+  },
+  {
+   "n": 8,
+   "label": "",
+   "words": 4,
+   "text": "وسع كرسيه السماوات والأرض",
+   "letters_L1_imlaei": 22,
+   "letters_L2_uthmani_rasm": 20,
+   "letters_L3_uthmani_plus_dagger": 22,
+   "letters_L4_imlaei_geminated": 24,
+   "abjad_A1": 2008,
+   "abjad_A2": 2008,
+   "abjad_A3": 2006
+  },
+  {
+   "n": 9,
+   "label": "",
+   "words": 3,
+   "text": "ولا يئوده حفظهما",
+   "letters_L1_imlaei": 14,
+   "letters_L2_uthmani_rasm": 13,
+   "letters_L3_uthmani_plus_dagger": 13,
+   "letters_L4_imlaei_geminated": 14,
+   "abjad_A1": 1106,
+   "abjad_A2": 1106,
+   "abjad_A3": 1096
+  },
+  {
+   "n": 10,
+   "label": "",
+   "words": 3,
+   "text": "وهو العلي العظيم",
+   "letters_L1_imlaei": 14,
+   "letters_L2_uthmani_rasm": 14,
+   "letters_L3_uthmani_plus_dagger": 14,
+   "letters_L4_imlaei_geminated": 15,
+   "abjad_A1": 1209,
+   "abjad_A2": 1209,
+   "abjad_A3": 1209
+  }
+ ],
+ "word_midpoint": {
+  "words_25_26": [
+   "إلا",
+   "بإذنه"
+  ],
+  "note": "50 words, so the centre falls between word 25 and word 26"
+ },
+ "letter_midpoint": {
+  "L1_imlaei": {
+   "n": 189,
+   "middle_letters": [
+    "ب"
+   ],
+   "in_words": [
+    "بين"
+   ],
+   "word_numbers": [
+    29
+   ]
+  },
+  "L2_uthmani_rasm": {
+   "n": 184,
+   "middle_letters": [
+    "ا",
+    "ب"
+   ],
+   "in_words": [
+    "بين",
+    "ما"
+   ],
+   "word_numbers": [
+    28,
+    29
+   ]
+  },
+  "L3_uthmani_plus_dagger": {
+   "n": 189,
+   "middle_letters": [
+    "ا"
+   ],
+   "in_words": [
+    "ما"
+   ],
+   "word_numbers": [
+    28
+   ]
+  },
+  "L4_imlaei_geminated": {
+   "n": 200,
+   "middle_letters": [
+    "م",
+    "ا"
+   ],
+   "in_words": [
+    "ما"
+   ],
+   "word_numbers": [
+    28
+   ]
+  }
+ },
+ "qac_segments": 79,
+ "roots": {
+  "tokens_with_root": 28,
+  "distinct": 23,
+  "repeated": {
+   "أله": 2,
+   "سمو": 2,
+   "أرض": 2,
+   "علم": 2,
+   "شيأ": 2
+  },
+  "all": {
+   "أله": 2,
+   "حيي": 1,
+   "قوم": 1,
+   "أخذ": 1,
+   "وسن": 1,
+   "نوم": 1,
+   "سمو": 2,
+   "أرض": 2,
+   "شفع": 1,
+   "عند": 1,
+   "أذن": 1,
+   "علم": 2,
+   "بين": 1,
+   "يدي": 1,
+   "خلف": 1,
+   "حوط": 1,
+   "شيأ": 2,
+   "وسع": 1,
+   "كرس": 1,
+   "أود": 1,
+   "حفظ": 1,
+   "علو": 1,
+   "عظم": 1
+  }
+ },
+ "root_positions": {
+  "علم": [
+   27,
+   37
+  ],
+  "سمو": [
+   16,
+   43
+  ],
+  "أرض": [
+   19,
+   44
+  ],
+  "أله": [
+   1,
+   3
+  ],
+  "شيأ": [
+   35,
+   40
+  ]
+ },
+ "references_to_allah": {
+  "names": {
+   "count": 5,
+   "items": {
+    "1": "الله",
+    "6": "الحي",
+    "7": "القيوم",
+    "49": "العلي",
+    "50": "العظيم"
+   }
+  },
+  "explicit_pronouns_3MS": {
+   "count": 9,
+   "items": {
+    "5": "هو",
+    "9": "تأخذه",
+    "13": "له",
+    "24": "عنده",
+    "26": "بإذنه",
+    "37": "علمه",
+    "42": "كرسيه",
+    "46": "يئوده",
+    "48": "وهو"
+   }
+  },
+  "hidden_subject_pronouns": {
+   "count": 2,
+   "items": {
+    "27": "يعلم",
+    "40": "شاء"
+   }
+  },
+  "implied_agent_of_verbal_noun": {
+   "count": 1,
+   "items": {
+    "47": "حفظهما (His preserving of them)"
+   }
+  },
+  "totals": {
+   "names_plus_explicit_pronouns": 14,
+   "plus_hidden_subjects": 16,
+   "plus_implied_agent": 17
+  },
+  "not_counted": {
+   "3": "إله (the negated generic noun 'god' in la ilaha)"
+  }
+ },
+ "ring_checks": {
+  "1~9 'huwa' + two definite divine names": [
+   true,
+   true
+  ],
+  "2~8 'la' + imperfect verb + object pronoun hu (Allah) + noun subject": [
+   true,
+   true
+  ],
+  "3~7 heavens and earth": [
+   true,
+   true
+  ],
+  "4~6 exception 'illa bi-'": [
+   true,
+   true
+  ],
+  "5 centre: before/behind pair": [
+   true
+  ]
+ },
+ "occurrences": {
+  "لا": 5,
+  "ما": 4,
+  "إلا": 3,
+  "هو": 2,
+  "بما": 1
+ },
+ "alphabet": {
+  "distinct_base_letters_used": 23,
+  "missing_of_28": [
+   "ث",
+   "ج",
+   "ز",
+   "ص",
+   "غ"
+  ]
+ },
+ "letter_frequency_L1_top10": [
+  [
+   "ا",
+   30
+  ],
+  [
+   "ل",
+   25
+  ],
+  [
+   "ي",
+   17
+  ],
+  [
+   "م",
+   17
+  ],
+  [
+   "و",
+   16
+  ],
+  [
+   "ه",
+   14
+  ],
+  [
+   "ن",
+   8
+  ],
+  [
+   "ع",
+   7
+  ],
+  [
+   "إ",
+   5
+  ],
+  [
+   "س",
+   5
+  ]
+ ]
+}

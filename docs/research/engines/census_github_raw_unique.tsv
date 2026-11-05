@@ -1,0 +1,571 @@
+vllm-project/vllm	96346	apache-2.0	2026-11-05	Python	A high-throughput and memory-efficient inference and serving engine for LLMs
+nomic-ai/gpt4all	77342	mit	2025-05-27	C++	GPT4All: Run Local LLMs on Any Device. Open-source and available for commercial use.
+janhq/jan	45463	other	2026-11-05	Rust	Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.
+ray-project/ray	44205	apache-2.0	2026-11-05	Python	Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML wo
+khoj-ai/khoj	37991	agpl-3.0	2026-08-02	Python	Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, d
+gitleaks/gitleaks	30678	mit	2026-10-28	Go	Find secrets with Gitleaks 🔑
+liguodongiot/llm-action	25254	apache-2.0	2026-10-14	HTML	本项目旨在分享大模型相关技术原理以及实战经验（大模型工程化、大模型应用落地）
+modelscope/FunASR	20939	mit	2026-11-04	Python	Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pip
+mlc-ai/web-llm	19355	apache-2.0	2026-11-03	TypeScript	High-performance In-browser LLM Inference Engine 
+meta-llama/llama-cookbook	18583	mit	2026-05-19	Jupyter Notebook	Welcome to the Llama Cookbook! This is your go to guide for Building with Llama: Getting started with Inference, Fine-Tu
+budtmo/docker-android	16089	other	2026-11-05	Python	Android in docker solution with noVNC supported, video recording, mcp server and AI-agent
+NVIDIA/TensorRT-LLM	15012	other	2026-11-05	Python	TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-
+llmware-ai/llmware	14821	apache-2.0	2026-10-01	Python	Unified framework for building enterprise RAG pipelines with small, specialized models
+Orchestra-Research/AI-Research-SKILLs	14270	mit	2026-10-11	TeX	Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your cl
+Lightning-AI/litgpt	13747	apache-2.0	2026-11-01	Python	20+ high-performance LLMs with recipes to pretrain, finetune and deploy at scale.
+halfrost/Halfrost-Field	13252	cc-by-sa-4.0	2026-09-30	Go	✍🏻 Source Code Deep Dives, System Design & Engineering Blogs | Halfrost-Field 冰霜之地：源码解析、系统设计与工程实践笔记 
+bentoml/OpenLLM	12583	apache-2.0	2026-11-02	Python	Run any open-source LLMs, such as DeepSeek and Llama, as OpenAI compatible API endpoint in the cloud.
+LMCache/LMCache	12280	apache-2.0	2026-11-05	Python	LMCache: Supercharge Your LLM with the Fastest KV Cache Layer
+openvinotoolkit/openvino	11113	apache-2.0	2026-11-05	C++	OpenVINO™ is an open source toolkit for optimizing and deploying AI inference
+getumbrel/llama-gpt	10923	mit	2024-04-23	TypeScript	A self-hosted, offline, ChatGPT-like chatbot. Powered by Llama 2. 100% private, with no data leaving your device. New: C
+mistralai/mistral-inference	10823	apache-2.0	2026-06-16	Jupyter Notebook	Official inference library for Mistral models
+skypilot-org/skypilot	10792	apache-2.0	2026-11-05	Python	The AI Compute Platform for frontier teams. SkyPilot turns fragmented AI compute into one AI supercomputer, so frontier 
+FareedKhan-dev/kimi-k3-in-c	10360	apache-2.0	2026-10-02	C	A 2.78-trillion-parameter Kimi K3 running inference on a single CPU in 8.24 GB of RAM. Portable C99: no BLAS, no framewo
+RunanywhereAI/runanywhere-sdks	10333	other	2026-11-05	C++	Production ready toolkit to run AI locally
+OpenRLHF/OpenRLHF	10142	apache-2.0	2026-11-03	Python	An Easy-to-use, Scalable and High-performance Agentic RL Framework based on Ray (PPO & DAPO & REINFORCE++ &  VLM & TIS &
+Tiiny-AI/PowerInfer	9866	mit	2026-05-11	C++	High-speed Large Language Model Serving for Local Deployment
+xorbitsai/inference	9646	apache-2.0	2026-11-04	Python	Swap GPT for any LLM by changing a single line of code. Xinference lets you run open-source, speech, and multimodal mode
+bentoml/BentoML	8935	apache-2.0	2026-11-02	Python	The easiest way to serve AI apps and models - Build Model Inference APIs, Job queues, LLM apps, Multi-model pipelines, a
+reorproject/reor	8536	agpl-3.0	2025-05-13	JavaScript	Private & local AI personal knowledge management app for high entropy people.
+ai-dynamo/dynamo	8441	other	2026-11-05	Rust	A Datacenter Scale Distributed Inference Serving Framework
+InternLM/lmdeploy	8134	apache-2.0	2026-11-03	Python	LMDeploy is a toolkit for compressing, deploying, and serving LLMs.
+flyteorg/flyte	7849	apache-2.0	2026-11-04	Go	Type-safe, distributed orchestration of agents, ML pipelines, and real-time inference on your k8s — in pure Python with 
+algorithmicsuperintelligence/openevolve	7710	apache-2.0	2026-11-02	Python	Open-source implementation of AlphaEvolve
+vllm-project/vllm-omni	7545	apache-2.0	2026-11-05	Python	A framework for efficient model inference with omni-modality models
+bojieli/ai-infra-book	7319	apache-2.0	2026-10-01	Python	《深入理解 AI Infra：量化分析与系统设计》（李博杰 著）开源书稿：从硬件约束和模型架构出发，量化推导 LLM 推理与训练系统设计。含全书正文、PDF、配套计算工具与实验
+drumih/turbo-fieldfare	7222	apache-2.0	2026-10-26	Swift	Gemma 4 26B-A4B inference in ~2 GB of RAM on any M-series MacBook
+katanemo/plano	7110	apache-2.0	2026-10-24	Rust	Plano is an AI-native proxy server and data plane for agentic apps. Smart LLM routing, observability, agent orchestratio
+kvcache-ai/Mooncake	6980	apache-2.0	2026-11-05	C++	Mooncake is the serving platform for Kimi, a leading LLM service provided by Moonshot AI.
+flashinfer-ai/flashinfer	6857	apache-2.0	2026-11-05	Cuda	FlashInfer: Kernel Library for LLM Serving
+vllm-project/semantic-router	6392	apache-2.0	2026-11-05	Go	An open, programmable decision layer for models and compute.
+kserve/kserve	6188	apache-2.0	2026-11-04	Go	Standardized Distributed Generative and Predictive AI Inference Platform for Scalable, Multi-Framework Deployment on Kub
+mostlygeek/llama-swap	6183	mit	2026-11-04	Go	Reliable model swapping for any local AI server. Chosen by thousands of users.  Batteries included. If we don't have it,
+cactus-compute/cactus	6180	other	2026-09-26	C++	Quantization, kernels, runtime and inference engine for mobiles, wearables, smart home and robots. 
+lemonade-sdk/lemonade	6107	apache-2.0	2026-11-05	C++	Lemonade helps users discover and run local AI apps by serving optimized LLMs right from their own GPUs and NPUs. Join o
+Michael-A-Kuykendall/shimmy	6010	apache-2.0	2026-11-01	Rust	⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Sing
+gpustack/gpustack	5971	apache-2.0	2026-11-05	Python	A GPU cluster manager for high-performance AI model serving (vLLM, SGLang) and on-demand SSH-accessible GPU instances.
+OpenBMB/UltraRAG	5738	apache-2.0	2026-11-04	Python	A Low-Code MCP Framework for Building Complex and Innovative RAG Pipelines
+serge-chat/serge	5695	apache-2.0	2025-11-21	Svelte	A web interface for chatting with Alpaca through llama.cpp. Fully dockerized, with an easy to use API.
+skyzh/tiny-llm	5554	apache-2.0	2026-11-04	Python	learn LLM inference system on Apple Silicon for systems engineers: build a tiny vLLM + Qwen
+xlite-dev/Awesome-LLM-Inference	5544	gpl-3.0	2026-10-20	Python	📚A curated list of Awesome LLM/VLM Inference Papers with Codes: Flash-Attention, Paged-Attention, WINT8/4, Parallelism, 
+sgl-project/mini-sglang	5517	mit	2026-05-17	Python	A compact implementation of SGLang, designed to demystify the complexities of modern LLM serving systems.
+beclab/Olares	5344	agpl-3.0	2026-11-05	Go	Open-Source Personal Cloud OS for Always-On Agents
+superduper-io/superduper	5331	apache-2.0	2025-09-01	Python	Superduper: End-to-end framework for building custom AI applications and agents.
+katanaml/sparrow	5232	gpl-3.0	2026-10-29	Python	Structured data extraction, instruction calling and agentic workflows with ML, LLM and Vision LLM
+FellouAI/eko	4960	mit	2026-03-03	TypeScript	Eko (Eko Keeps Operating) - Build Production-ready Agentic Workflow with Natural Language - eko.fellou.ai
+ruvnet/RuVector	4669	mit	2026-11-05	Rust	RuVector provides High Performance, Real-Time decisions and agent memory , Self-Learning Ai, Vector GNN DB built in Rust
+HuaizhengZhang/AI-Infra-from-Zero-to-Hero	4459	mit	2025-07-25		🚀 Awesome System for Machine Learning ⚡️ AI System Papers and Industry Practice. ⚡️ System for Machine Learning, LLM (La
+ahkarami/Deep-Learning-in-Production	4378		2024-11-09		In this repository, I will share some useful notes and references about deploying deep learning-based models in producti
+ModelTC/LightLLM	4354	apache-2.0	2026-11-05	Python	LightLLM is a Python-based LLM (Large Language Model) inference and serving framework, notable for its lightweight desig
+algorithmicsuperintelligence/optillm	4337	apache-2.0	2026-11-02	Python	Optimizing inference proxy for LLMs
+NVIDIA/GenerativeAIExamples	4223	apache-2.0	2026-09-09	Jupyter Notebook	Generative AI reference workflows optimized for accelerated infrastructure and microservice architecture.
+JohnSnowLabs/spark-nlp	4160	apache-2.0	2026-11-04	Scala	State of the Art Natural Language Processing
+raullenchai/Rapid-MLX	4101	other	2026-11-05	Python	Rapid-MLX is an open-source (Apache 2.0) OpenAI- and Anthropic-compatible LLM inference server for Apple Silicon, built 
+FedML-AI/FedML	4071	apache-2.0	2025-10-28	Python	FEDML - The unified and scalable ML library for large-scale distributed training, model serving, and federated learning.
+lemony-ai/cascadeflow	3927	mit	2026-09-25	Python	Cascading runtime for AI agents. Optimize cost, latency, quality, and policy decisions inside the agent loop.
+predibase/lorax	3835	apache-2.0	2026-05-28	Python	Multi-LoRA inference server that scales to 1000s of fine-tuned LLMs
+SciSharp/LLamaSharp	3825	mit	2026-11-04	C#	A C#/.NET library to run LLM (🦙LLaMA/LLaVA) on your local device efficiently.
+hemansnation/AI-Engineer-Headquarters	3779		2026-10-28	Jupyter Notebook	A collection of scientific methods, processes, algorithms, and systems to build stories & models.
+PaddlePaddle/FastDeploy	3724	apache-2.0	2026-09-24	Python	High-performance Inference and Deployment Toolkit for LLMs and VLMs based on PaddlePaddle
+twinnydotdev/twinny	3689	mit	2026-11-03	TypeScript	Open-source AI coding assistant for VS Code. Coding agent, code completion, chat, edits and reviews with local or hosted
+amitshekhariitbhu/ai-engineering-interview-questions	3609	apache-2.0	2026-11-04	Markdown	Your Cheat Sheet for AI Engineering Interview – Questions and Answers.
+zjhellofss/KuiperInfer	3519	mit	2025-06-22	C++	校招、秋招、春招、实习好项目！带你从零实现一个高性能的深度学习推理库，支持大模型 llama2 、Unet、Yolov5、Resnet等模型的推理。Implement a high-performance deep learning inf
+PrismML-Eng/Bonsai-demo	3485	apache-2.0	2026-11-04	Shell	Bonsai Demo
+Josh-XT/AGiXT	3218	mit	2026-07-28	Python	AGiXT is a dynamic AI Agent Automation Platform that seamlessly orchestrates instruction management and complex task exe
+SilasMarvin/lsp-ai	3211	mit	2025-01-07	Rust	LSP-AI is an open-source language server that serves as a backend for AI-powered functionality, designed to assist and e
+neuralmagic/deepsparse	3153	other	2025-06-02	Python	Sparsity-aware deep learning inference runtime for CPUs
+spiceai/spiceai	3127	apache-2.0	2026-11-05	Rust	Add a real-time analytics node to your operational database. Spice is a portable, accelerated SQL query, search, and LLM
+b4rtaz/distributed-llama	3127	mit	2026-11-01	C++	Distributed LLM inference. Connect home devices into a powerful cluster to accelerate LLM inference. More devices means 
+containers/ramalama	3107	mit	2026-11-04	Python	RamaLama is an open-source developer tool that simplifies the local serving of AI models from any source and facilitates
+vllm-project/vllm-ascend	3048	apache-2.0	2026-11-05	Python	Community maintained hardware plugin for vLLM on Huawei Ascend
+rednote-machine-learning/RedKnot	3010	apache-2.0	2026-11-04	Python	Efficient Long-Context LLM Serving with Head-Aware KV Reuse and SegPagedAttention
+thu-pacman/chitu	2998	apache-2.0	2026-11-05	Python	High-performance inference framework for large language models, focusing on efficiency, flexibility, and availability.
+lightseekorg/tokenspeed	2861	mit	2026-11-05	Python	TokenSpeed is a speed-of-light LLM inference engine.
+FasterDecoding/Medusa	2773	apache-2.0	2024-06-25	Jupyter Notebook	Medusa: Simple Framework for Accelerating LLM Generation with Multiple Decoding Heads
+janhq/cortex.cpp	2747	apache-2.0	2025-07-04	C++	Local AI API Platform
+openlake-project/openlake	2704	apache-2.0	2026-11-04	Rust	OpenLake is a high performance storage engine for efficient LLM inference and GPU Training
+youssofal/MTPLX	2674	apache-2.0	2026-10-31	Python	The fastest way to run Qwen 3.8 Flash Next, Qwen 3.8 27B and Ternary Bonsai 2 27B on a Mac: 125 tok/s in OpenCode on an 
+SafeAILab/EAGLE	2570	other	2026-02-20	Python	Official Implementation of EAGLE-1 (ICML'24), EAGLE-2 (EMNLP'24), and EAGLE-3 (NeurIPS'25).
+syv-ai/HyperQwen	2555	apache-2.0	2026-11-03	Python	Serve large Qwen models fast on the GPUs you actually own. Qwen3.8-27B on a single 24 GB card with vLLM: 127 tok/s singl
+Nano-Collective/nanocoder	2553	other	2026-11-04	TypeScript	An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, kee
+hyperjumptech/grule-rule-engine	2536	other	2026-02-10	Go	Rule engine implementation in Golang
+mw00/project-maya	2518	mit	2026-11-04	Cuda	Project Maya - run GLM-5.3-Flash (321B MoE), DeepSeek-V4.1-Flash-1017 (748B MoE) and MiniMax-M3.1-Flash (428B MoE) priva
+tensorchord/envd	2242	apache-2.0	2026-11-02	Go	🏕️ Reproducible development environment for humans and agents
+floneum/kalosm	2235	apache-2.0	2026-10-24	Rust	Instant, controllable, local pre-trained AI models in Rust
+MoonshotAI/MoBA	2198	mit	2025-04-03	Python	MoBA: Mixture of Block Attention for Long-Context LLMs
+intel/intel-extension-for-transformers	2174	apache-2.0	2024-10-08	Python	⚡ Build your chatbot within minutes on your favorite device; offer SOTA compression techniques for LLMs; run LLMs effici
+neuron-core/neuron-ai	2164	mit	2026-11-04	PHP	The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, T
+incoai/splash	2083	apache-2.0	2026-10-31	C++	A local inference engine for Apple silicon, built around the model.
+microsoft/aici	2074	mit	2025-01-22	Rust	AICI: Prompts as (Wasm) Programs
+ovg-project/kvcached	2023	apache-2.0	2026-11-04	Python	Virtualized Elastic KV Cache for Dynamic GPU Sharing and Beyond
+pallavi-shekhar/ai-engineering-interview-questions-company-wise	2011	apache-2.0	2026-11-04	Markdown	Your Cheat Sheet For AI Engineering Interviews at Top AI Companies - Questions and Answers.
+SemiAnalysisAI/InferenceX	1975	apache-2.0	2026-11-05	Python	Open Source AI Accelerator Research Platform Standard / 开源推理研究平台
+siliconflow/onediff	1962	apache-2.0	2025-12-04	Jupyter Notebook	OneDiff: An out-of-the-box acceleration library for diffusion models.
+vllm-project/vllm-metal	1957	apache-2.0	2026-11-04	Python	Community maintained hardware plugin for vLLM on Apple Silicon
+AtomicBot-ai/Atomic-Chat	1937	other	2026-11-04	TypeScript	Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. Joi
+liltom-eth/llama2-webui	1932	mit	2024-03-22	Jupyter Notebook	Run any Llama 2 locally with gradio UI on GPU or CPU from anywhere (Linux/Windows/Mac). Use `llama2-wrapper` as your loc
+alexpinel/Dot	1917	gpl-3.0	2024-12-09	JavaScript	Text-To-Speech, RAG, and LLMs. All local!
+dphnAI/sonar	1901	agpl-3.0	2026-11-03	Python	Large-scale LLM inference engine
+aigrantsindia/aigrantsindia	1847		2025-06-09		The non profit fostering AI in India through credits, grants, resources
+beam-cloud/beta9	1844	agpl-3.0	2026-11-04	Go	Ultrafast serverless GPU inference, sandboxes, and background jobs
+sybil-solutions/local-studio	1840	mit	2026-10-26	TypeScript	Control panel for VLLM, Sglang, llama.cpp, exllamav3
+software-mansion/react-native-executorch	1788	other	2026-11-04	TypeScript	High-performance, privacy-first on-device AI inference library for React Native, powered by PyTorch's ExecuTorch runtime
+datawhalechina/zero-to-sglang	1704		2026-11-03	Python	Official SGLang x Datawhale course on LLM inference: understand inference, build a mini-sglang from scratch, then read t
+mlrun/mlrun	1702	apache-2.0	2026-11-04	Python	MLRun is an open source MLOps platform for quickly building and managing continuous ML applications across their lifecyc
+intel/auto-round	1699	apache-2.0	2026-11-05	Python	PTQ-Level Efficiency, QAT-Level Accuracy | 训练后量化的效率，量化感知训练的精度
+sgl-project/sglang-omni	1691	apache-2.0	2026-11-05	Python	High Performance Serving Runtime For Interactive Super Intelligence System
+intentee/paddler	1690	apache-2.0	2026-10-30	Rust	Open-source LLM/VLM load balancer and serving platform for self-hosting LLMs (and VLMs) at scale 🏓🦙 Alternative to proje
+nobodywho-ooo/nobodywho	1670	eupl-1.2	2026-11-04	Rust	NobodyWho is an inference engine that lets you run LLMs locally and efficiently on any device.  
+ashhart/TensorFold	1651	apache-2.0	2026-11-05	Zig	LLM Inference Engine for Metal, CUDA and Vulkan.
+StartLuxLabs/StartLux-Decision	1647	apache-2.0	2026-10-23	Python	Open decision models from 0.8B to 27B: a calibrated probability for every option in one pass, and a short thought only w
+waybarrios/vllm-mlx	1646	apache-2.0	2026-11-04	Python	High-performance OpenAI and Anthropic compatible LLM inference server for Apple Silicon. Native MLX, continuous batching
+xLLM-AI/xllm	1616	apache-2.0	2026-11-04	C++	A high-performance inference engine for LLM, VLM, DiT and REC models, optimized for diverse AI accelerators. It is hoste
+nokia-applied-research/AnyJev	1584	apache-2.0	2026-10-21	Python	Turn any LLM into a Jev-style decision model: typed decisions, real probabilities, no training. (continue updating, welc
+jax-ml/scaling-book	1518	mit	2026-10-19	SCSS	Home for "How To Scale Your Model", a short blog-style textbook about scaling LLMs on TPUs
+felladrin/awesome-ai-web-search	1505	cc0-1.0	2026-11-03	HTML	List of software that allows searching the web with the assistance of AI: https://hf.co/spaces/felladrin/awesome-ai-web-
+alexrozanski/LlamaChat	1504	mit	2026-06-17	Swift	Chat with your favourite LLaMA models in a native macOS app
+verl-project/verl-omni	1455	apache-2.0	2026-11-04	Python	Multimodal RL training framework for diffusion & omni models
+benman1/generative_ai_with_langchain	1454	mit	2026-09-26	Jupyter Notebook	Build production-ready LLM applications and advanced agents using Python, LangChain, and LangGraph. This is the companio
+sauravpanda/BrowserAI	1451	mit	2026-07-21	TypeScript	Run local LLMs like llama, deepseek-distill, kokoro and more inside your browser
+jofizcd/Soul-of-Waifu	1444	gpl-3.0	2026-08-28	Python	🌌 Give a soul to your favorite characters. Soul of Waifu is a desktop roleplay & AI companion app featuring Live2D/VRM a
+kitops-ml/kitops	1439	apache-2.0	2026-11-03	Go	An open source DevOps tool from the CNCF for packaging and versioning AI/ML models, datasets, code, and configuration in
+ollaya-dev/ollaya	1437	apache-2.0	2026-11-02	Rust	Jev-compatible API server for open decision models. Ollama for decision models: pull and serve 29 model families (Laya, 
+GradientHQ/parallax	1419	apache-2.0	2026-07-01	Python	Parallax is a distributed model serving framework that lets you build your own AI cluster anywhere
+awaescher/OllamaSharp	1413	mit	2026-11-04	C#	The easiest way to use Ollama in .NET
+RahulSChand/gpu_poor	1402		2024-12-03	JavaScript	Calculate token/s & GPU memory requirement for any LLM.  Supports llama.cpp/ggml/bnb/QLoRA quantization
+alibaba/rtp-llm	1388	apache-2.0	2026-11-05	Python	RTP-LLM: Alibaba's high-performance LLM inference engine for diverse applications.
+ngxson/wllama	1360	mit	2026-11-04	TypeScript	WebAssembly binding for llama.cpp - Enabling on-browser LLM inference
+vercel/modelfusion	1320	mit	2024-07-19	TypeScript	The TypeScript library for building AI applications.
+tjake/Jlama	1310	apache-2.0	2025-10-12	Java	Jlama is a modern LLM inference engine for Java
+logicalclocks/hopsworks	1310	agpl-3.0	2025-02-10	Java	Hopsworks - Data-Intensive AI platform with a Feature Store
+kubeai-project/kubeai	1290	apache-2.0	2026-11-03	Go	AI Inference Operator for Kubernetes. The easiest way to serve ML models in production. Supports VLMs, LLMs, embeddings,
+ModelCloud/GPTQModel	1286	other	2026-11-05	Python	LLM model quantization (compression) toolkit with HW acceleration support for Nvidia, AMD, Intel GPU and Intel/AMD/Apple
+ray-project/ray-llm	1260		2025-03-13		RayLLM - LLMs on Ray (Archived). Read README for more info.
+qualcomm/ai-hub-models	1253	bsd-3-clause	2026-11-05	Python	Qualcomm® AI Hub Models is our collection of state-of-the-art machine learning models optimized for performance (latency
+bricks-cloud/BricksLLM	1232	mit	2025-01-05	Go	🔒 Enterprise-grade API gateway that helps you monitor and impose cost or rate limits per API key. Get fine-grained acces
+Tencent/FeatherCNN	1230		2019-09-24	C++	FeatherCNN is a high performance inference engine for convolutional neural networks.
+basetenlabs/truss	1227	mit	2026-11-05	Python	The simplest way to serve AI/ML models in production
+peonist-ai/halogen-flash-server	1225	other	2026-11-03	Shell	Local inference that behaves like a frontier API: Qwen3.8-Flash-Next on AMD Strix Halo plus small NPU models, over the O
+jmaczan/tiny-vllm	1182	apache-2.0	2026-11-01	C++	Build your own high performance LLM inference engine in C++ and CUDA - a smaller version of vLLM
+eagle-hq/EAGLE-4	1156	other	2026-11-01	Python	Official Inference Code of EAGLE-4
+prometheus-eval/prometheus-eval	1122	apache-2.0	2025-04-25	Python	Evaluate your LLM's response with Prometheus and GPT4 💯
+PaddlePaddle/Paddle.js	1105	apache-2.0	2024-04-03	JavaScript	Paddle.js is a web project for Baidu PaddlePaddle, which is an open source deep learning framework running in the browse
+Dicklesworthstone/swiss_army_llama	1053		2026-11-01	Python	A FastAPI service for semantic text search using precomputed embeddings and advanced similarity measures, with built-in 
+Tencent-Hunyuan/UniRL	1044	other	2026-11-02	Python	UniRL is a Framework for Unified Multimodal Model Reinforcement Learning
+MoonshotAI/checkpoint-engine	1022	mit	2026-10-22	Python	Checkpoint-engine is a simple middleware to update model weights in LLM inference engines
+patchy631/time-to-first-token	1013	apache-2.0	2026-08-14	HTML	A 10-week, 30-minutes-a-day roadmap for LLM inference serving and optimization. vLLM, SGLang, quantization, speculative 
+jjang-ai/mlxstudio	991		2026-11-02		MLX Studio - Easiest way to run LLM's on your Mac. All in one engine.
+jegly/Box	977	other	2026-11-03	Kotlin	The most advanced, fully offline client-side AI suite on Android today.
+efeslab/Nanoflow	976		2026-03-29	Jupyter Notebook	A throughput-oriented high-performance serving framework for LLMs
+openvinotoolkit/model_server	954	apache-2.0	2026-11-04	C++	A scalable inference server for models optimized with OpenVINO™
+zhihu/ZhiLight	906	apache-2.0	2026-03-18	C++	A highly optimized LLM inference acceleration engine for Llama and its variants.
+shubham0204/SmolChat-Android	906	apache-2.0	2026-11-01	Kotlin	Running any GGUF SLMs/LLMs locally, on-device in Android
+mosecorg/mosec	903	apache-2.0	2026-11-02	Python	A high-performance ML model serving framework, offers dynamic batching and CPU/GPU pipelines to fully exploit your compu
+harleyszhang/llm_note	896		2026-08-19	Python	LLM notes, including model inference, transformer model structure, and llm framework code analysis notes.
+th1nhhdk/local_ai_ocr	887	apache-2.0	2026-07-05	Python	An local, offline (after initial setup), portable OCR software that can process images and PDF files, using DeepSeek-OCR
+huggingface/llm-ls	885	apache-2.0	2026-09-23	Rust	LSP server leveraging LLMs for code completion (and more?)
+XHToken/Spark-X2.6	884	apache-2.0	2026-11-04		Spark-x2.6 open model series. Pushing the Limits of Agentic Capabilities in On-Device Models
+dvgodoy/FineTuningLLMs	877	mit	2026-02-28	Jupyter Notebook	Official repository of my book "A Hands-On Guide to Fine-Tuning LLMs with PyTorch and Hugging Face"
+insight-platform/Savant	868	apache-2.0	2026-09-23	Python	Python Computer Vision & Video Analytics Framework With Batteries Included
+mit-han-lab/omniserve	867	apache-2.0	2025-03-06	C++	[MLSys'25] QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving; [MLSys'25] LServe: Efficient Lon
+Atome-FE/llama-node	856	apache-2.0	2023-08-03	Rust	Believe in AI democratization. llama for nodejs backed by llama-rs, llama.cpp and rwkv.cpp, work locally on your laptop 
+varunvasudeva1/llm-server-docs	849	mit	2026-06-30		End-to-end documentation to set up your own local & fully private LLM server on Debian. Equipped with chat, web search, 
+whitecircle/halo	842	other	2026-11-04	Python	Halo is an open-source framework built by White Circle for training large language and multimodal models
+simplexai-labs/PolyStrata	841	mit	2026-11-05	C++	Run large AI models on your own PC: Qwen3.8-Flash-Next on Strata's engine, and GLM 5.3 Flash, DeepSeek V4 Flash, LFM2.5,
+bentoml/Yatai	839	other	2026-05-30	TypeScript	Model Deployment at Scale on Kubernetes 🦄️
+pgalko/BambooAI	838	mit	2026-10-31	Python	AI-powered data analysis workbench built for transparency, reproducibility and user control. Inspect the code and eviden
+jakobdylanc/llmcord	837	mit	2026-08-14	Python	Make Discord your LLM frontend
+helixml/helix	829	other	2026-11-04	Go	♾️ Private Agent Fleet with Spec Coding. Each agent gets their own GPU-accelerated desktop. Run Claude, Codex, Gemini an
+Generated-Computers/Locals	826	apache-2.0	2026-11-05	Python	Run many AI agents at once on your Mac, up to 3x faster.
+mukel/llama3.java	817	mit	2026-04-24	Java	Llama 3+ inference in pure Java
+Adlik/Adlik	807	apache-2.0	2023-12-27	C++	Adlik: Toolkit for Accelerating Deep Learning Inference
+warpfront/hipfire	794	other	2026-11-05	Rust	RDNA-native LLM inference engine in Rust. 
+ARahim3/kaggle-tpu-lab	762	mit	2026-10-06	Python	Frontier-class open models on a free Kaggle TPU v5e-8: GLM-5.3-Flash 320B MoE (~165 tok/s, our own JAX engine) and Qwen3
+ModelTC/LightCompress	755	apache-2.0	2026-05-14	Python	[EMNLP 2024 & AAAI 2026] A powerful toolkit for compressing large models including LLMs, VLMs, and video generative mode
+msnh2012/Msnhnet	738	mit	2023-04-23	C++	🔥 (yolov3 yolov4 yolov5 unet ...)A mini pytorch inference framework which inspired from darknet.
+ARahim3/mlx-dspark	734	mit	2026-10-05	Python	Up to 4× faster LLM decoding on Apple Silicon, lossless. Native MLX port of DeepSeek's DSpark & z-lab's DFlash speculati
+pegainfer-project/pegainfer	733	apache-2.0	2026-11-03	Rust	Pure Rust + CUDA LLM inference engine — no PyTorch, OpenAI-compatible, serves Qwen3 to Kimi-K2
+microsoft/vidur	719	mit	2026-08-24	Python	Accurate, large-scale, and extensible simulator for LLM inference Systems
+ServerlessLLM/ServerlessLLM	717	apache-2.0	2026-09-04	Python	Serverless LLM Serving for Everyone.
+SimonZeng7108/efficientsam3	704		2026-08-11	Jupyter Notebook	EfficientSAM3 compresses SAM3 into lightweight, edge-friendly models via progressive knowledge distillation for fast pro
+smg-project/smg	699	apache-2.0	2026-11-05	Rust	Engine-agnostic LLM gateway in Rust. Full OpenAI & Anthropic API compatibility across vLLM, TRT-LLM, TokenSpeed, SGLang,
+if-ai/ComfyUI-IF_AI_tools	697	mit	2025-09-15	Python	ComfyUI-IF_AI_tools is a set of custom nodes for ComfyUI that allows you to generate prompts using a local Large Languag
+kossisoroyce/timber	690	other	2026-04-16	Python	Ollama for classical ML models. AOT compiler that turns XGBoost, LightGBM, scikit-learn, CatBoost & ONNX models into nat
+pythops/tenere	686	gpl-3.0	2026-05-10	Rust	🤖 TUI for LLMs 
+hybridgroup/yzma	668	other	2026-10-30	Go	Go with your own intelligence - Write Go applications that directly integrate llama.cpp for local inference using hardwa
+Maximilian-Winter/llama-cpp-agent	662	other	2026-03-09	Python	The llama-cpp-agent framework is a tool designed for easy interaction with Large Language Models (LLMs). Allowing users 
+zhongkaifu/TensorSharp	652	bsd-3-clause	2026-11-05	C#	A native .NET LLM inference engine and agent runtime for GGUF models. TensorSharp provides a console application, a web-
+carloslfu/slotstream	651	mit	2026-11-04	Swift	Run a 105 GB AI model on a Mac that can't hold it. Qwen3.8-Flash-Next 4-bit, streamed from SSD on 16–64 GB Apple Silicon
+Fast-Editor/Lynkr	639	apache-2.0	2026-11-03	JavaScript	Streamline your workflow with Lynkr, a CLI tool that acts as an HTTP proxy for efficient code interactions using Claude 
+HuiResearch/FlashTTS	617		2025-05-18	Python	基于SparkTTS、OrpheusTTS等模型，提供高质量中文语音合成与声音克隆服务。
+prabanta-dev/janas	608	gpl-3.0	2026-11-04	C	37 tok/s from Qwen3-Next-80B (48 GB) on a 32 GB laptop, 24 without drafts vs 2.8 for llama.cpp; reading 62 vs 16 tok/s. 
+andrewkchan/yalm	607		2025-09-13	C++	Yet Another Language Model: LLM inference in C++/CUDA, no libraries except for I/O
+eightBEC/fastapi-ml-skeleton	601	apache-2.0	2026-01-08	Python	FastAPI Skeleton App to serve machine learning models production-ready.
+jaylfc/taOS	600	agpl-3.0	2026-11-05	Python	Self-hosted AI agent OS. Your memory, chat, agents, and files stay on hardware you own, offline by default, cloud by cho
+Trans-N-ai/swama	593	mit	2026-10-07	Swift	High-performance MLX-based LLM inference engine for macOS with native Swift implementation
+pylint-dev/astroid	587	lgpl-2.1	2026-11-04	Python	A common base representation of python source code for pylint and other projects
+zjhellofss/KuiperLLama	582		2025-10-28	C++	校招、秋招、春招、实习好项目，带你从零动手实现支持LLama2/3和Qwen2.5的大模型推理框架。
+llmmanorg/llmman	581	apache-2.0	2026-11-04	Rust	Run any agent on any model, models stored as OCI images
+rohan-paul/LLM-FineTuning-Large-Language-Models	578		2025-04-01	Jupyter Notebook	LLM (Large Language Model) FineTuning
+raids-lab/crater	574	apache-2.0	2026-11-03	Go	Crater is a cloud-native AI training & inference platform.
+xNul/code-llama-for-vscode	568	mit	2024-07-31	Python	Use Code Llama with Visual Studio Code and the Continue extension. A local LLM alternative to GitHub Copilot.
+kacper-daftcode/vLLM-Moet	567	apache-2.0	2026-11-05	Sass	Frontier MoE models on RTX PRO 6000 / RTX 5090 (sm_120): DeepSeek-V4.1-Flash on 4x RTX PRO 6000, as a GPU+CPU hybrid on 
+FlagOpen/RoboBrain	567	apache-2.0	2025-10-13	Python	[CVPR 2025] RoboBrain: A Unified Brain Model for Robotic Manipulation from Abstract to Concrete. Official Repository.
+yassa9/qwen600	561	mit	2025-09-08	Cuda	Static suckless single batch CUDA-only qwen3-0.6B mini inference engine
+kelindar/search	561	mit	2026-09-19	Go	Go library for embedded vector search and semantic embeddings using llama.cpp
+llumnix-project/llumnix-ray	560	apache-2.0	2026-03-12	Python	Efficient and easy multi-instance LLM serving
+spark-arena/sparkrun	559	apache-2.0	2026-11-03	Python	sparkrun - launch, manage, and stop LLM inference workloads on NVIDIA DGX Spark systems.  Live support: https://discord.
+zengxiao-he/tessera	556	other	2026-10-09	Python	From teacher to tiles — a from-scratch LLM distillation & serving engine: custom Triton/CUDA kernels, FSDP distillation,
+Tencent/Forward	556	other	2022-01-29	C++	A library for high performance deep learning inference on NVIDIA GPUs. 
+SearchSavior/OpenArc	547	apache-2.0	2026-10-13	Python	Inference engine for Intel devices. Serve LLMs, VLMs, Whisper, Kokoro-TTS, Embedding and Rerank models over OpenAI endpo
+HoloClean/holoclean	543	apache-2.0	2023-07-20	Python	A Machine Learning System for Data Enrichment.
+underneathall/pinferencia	541	apache-2.0	2023-02-14	Python	Python + Inference - Model Deployment library in Python. Simplest model inference server ever.
+PaddlePaddle/Anakin	537	apache-2.0	2022-09-23	C++	High performance  Cross-platform Inference-engine, you could run Anakin on x86-cpu,arm, nv-gpu, amd-gpu,bitmain and camb
+kkokosa/dotLLM	528	gpl-3.0	2026-07-30	C#	LLM inference engine written in .NET
+brontoguana/krasis	526	other	2026-10-25	C++	Krasis is a Hybrid LLM runtime which focuses on efficient running of larger models on consumer grade VRAM limited hardwa
+ome-projects/ome	523	apache-2.0	2026-11-04	Go	Open Model Engine (OME) — Kubernetes operator for LLM serving, GPU scheduling, and model lifecycle management. Works wit
+BrowserOperator/browser-operator-core	514	bsd-3-clause	2026-03-19	TypeScript	Browser Operator - The AI browser with built in Multi-Agent platform! Open source alternative to ChatGPT Atlas, Perplexi
+xybrid-ai/xybrid	513	apache-2.0	2026-11-04	Rust	Cross-platform on-device AI toolkit
+lxe/llavavision	499		2023-11-28	JavaScript	A simple "Be My Eyes" web app with a llama.cpp/llava backend
+buguroo/pyknow	493	lgpl-3.0	2020-02-23	Python	PyKnow: Expert Systems for Python
+naklecha/simple-llm	492		2026-10-11	Python	~1300 line, minimal, extensible LLM inference engine built from scratch.
+ulfurinn/wongi-engine	489	mit	2025-10-28	Ruby	A rule engine written in Ruby.
+fynnfluegge/codeqai	489	apache-2.0	2025-12-12	Python	Local first semantic code search and chat | Leverage custom copilots with fine-tuning datasets from code in Alpaca, Conv
+qualcomm/ai-hub-apps	476	bsd-3-clause	2026-11-05	Python	The Qualcomm® AI Hub apps are a collection of state-of-the-art machine learning models optimized for performance (latenc
+hpcaitech/SwiftInfer	472	apache-2.0	2024-01-08	Python	Efficient AI Inference & Serving
+AI-Hypercomputer/JetStream	472	apache-2.0	2026-01-05	Python	JetStream is a throughput and memory optimized engine for LLM inference on XLA devices, starting with TPUs (and GPUs in 
+xaskasdf/ntransformer	469		2026-02-22	C++	High-efficiency LLM inference engine in C++/CUDA. Run Llama 70B on RTX 3090.
+KolosalAI/Kolosal	460	apache-2.0	2025-05-22	C++	Kolosal AI is an OpenSource and Lightweight alternative to LM Studio to run LLMs 100% offline on your device.
+ray-project/ray-educational-materials	458	apache-2.0	2024-02-13	Jupyter Notebook	This is suite of the hands-on training materials that shows how to scale CV, NLP, time-series forecasting workloads with
+casys-kaist/LLMServingSim	456	mit	2026-11-02	Python	LLMServingSim 2.0: A Unified Simulator for Heterogeneous and Disaggregated LLM Serving Infrastructure
+chengzeyi/ParaAttention	436	other	2025-07-05	Python	https://wavespeed.ai/ Context parallel attention that accelerates DiT model inference with dynamic caching
+intel/xFasterTransformer	435	apache-2.0	2026-09-21	C++	
+jjiantong/Awesome-KV-Cache-Optimization	423		2026-10-23	Python	[ACL 2026] Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization
+ReactiveBayes/RxInfer.jl	420	mit	2026-11-04	Jupyter Notebook	Julia package for automated Bayesian inference on a factor graph with reactive message passing
+kigner/audio.cpp-webui	418	other	2026-10-24	C++	audio.cpp with a full-task WebUI - pure C++ audio-model inference engine powered by ggml. TTS, ASR/STT, VAD, voice conve
+SeraphimSerapis/tool-eval-bench	411	mit	2026-11-03	Python	Tool-calling quality benchmark for LLM serving stacks. 80+ deterministic scenarios testing multi-turn orchestration, saf
+ekzhang/resin	404	apache-2.0	2026-11-05	Python	🧱 Experimental library for building inference engines
+jabberjabberjabber/ImageIndexer	398	gpl-3.0	2026-08-17	Python	Creates an index of images, queries a local LLM and adds tags to the image metadata
+amitshekhariitbhu/llm-inference-engineering	396	apache-2.0	2026-11-01	Markdown	Learn LLM Inference Engineering step by step - from KV cache, PagedAttention, and continuous batching to vLLM, SGLang, a
+Lightning-Universe/stable-diffusion-deploy	391	apache-2.0	2023-10-03	Python	Learn to serve Stable Diffusion models on cloud infrastructure at scale. This Lightning App shows load-balancing, orches
+bentoml/BentoDiffusion	390	apache-2.0	2026-10-26	Python	BentoDiffusion: A collection of diffusion models served with BentoML
+Tejas-TA/predikit	385	mit	2026-10-28	Python	The missing bridge between your ML models and your AI agents.
+EfficientMoE/MoE-Infinity	380	apache-2.0	2026-11-05	Python	PyTorch library for cost-effective, fast and easy serving of MoE models.
+OneInterface/realtime-bakllava	378		2023-11-08	Python	llama.cpp with BakLLaVA model describes what does it see
+mixa3607/ML-gfx906	373	mit	2026-10-31	C++	ML software (llama.cpp, ComfyUI, Strata, Maya, ...) builds for AMD gfx906 GPUs, e.g. Radeon VII / MI50 / MI60
+morpheuslord/HackBot	366		2026-09-19	Python	AI-powered cybersecurity chatbot designed to provide helpful and accurate answers to your cybersecurity-related queries 
+aerlabsAI/ai-inference-resources	364	mit	2026-02-04		Curated collection of AI inference engineering resources — LLM serving, GPU kernels, quantization, distributed inference
+interestingLSY/swiftLLM	363	apache-2.0	2025-06-10	Python	A tiny yet powerful LLM inference system tailored for researching purpose. vLLM-equivalent performance with only 2k line
+intel/neural-speed	350	apache-2.0	2024-08-30	C++	An innovative library for efficient LLM inference via low-bit quantization
+efeslab/Atom	350		2024-07-02	Cuda	[MLSys'24] Atom: Low-bit Quantization for Efficient and Accurate LLM Serving
+sgl-project/genai-bench	335	mit	2026-10-14	Python	Genai-bench is a powerful benchmark tool designed for comprehensive token-level performance evaluation of large language
+thushan/olla	333	apache-2.0	2026-11-03	Go	High-performance lightweight proxy and load balancer for LLM infrastructure. Intelligent routing, automatic failover and
+vortico/flama	305	apache-2.0	2026-11-04	Python	The production framework for Predictive and Generative AI. Serve any model as an API in one line, with OpenAI/Anthropic/
+HPMLL/BurstGPT	293	cc-by-4.0	2026-06-30	Python	A ChatGPT(GPT-3.5) & GPT-4 Workload Trace to Optimize LLM Serving Systems
+Dicklesworthstone/misc_coding_agent_tips_and_scripts	292	other	2026-11-01	HTML	Practical guides and scripts for AI coding agents, terminal customization, and remote dev tooling. Each documents a real
+galeselee/Awesome_LLM_System-PaperList	285		2025-03-06		Since the emergence of chatGPT in 2022, the acceleration of Large Language Model has become increasingly important. Here
+StartLuxLabs/StartLux-Prism	284		2026-10-27	Python	Fast, exact inference for StartLux-Decision models on NVIDIA GPUs: the released GGUF files on int8 and 4-bit tensor core
+modelscope/dash-infer	272	apache-2.0	2025-08-06	C	DashInfer is a native LLM inference engine aiming to deliver industry-leading performance atop various hardware architec
+harshuljain13/llm-inference-at-scale	272	other	2026-10-27	Jupyter Notebook	A Practitioner handbook for production llm serving.
+sihyeong/Awesome-LLM-Inference-Engine	251	mit	2026-10-30		
+pie-project/pie	239	apache-2.0	2026-11-04	Rust	A programmable system for high-performance model serving
+Zyora-Dev/zse	238		2026-09-27	Python	The inference engine the open-source world built for itself.
+giannisanni/pulsar	234	other	2026-09-01	Rust	SSD-streaming inference engine for giant MoE models (Rust + CUDA). GLM 5.2 743B at 2 tok/s and Hy3 295B at 7 tok/s on tw
+aniketmaurya/chitra	234	apache-2.0	2026-10-05	Python	A multi-functional library for full-stack Deep Learning. Simplifies Model Building, API development, and Model Deploymen
+ovshake/nano-vllm	232	apache-2.0	2026-01-25	Python	a fun and educational take on vLLM
+smart-lty/nano-PEARL	224		2026-03-18	Python	Draft-Target Disaggregation LLM Serving System via Parallel Speculative Decoding.
+gottingen/kumo-search	221	apache-2.0	2024-07-16		docs for search system and ai infra
+psmarter/mini-infer	220	mit	2026-04-24	Python	LLM inference engine from scratch — paged KV cache, continuous batching, chunked prefill, prefix caching, speculative de
+InferMatrixLab/vllm-rlt	220	apache-2.0	2026-11-04	Python	A vLLM-inspired inference engine for looped transformers, with loop-level scheduling and execution across composable sta
+ROCm/MIVisionX	218	mit	2026-11-04	C++	AMD MIVisionX is a computer vision toolkit built around a highly optimized, conformant open-source implementation of the
+modelplaneai/modelplane	209	apache-2.0	2026-11-05	Python	The open source control plane for AI inference
+lightbend/kafka-with-akka-streams-kafka-streams-tutorial	208	apache-2.0	2019-05-30	Scala	Code samples for the Lightbend tutorial on writing microservices with Akka Streams, Kafka Streams, and Kafka
+RamboRogers/mlx-gui	207	gpl-3.0	2026-04-01	Python	MLX-GUI MLX Inference Server for Apple Silicone
+siva-sub/NekoSpeak	197	mit	2026-05-19	Kotlin	Private, offline AI Text-to-Speech for Android with Kokoro, KittenTTS, Pocket-tts and Piper models.
+matteocarnelos/microflow-rs	197	apache-2.0	2026-05-26	Rust	A robust and efficient TinyML inference engine.
+alibaba/ServeGen	191	apache-2.0	2026-08-27	Python	A framework for generating realistic LLM serving workloads
+ferrumox/fox	190	other	2026-08-22	Rust	A local LLM server built for concurrent work. Drop-in replacement for Ollama and/or OpenAI and Ollama APIs on one port. 
+midea-ai/Aidget	186	apache-2.0	2026-10-31	Python	Aidget (AI Edge Toolbox) is an inference engine developed by Midea Group for edge processors with limited compute and me
+dnv2003/v100-skinny	181	other	2026-08-19	Python	Hand-written NVFP4 W4A16 CUDA kernels for Volta
+NetX-lab/Frontier	172	mit	2026-11-01	Python	Frontier: A Discrete-Event Simulator for Modern LLM Serving
+Blackwellboy/model-serving-minefield	172	mit	2026-11-02	Python	Community registry of LLM serving-path traps that produce confidently wrong measurements: templates, tool parsers, reaso
+torchpipe/torchpipe	171	apache-2.0	2026-06-23	Python	Serving Inside Pytorch
+NexusGPU/tensor-fusion	171	apache-2.0	2026-11-04	Go	Tensor Fusion is a state-of-the-art GPU virtualization and pooling solution designed to optimize GPU cluster utilization
+mutinifni/splitwise-sim	170	mit	2024-04-25	Jupyter Notebook	LLM serving cluster simulator
+clearml/clearml-serving	170	apache-2.0	2026-03-12	Python	ClearML - Model-Serving Orchestration and Repository Solution
+substratusai/runbooks	169	other	2024-08-28	Go	Finetune LLMs on K8s by using Runbooks
+powerserve-project/PowerServe	168	apache-2.0	2025-08-07	C++	High-speed and easy-use LLM serving framework for local deployment
+AbuZar-Ansarii/PocketStrike	166	mit	2026-08-27	Dart	 PocketStrike is a privacy-first mobile AI workstation. It combines zero-cloud native on-device GGUF inference (ARM NEON
+truespar/paddock	159	other	2026-11-02	Rust	Native Rust inference server for open models on NVIDIA and Apple Silicon. OpenAI- and Anthropic-compatible APIs, GGUF + 
+peonist-ai/halogen-server	157	other	2026-09-14	Python	The fastest way to run Qwen3.8 27B on Strix Halo (gfx1151)
+peva3/SmarterRouter	155	mit	2026-05-10	Python	SmarterRouter: An intelligent LLM gateway and VRAM-aware router for Ollama, llama.cpp, and OpenAI. Features semantic cac
+Emerging-AI/ENOVA	154	apache-2.0	2026-01-20	Python	A deployment, monitoring and autoscaling service towards serverless LLM serving.
+orca3/llm-model-inference	150		2026-08-16	Jupyter Notebook	Source code repo for book: Hands-On LLM Serving and Optimization: Hosting LLMs at Scale
+chenhunghan/ialacol	147	mit	2024-02-05	Python	🪶 Lightweight OpenAI drop-in replacement for Kubernetes
+bentoml/gallery	145		2026-07-14		BentoML Example Projects 🎨
+Project-MONAI/monai-deploy-app-sdk	144	apache-2.0	2026-10-28	Python	MONAI Deploy App SDK offers a framework and associated tools to design, develop and verify AI-driven applications in the
+FederatedAI/FATE-Serving	144	apache-2.0	2024-12-19	Java	A scalable,  high-performance serving system for federated learning models
+spotify/zoltar	143	apache-2.0	2023-09-11	Java	Common library for serving TensorFlow, XGBoost and scikit-learn models in production.
+infinigence/Semi-PD	141	apache-2.0	2025-12-25	Python	A prefill & decode disaggregated LLM serving framework with shared GPU memory and fine-grained compute isolation.
+Sandermage/sndr_core_engine	133	apache-2.0	2026-09-30	Python	SNDR Core Engine (Genesis) — vLLM runtime patch-overlay for Qwen3.6 + Gemma4 on consumer NVIDIA (Ampere sm_86, 2× A5000/
+viitrix/vt-transformer	130	mit	2026-10-13	Python	VT-Transformer — a 1x1x1 LLM inference engine built on AI-generated kernels.
+OpenPPL/ppl.llm.serving	128	apache-2.0	2024-12-24	C++	
+NoizAI/YuE2-Turbo	128	apache-2.0	2026-09-22	Python	Fast, concurrent inference for YuE2. Same model and recipe: 1.68× faster per song, 3.31× more songs per GPU.
+ArtificialAnalysis/aa-agentperf-local	128	apache-2.0	2026-10-16	Python	Benchmark local LLM serving by replaying real agent trajectories
+doulujiyao12/npu-sim	126		2025-12-15	C++	LLM Serving simulation for multi-core NPU
+bigai-nlco/TokenSwift	126	mit	2025-05-19	Python	[ICML 2025] |TokenSwift: Lossless Acceleration of Ultra Long Sequence Generation
+uw-syfi/vibesys	124	mit	2026-11-05	Python	Can AI Agents Build Bespoke Systems?
+lumia431/photon_infer	121	mit	2026-01-02	C++	A High-Performance LLM Inference Engine with vLLM-Style Continuous Batching
+ai-dynamo/aisimulate	119	other	2026-11-05	Python	AISimulate predicts LLM serving behavior and searches for strong deployment configurations offline, without bringing up 
+WukLab/preble	110	apache-2.0	2025-03-11	Python	Stateful LLM Serving
+BeRo1985/pasllm	108	agpl-3.0	2026-05-01	Pascal	PasLLM - LLM inference engine in Object Pascal (synced from my private work repository)
+notAI-tech/fastDeploy	106	mit	2026-02-10	Python	Deploy DL/ ML inference pipelines with minimal extra code.
+TryingtobeingNikhil/vLLM_Inference_Engine	104		2026-10-04	Python	
+slai-labs/get-beam	103		2024-06-14	Shell	Run GPU inference and training jobs on serverless infrastructure that scales with you.
+alvarobartt/serving-pytorch-models	102	mit	2023-03-07	Jupyter Notebook	Serving PyTorch models with TorchServe :fire:
+FujitsuPolycom/sparkring	102	apache-2.0	2026-11-02	Python	Low-latency collective transport and distributed LLM serving stack for switchless GB10 clusters.
+Freim32/vllmops	101	apache-2.0	2026-10-02	Python	Self-hosted vLLM made simple. Git-friendly YAML for models and profiles, full lifecycle from an intuitive CLI and TUI.
+htobty/ReadyLLM	100	mit	2026-10-22	Python	Deploy, monitor, and tune LLM through a visual interface — plus image / video generation on top of ComfyUI.
+aws-samples/sample-genai-on-eks-starter-kit	99	mit-0	2026-10-30	JavaScript	A comprehensive toolkit for deploying production-ready Generative AI infrastructure on Amazon EKS. Includes pre-configur
+NEO-MLSys25/NEO	99	apache-2.0	2025-06-16	Python	NEO is a LLM inference engine built to save the GPU memory crisis by CPU offloading
+weicj/2080Ti-LLM-Toolbox	97		2026-06-10	Shell	Single-request LLM serving recipes, patches, and benchmarks for modified RTX 2080 Ti 22GB / SM75 systems
+FlinkML/flink-jpmml	97	agpl-3.0	2019-05-09	Scala	flink-jpmml is a fresh-made library for dynamic real time machine learning predictions built on top of PMML standard mod
+shawnshekari/strixite	96	agpl-3.0	2026-11-04	C++	LLM inference engine written from scratch in HIP for AMD Strix Halo (gfx1151) and Qwen3.8-Flash-Next - ~50 tokens/s out 
+mani-kantap/llm-inference-solutions	94	mit	2025-03-01		A collection of all available inference solutions for the LLMs
+greynewell/infermux	93	mit	2026-07-03	Go	Route inference across providers.
+flexflow/flexflow-serve	90	apache-2.0	2025-09-15	C++	FlexFlow Serve: Low-Latency, High-Performance LLM Serving
+EM-GeekLab/LLMOne	90	mulanpsl-2.0	2026-09-21	TypeScript	Enterprise-grade LLM automated deployment tool that makes AI servers truly "plug-and-play".
+Betelgeuse-AI/Betelgeuse	90	mit	2026-11-02	C++	A custom fork for frontier-scale mixture-of-experts inference on an RTX 3060 with 12 GB VRAM, 16 GB system RAM and local
+project-etalon/etalon	87	apache-2.0	2025-02-25	Python	LLM Serving Performance Evaluation Harness
+NimbleBoxAI/nbox	87	apache-2.0	2023-10-02	Python	The official python package for NimbleBox. Exposes all APIs as CLIs and contains modules to make ML 🌸
+kspviswa/PyOMlx	85	mit	2025-03-02	Shell	A wannabe Ollama equivalent for Apple MlX models
+hsj576/virtual-ai-infra-team	84	apache-2.0	2026-09-08	Python	An open-source virtual AI Infra team that discovers, benchmarks, and safely upgrades local LLM inference—with independen
+tiannuo-yang/SearchAgent-X	80		2025-07-02	Python	A High-Efficiency System of Large Language Model Based Search Agents
+asprenger/ray_vllm_inference	79	apache-2.0	2024-04-06	Python	A simple service that integrates vLLM with Ray Serve for fast and scalable LLM serving.
+AMD-AGI/Apex	78	mit	2026-09-25	Python	Agents, and RL environment, for optimizing GPU kernels on AMD ROCm using LLM agents. Benchmarks LLM serving workloads en
+Multi-LLM/prism-research	77	apache-2.0	2026-03-17	Python	Research prototype of PRISM — a cost-efficient multi-LLM serving system with flexible time- and space-based GPU sharing.
+gty111/gLLM	74	apache-2.0	2026-11-04	Python	An Efficient and Versatile Inference Engine for Distributed LLM Serving
+tinyBigGAMES/VindexLLM	73	other	2026-04-21	Pascal	VindexLLM is a pure Delphi, GPU-powered LLM inference engine that uses Vulkan compute shaders to run GGUF models entirel
+azminewasi/Awesome-LLMs-ICLR-24	73	mit	2024-04-04		It is a comprehensive resource hub compiling all LLM papers accepted at the International Conference on Learning Represe
+happyme531/open_rknpu2_lm_infer	69	agpl-3.0	2026-11-03	Rust	Fully open-source, high-performance LLM inference engine for the RK3588 NPU
+efficientscaling/Z1	68		2025-04-11	Python	[EMNLP'25 Industry] Repo for "Z1: Efficient Test-time Scaling with Code"
+1picassoai/coachwhip	67	apache-2.0	2026-10-16	Metal	The 80B Qwen3-Coder-Next on a 16 GB Mac, about 13 tok/s, fully offline. A mixture-of-experts inference engine for Apple 
+antonellof/frink	64	other	2026-10-29	Rust	Pure-Rust GGUF inference engine with quantized CPU, Metal & CUDA kernels, MoE support, OpenAI-compatible server. Benchma
+aivrar/vllm-windows-build	64	mit	2026-10-10	Python	Native Windows vLLM: 0.27.1 Latest; 0.29.0 Python 3.14/CUDA 13.2 release (CPU TorchAudio), plus Python 3.13/CUDA 13.0 pr
+zejia-lin/BulletServe	56	apache-2.0	2026-09-23	Python	Boosting GPU utilization for LLM serving via dynamic spatial-temporal prefill & decode orchestration
+shifulegend/project-zero	55	mit	2026-10-30	C	CPU-optimized LLM inference engine (C)
+mratsim/tattletale	55		2026-11-04	Nim	Stealth LLM inference engine
+James-QiuHaoran/LLM-serving-with-proxy-models	53	apache-2.0	2024-06-01	Jupyter Notebook	Efficient Interactive LLM Serving with Proxy Model-based Sequence Length Prediction | A tiny BERT model can tell you the
+ddalcu/llmprobe	52	apache-2.0	2026-10-18	TypeScript	Conformance and capability test suite for LLM inference engines — surface coverage, spec conformance, model capability, 
+openfabric-systems/simllm	51	apache-2.0	2026-10-08	Python	Network-faithful simulation of LLM serving and training deployments
+microsoft/apex_plus	51	mit	2025-06-16	Python	APEX+ is an LLM Serving Simulator
+christopherkarani/EdgeRunner	51	mit	2026-05-19	Swift	🚀 LLM inference Engine in Swift/Metal, Load GGUF and safe tensors modes, no conversion, no cpp, pure swift
+hongfaqiu/strata-manager	50	mit	2026-11-04	Rust	Strata Manager makes Niko1221/Strata, the local LLM inference engine, easier to set up and use. Manage local models and 
+JINO-ROHIT/tachyon	49	mit	2026-04-15	Python	a LLM inference engine to run on consumer hardware
+AnkitNayak-dev/llmBench	49	mit	2026-03-15	Python	llmBench is a high-depth benchmarking tool designed to measure the raw performance of local LLM runtimes (Ollama, llama.
+dexwritescode/neurons	48	mit	2026-05-23	C++	A from-scratch LLM inference engine and chat application.
+Nero7991/llm.vhdl	48	mit	2026-10-07	VHDL	Full-fabric VHDL Qwen3.5 9B/ Qwen3.8 27B LLM inference engine on XCVU33P/XCVU35P
+Llaminar/llaminar	47	agpl-3.0	2026-11-05	C++	🚿 Llaminar: an LLM inferencing engine in C++.
+FastLM/CXL-SpecKV	45		2026-08-07	C++	[FPGA'26 Best Paper Nomination] CXL-SpecKV: A Disaggregated FPGA Speculative KV-Cache for Datacenter LLM Serving
+xigh/herbert-rs	44	mit	2026-11-01	Rust	Local LLM inference engine written from scratch in Rust — hand-written AVX-512 assembly kernels, Metal & Vulkan compute 
+Cobalt-27/CompactFusion	44	apache-2.0	2025-10-17	Python	[NeurIPS 2025] Accelerating Parallel Diffusion Model Serving with Residual Compression
+timtoole02/NanoCamelid	43	mit	2026-07-26	Rust	High-performance, Rust-native LLM inference engine for Raspberry Pi and ARM64.
+davide-troiani/moeshift	43	mit	2026-11-04	C++	Memory efficient and high performance Mixture-of-Experts inference for Apple Silicon
+MD-Mushfiqur123/lychee	43	mit	2026-06-17	Go	Universal local LLM runtime. Drop-in Ollama replacement with HuggingFace integration, pipelines, structured output. Free
+cool-japan/oxillama	42	apache-2.0	2026-08-17	Rust	Pure Rust LLM Inference Engine — The Sovereign Alternative to llama.cpp  License Rust  Complete GGUF model loading, mult
+ASISys/Adrenaline	42	apache-2.0	2026-10-26	Python	Injecting Adrenaline into LLM Serving: Boosting Resource Utilization and Throughput via Attention Disaggregation
+HarvardMadSys/chutes_workload	40		2026-10-17	Python	one-year LLM serving trace from Chutes 
+ssvgopal/nano-vllm-rs	38	other	2025-06-24	Rust	Lightning-fast LLM inference engine - Built with Rust (inspiration from https://github.com/GeeeekExplorer/nano-vllm)
+tsaipifong/whirl-llm	37	apache-2.0	2026-11-05	C++	WHIRL (Windows HIP Inference for RDNA LLMs): native Windows C++/HIP LLM inference engine for the AMD Ryzen AI Max+ 395 (
+nsbradley88/talus-public	37	mit	2026-11-05	Rust	Rust LLM inference engine tuned for AMD Strix Halo (gfx1151): a fork of Strata with ggml/llama.cpp-derived HIP kernels. 
+m0dulo/InferSpore	34	mit	2025-06-24	Cuda	🌱 A fully independent Large Language Model (LLM) inference engine, built leveraging cuBLAS and cub. 🧩
+kryptic-sh/infr	34	mit	2026-10-29	Rust	Pure-Rust, Vulkan-first LLM inference engine
+defai-digital/ax-engine	34	apache-2.0	2026-11-04	Rust	Real speed. Multi-model LLM serving with prefix reuse, MTP acceleration — built for Apple Silicon
+bpbonker/npurun	34	apache-2.0	2026-07-23	Rust	NPU-first local LLM runtime for Snapdragon X Elite (Windows on ARM)
+Ketonmi/Awesome-Large-Scale-LLM-Serving	34	mit	2025-05-28		Must-read papers on improving efficiency for LLM serving clusters
+thebasedcapital/ane-infer	33	mit	2026-10-02	Rust	Apple Neural Engine (ANE) LLM inference engine — reverse-engineered private APIs, Metal GPU shaders, hybrid ANE+GPU+CPU 
+qhfan/FlashPrefillv2	33	apache-2.0	2026-08-28	C++	FlashPrefill V2: Block-Sparse Prefill Attention for Long-Context LLM Serving
+giveen/ninfer-studio	33	mit	2026-11-02	TypeScript	Desktop UI for the NInfer local LLM inference engine
+togethercomputer/saw-int4	31	mit	2026-04-17	Shell	Official implementation of Paper "System-Aware 4-Bit KV-Cache Quantization for Real-World LLM Serving"
+tether-ai-research/qvac-visionpsy-nano	31	apache-2.0	2026-07-29	C++	~460M-parameter vision-language models leading the ~0.5B size class in document understanding, perception, reasoning, an
+hpdps-group/KVServe	31	apache-2.0	2026-10-30	Python	Service-aware KV-cache compression for bandwidth-efficient disaggregated LLM serving.
+xilangzhou/Awesome-LLM-Serving	30		2026-10-09		Large Language Model (LLM) Serving Paper and Resource List
+MLSysU/EcoServe	30	apache-2.0	2026-07-05	Python	[OSDI' 26]  Efficient LLM Serving on Commodity GPU Clusters with Data-Reduced Cross-Instance Orchestration
+MyDarapy/nano-vllm	29		2026-07-18	Python	Building an LLM inference engine from scratch
+gavin-d26/CoreLLM	28	apache-2.0	2026-09-25	Python	From-scratch multi-GPU LLM inference engine: paged KV cache, continuous batching, prefix caching, tensor parallelism, Op
+coderredlab/runNburn	28	apache-2.0	2026-08-27	Rust	Memory-aware GGUF inference runtime with OpenAI-compatible serving
+MerkyorLynn/lynn-engine	28		2026-06-08	Python	Lynn 原生 LLM 推理引擎 · W4A8/NVFP4 量化 · 自写 CUDA/Triton kernel · MoE · 投机解码 | Lynn-native LLM inference engine for NVIDIA Blac
+knoway-dev/knoway	27	apache-2.0	2025-04-24	Go	An Envoy inspired, ultimate LLM-first gateway for LLM serving and downstream application developers and enterprises
+dolf3131/dgx-spark-llm-serving	27		2026-10-21	Python	Serving large LLMs on a single DGX Spark (121 GiB): Qwen3.8-Flash-Next on TensorFold/SparkFold EXL3 and vLLM NVFP4, Nemo
+jianzhnie/mini-sglang	26	apache-2.0	2026-09-04	Python	Mini-SGLang is a lightweight reimplementation of SGLang that dissects every  core mechanism of a modern LLM serving engi
+ghyathmoussa/rLLM	26	mit	2026-11-03	Rust	A lightweight, single-binary LLM inference engine built in Rust. It offers low-latency token streaming, continuous batch
+zyhector/token-rush	24		2026-09-12	Python	Single-stream LLM inference engine for Qwen3.8-27B on one RTX 5090 — int4 quantization + speculative decoding + custom T
+maeddesg/vulkanforge	24	gpl-3.0	2026-06-20	Rust	LLM inference engine for AMD RDNA4 — Rust + Vulkan compute shaders, gguf & native FP8.
+Alex188dot/ziggy-llm	24	apache-2.0	2026-04-27	Zig	Zig GGUF inference engine for Apple Silicon
+patilyashvardhan2002-byte/lazy-moe	23		2026-04-13	Python	The GPU-free LLM inference engine. Combines lazy expert loading + TurboQuant KV compression to run models that shouldn't
+xarillian/chorus-llm	22	mit	2026-10-23	C++	A local LLM runtime for many-agent applications, built on llama.cpp. One model, shared inference, many agents, embedded.
+sizzlecar/ferrum-infer-rs	22	mit	2026-11-03	Rust	A Rust-native LLM serving engine. One binary, no Python runtime.
+lamhotsiagian/llm-system-design	22	other	2026-07-30	Python	A production-grade LLM System Design platform & interactive lab. Features a pure-Python LLM serving, RAG, routing, safet
+jianzhnie/mini-vllm	22	apache-2.0	2026-09-07	Python	A compact implementation of vLLM, designed to demystify the complexities of modern LLM serving systems.
+anyscale/llm-serving-for-coding-agents	22		2026-08-24	Python	
+200lz/llm-inference-optimization-lab	22	mit	2026-07-19	C++	Reproducible llama.cpp CPU inference profiling and a deterministic LLM serving simulator with continuous batching, KV ca
+matteo-grella/fucina	21	mit	2026-09-09	Zig	CPU-first, eager-execution tensor/autograd runtime and LLM inference engine written in pure Zig
+Lexmata/llama-gguf	21	apache-2.0	2026-04-07	Rust	A high-performance Rust implementation of llama.cpp - LLM inference engine with full GGUF support
+microsoft/glinthawk	20	mit	2026-03-30	C++	An LLM inference engine, written in C++
+yanghao1143/rust-norion	19	gpl-3.0	2026-07-16	Rust	Rust Noiron/Norion self-evolving local LLM runtime engine for non-commercial research deployment
+seuros/MDMA	19	bsd-2-clause	2026-10-28	Rust	Model Dispatch and Memory Allocator: an LLM inference engine for the hardware you own. Custom CPU, ROCm, Vulkan, CUDA, M
+modelize-ai/LLM-Inference-Deployment-Tutorial	19	apache-2.0	2023-09-05	Python	Tutorial for LLM developers about engine design, service deployment, evaluation/benchmark, etc. Provide a C/S style opti
+jijic137/Z-vllm	18	mit	2026-09-10	Python	开箱即用的轻量级推理引擎，全面超越nano-vllm；支持Qwen3系列模型 ；流式调用与openai兼容接口/ A lightweight LLM inference engine built from scratch
+centillex-labs/laya-goish	17		2026-09-23	Rust	Laya GGUF inference and HTTP server in Goish Rust
+AdamBien/zsmith	17	mit	2026-10-16	Java	Zero-dependency AI agent harness for Java 25: agentic loop, tool execution, subagents and SKILL.md support in a single ~
+audiohacking/ltx.cpp	16		2026-03-20	C++	Unstable, Experimental LTX 2.3 GGUF inference in C++ (DO NOT USE IT YET)
+anakronox/spark-dash	16	mit	2026-11-01	Python	A dashboard for a home cluster of NVIDIA GB10 (DGX Spark / ASUS GX10) inference servers: GPU and system health, plus liv
+andrei-borcea/liyab	15	apache-2.0	2026-10-31	C++	🔥 Run large open language models on your phone. A C++20 GGUF inference engine that streams models larger than RAM from f
+Bruce-Lee-LY/gc-moe	15	mit	2026-11-04	Python	GC MoE is a CuTe DSL implementation of FP8/FP4 mixture-of-experts inference with CUDA Green Contexts for NVIDIA Hopper a
+T-Crypt/speculum	12	mit	2026-10-17	Python	monitor for a local LLM runtime (llama-swap, NInfer, Strata, more) -- metrics ported to berth.
+gbkorr/ggufr	11		2026-08-08	R	GGUF Inferencer
+gilby/volta-nvfp4	9	other	2026-08-27	Python	NVFP4 Mixture-of-Experts inference on Tesla V100 (SM70). Fork of dnv2003/v100-skinny extending its QPN2 kernels to fused
+Quincunx33/LowRAM-AI-Compiler	9		2026-08-26	Python	A lightweight, memory-budgeted GGUF inference runtime and developer playground for running small language models on cons
+SimonWaldherr/RustyLLM	8	mit	2026-09-17	Rust	a GGUF inference runner in Rust
+SaientAI/saient-quartz	8	mit	2026-10-28	Rust	Quartz — custom CUDA/Vulkan GGUF inference engine + SD1.5/SDXL image and video generation (Rust, no llama.cpp)
+yairpatch/flyweight	6	apache-2.0	2026-11-04	C++	A native C++/CUDA GGUF inference runtime with an OpenAI- and Anthropic-compatible server. Runs Qwen, DeepSeek-V4, Gemma 
+deharoalexandre-cyber/EIE	6	apache-2.0	2026-10-24	C++	Local GGUF inference for one or several models; Android JNI components and experimental Gemma expert-weight streaming wi
+userdeter1/Loomcast	5	other	2026-10-29	Python	Unified Python SDK & CLI for local LLM runtimes (Ollama, LM Studio, llama.cpp).
+RentedNoodle/den_llama.cpp	5	mit	2026-10-23	C++	Public engine component of Project Den (under active development, not released). llama.cpp-based long-context GGUF infer
+Mann-E/gguf_inference	5	mit	2026-07-13	Jupyter Notebook	
+Kiwi-shijie/ComfyUI-llama_Reversal	5	other	2026-08-19	Python	Local open-source multimodal GGUF inference nodes for ComfyUI
+audiohacking/uniflow.cpp	4		2026-07-24	Python	Portable C++17 GGML/GGUF inference for UniFlow-Audio model
+RustamSheoran/DWDP-Triton-MoE-Inference-Engine	4		2026-10-21	Python	FP8 (E4M3/E5M2) Mixture-of-Experts inference engine with a fused Triton grouped-GEMM kernel cutting 24+ CUDA launches to
+Harzva/mobilecore	4		2026-09-07	Kotlin	Android local LLM runtime with GGUF, llama.cpp, OpenAI-compatible API, benchmarks, and device-aware recommendations.
+zhangzheyuanviolin-ship-it/intelligence-lab-android	3	apache-2.0	2026-08-04	Kotlin	Intelligence Lab mobile GGUF inference app, derived from ToolNeuron with Android accessibility, Chinese localization, mo
+ragavanperarasu/LiteMind	3	mit	2026-09-04	C++	LiteMind - CPU-only DeepSeek-V2 mixture-of-experts inference engine in C++20, with no third-party libraries. Memory-maps
+pomagrenate/cheeserag	3	mit	2026-08-20	Go	Privacy-first, fully offline local RAG workspace & NotebookLM alternative. Powered by embedded C++ vector DB (PomaiDB), 
+pazderskitomikopj28-commits/cuda-inference-kernels	3	mit	2026-08-31	Cuda	Reproducible CUDA inference kernel experiments with tested RMSNorm baselines and optimizations
+devid791/axiom-kernel	3	mit	2026-09-14	Cuda	High-performance C++17/CUDA inference kernel for modern AI models
+ceylonai/layerrun	3	gpl-3.0	2026-06-08	Rust	LayerRun is a Rust-based local LLM runtime for memory-aware model execution, layer-wise loading, model inspection, and f
+alfofire2/dwarfstar-red-lite	3	mit	2026-10-26	C	Run Qwen3-Next 80B and Qwen3-Coder on a 24 GB Mac: a DwarfStar-inspired local LLM runtime in native Metal, with expert s
+Terpentinas/ComfyUI-EasyLLM	3	apache-2.0	2026-07-14	Python	Chat, prompt enhancement, and high-speed GGUF inference — all inside ComfyUI. No external services, no API keys. Local L
+NextTokens/WayInfer	3	mit	2026-04-02	C	Run LLMs larger than your RAM — native GGUF inference engine with SSD streaming, no GPU required
+vajraimb/odin-infer-mac	2	mit	2026-07-21	Odin	Pure Odin Qwen3 GGUF inference for Apple Silicon (CPU + Metal GPU)
+soloron1000/TADASHI	2	gpl-3.0	2026-09-25	Python	Lightweight, portable, fully offline Windows AI assistant with local GGUF inference, offline voice, system monitoring, P
+murugan-bala/chatbot_ollama	2		2025-11-02	Python	An intelligent, conversational chatbot built using **LangChain**, **Streamlit**, and **FAISS**, powered by **Ollama** — 
+magiodev/llmm	2	mit	2026-09-06	Go	Manage local LLM runtimes from one strict YAML manifest — status, doctor, start, stop over native systemd and Docker.
+dzgreeno/colossus-lab	2	mit	2026-08-14	Jupyter Notebook	Measurement-first research on local Mixture-of-Experts inference under a hardware contract. 3 measured laws, 4 falsified
+canonical/ollama-sdk	2		2026-11-04		Local LLM runtime for running open-weight models.
+bitfent/onpremo	2	apache-2.0	2026-07-19	Rust	Memory-budget-aware local LLM runtime — it fits before it loads. From 500 MB boards to workstations.
+adrian729/ducktape-laya	2	mit	2026-10-31	Python	Embedded Laya GGUF inference with one shared C++ core, C ABI, Rust and Node bindings, and experimental WebGPU/WASM.
+adfnekc/go-qwen3-gguf	2		2026-05-08	Go	Pure Go Qwen3 GGUF inference engine with Q8_0 quantization support
+Welement-zyf/CryptoMoE	2	apache-2.0	2025-10-24	Python	CryptoMoE: Privacy-Preserving and Scalable Mixture of Experts Inference via Balanced Expert Routing
+CognitiveOS-Project/inference	2	mit	2026-11-03	Go	CognitiveOS inference engine — local LLM runtime for Raw Model and Wide Model execution. Wraps llama.cpp for Alpine Linu
+Achilles1089/qwen3-omni-audio-projector-mlx-gguf	2	other	2026-03-16	Python	Audio projector MLP for grafting Qwen3-Omni's AudioTransformer (650M) onto Qwen-family LLMs. 2-layer MLP (16.8M params) 
+usmhic/localm	1	mit	2026-09-09	Go	Secure gateway for local LLM runtimes
+qihanqihan-gif/ComfyUI-LingBot-Toolkit	1	mit	2026-08-11	Python	Community ComfyUI toolkit for LingBot-Video: structured prompt directors, low-VRAM GGUF inference, diagnostics, and expe
+laithse1/enterprise-ai-runtime-platform	1		2026-07-20	Python	Production-style AI gateway, local LLM runtime, RAG service, developer-agent workbench, and polished operator console.
+kanishkpaul/sefai	1	mit	2026-11-02	Rust	Rust CLI for local GGUF inference through llama.cpp with explicit GPU offload controls.
+hgblue09124-code/agent-core-next	1	mit	2026-09-07	Python	Next-generation Agent Core: modular runtime with strict responsibility boundaries. Native GGUF inference is a future Int
+hellpuffyt/model-bench	1	mit	2026-10-26	Python	Benchmark local LLM runtimes (Ollama, OpenAI-compatible): time to first token, tokens/s and memory, at fixed prompts.
+hamzzy/qubit-q	1		2026-03-08	Rust	 A local LLM runtime for mobile and edge computing, implemented in Rust with Flutter client. Features OpenAI-compatible 
+ephes/llm-benchpacks	1		2026-10-27	Python	Benchmark packs for local LLM runtimes and agent workloads
+edevPires/Local-LLM-Document-Assistant	1		2026-03-27	Python	A privacy-first RAG chatbot for document summarization and Q&A, powered by LangChain and local Qwen-9B (GGUF) inference 
+dlang-supplemental/densor	1		2026-10-06	D	Pure D tensor library and GGUF inference engine. Used by vibe-search-core.
+daisinet/daisi-llogos	1	other	2026-08-12	C#	Native C# GGUF inference and training implementation (not llama.cpp dependent). Supports Windows (CPU x64, CUDA 12/13, V
+carlosfundora/masterd-rs	1	mit	2026-08-27	Rust	MASTERd — Rust-first document intelligence platform. Multi-stage ingestion, embedded LFM2.5 GGUF inference, ColBERT rera
+berkkarahan/kluster-llm	1	mit	2026-10-31	Python	Distributed GGUF inference across Windows, Linux, and macOS via llama.cpp RPC.
+ben594/gguf-inference-engine	1	mit	2026-03-23	C++	Local inference engine on MacOS based on llama.cpp
+audiohacking/audiosam.cpp	1		2026-07-30	C++	C++17 GGML/GGUF inference for SAM Audio — Meta's text- and span-prompted audio source separation model
+aliben20/OBSIDIAN-AI	1	mit	2026-10-26	TypeScript	Next-generation Android AI coding workstation combining Jetpack Compose architecture, multi-provider AI agents, Obsidian
+aksayush2005/infer-engine	1		2026-10-24	C++	A C++20 GGUF inference application with AVX2/FMA kernels and an interactive chat loop.
+agurrrrr/golbang	1	mit	2026-09-21	Rust	OpenAI-compatible GGUF inference server (Rust + llama.cpp)
+aentrepreneur/uncensored-llm	1		2026-11-04		Portable local LLM runtime — GGUF models from USB, zero install, zero internet
+abidibo/beast	1		2026-06-13	C	A from scratch GGUF inference engine
+Yarok14Technologies/LLM-Project-QLoRA-Finetuning-Quantization-FastAPI-Deployment-vLLM-Docker-	1	apache-2.0	2025-12-06		End-to-end LLM pipeline: QLoRA finetuning (1B–7B), LoRA merge, GPTQ/AWQ quantization, FastAPI + vLLM inference server, G
+VincentBailly/taranis	1	mit	2026-11-02	TypeScript	Taranis: Fully open-source Qwen3.8-Flash-Next GGUF inference for Strix Halo and Gorgon Halo.
+VeyrForge/GreenEngine	1	other	2026-07-31	Rust	Run LLMs on everyday hardware: memory-smart MoE scheduling, KV paging, and the `ge` CLI for local GGUF inference. Pairs 
+Veviad/VTerminal	1	gpl-3.0	2026-11-04	Rust	Lean AI-powered terminal for macOS — Warp-style command blocks, in-process local GGUF inference (llama.cpp/Metal), and c
+Shevek-AI/yossarian	1	other	2026-09-09	Python	Reference Implementation for a Local LLM runtime
+Negm711/abstractive-text-summarization	1		2026-10-24	Python	English news summarization with QLoRA-tuned Qwen3-14B, local GGUF inference, a Gradio interface, and reproducible evalua
+MusaShams/Routide	1	mit	2026-09-24	Swift	Flash-backed mixture-of-experts inference on Apple devices with Swift/MLX.
+MR-B4JW4/Pre_Visit_Medical_Assistant	1		2026-06-26	JavaScript	100% Implementation Submission: AI-Powered Clinical Documentation System using Llama-3-8B with Mixture of Expert Inferen
+JazerJu/glm-ocr-onnx	1	mit	2026-06-14	Python	Lightweight ONNX/GGUF inference runtime for glm-ocr , achieving fast ocr inference of  images locally.
+Henley04/soulx-singer-dit-node	1		2026-08-10	C++	Node.js bindings for SoulX-Singer-DiT GGUF inference (CPU/Vulkan/CUDA prebuilts for Windows x64)
+Hackstar1337/Modelmatrix-Windows	1	mit	2026-10-20	Swift	Windows ModelMatrix: native controller and tray, portable CPU/Vulkan GGUF inference, shared agent and Dashboard. Verifie
+GraphicMiles/forgeai-android	1		2026-09-02	Java	Local-first AI coding assistant for Android: on-device GGUF inference through a llama.cpp ↔ JNI ↔ Capacitor bridge, toke
+FesarovFedor/ai-mentor	1	mit	2026-09-02	Rust	Fully offline local AI mentor for LLM engineering beginners — RAG + local Qdrant + GGUF inference on NVIDIA GPU
+EnamelHornbillMatch/Local-LLM-Runtime-2026	1	mit	2026-07-16	Python	Download Local LLM Runtime 2026 for Windows. Lightweight runtime for running large language models locally with optimize
+Dragonballsuper-1995/MetaGen	1	mit	2026-10-18	Python	A high-performance full-stack platform that transforms video scripts into high-CTR titles, SEO-optimized descriptions, a
+Danezc/RAG-Thulhu	1		2026-04-18	Python	A hybrid LLM framework utilizing 4-bit QLoRA for stylistic fine-tuning and a LangChain-powered RAG pipeline. Features Ch
+DamianoCeka/moevm-lab	1	apache-2.0	2026-08-21	Python	Research simulator for expert-aware memory virtualization in sparse Mixture-of-Experts inference.
+CODExGAMERZ/B.Tech-AI-Tutor-7B	1		2026-06-29	Python	"A complete fine-tuning pipeline to turn Qwen-2.5-7B-Instruct into a B.Tech CSE (AI & ML) Tutor. Optimized for Google Co
+BDC2K-DEV/ModuTone	1	other	2026-05-09	Rust	Local privacy-first Windows desktop writing refinement app with bundled GGUF inference models.
+256javy/local-llm-agent-lab	1	mit	2026-10-22	Python	Local LLM runtime lab: single-GPU profile manager for Pi/OpenCode with a declarative CLI and TUI.
+zz-47/gguf-inference	0		2026-10-13	Python	GGUF serving on CPU — SmolLM2 135M/360M/1.7B quantized F16/Q8/Q4_K_M, measured tok/s + KV budgets, served drift vs simul
+zispin/cuda-inference-kernels	0	mit	2026-06-10	Python	C++/CUDA kernel library — GELU, LayerNorm, Softmax with PyBind11 Python bindings, ULP accuracy tests, and RTX 2060 bench
+zepfu/llama-gguf-inference	0		2026-11-02	Python	
+yoshou/heliopause	0	mit	2026-06-11	TypeScript	Experimental local LLM runtime with WASM and WebGPU
+wara714/local-llm-runtime	0		2026-05-19	Python	
+theMackabu/kiln	0		2026-09-04	Rust	plugin-oriented local LLM runtime for Apple Silicon
+shivam-39/speculative_decoding_llm	0		2026-10-27	Python	A speculative decoding algorithm for language models that accelerates text generation.
+shashank9927/local-llm-runtime-orchestrator	0		2026-10-08	TypeScript	
+samihan342/Blackwell-MOE-Engine	0		2026-07-07		Blackwell-Optimized Mixture of experts Inference Engine
+rocm-researcher/inference-server-gpu	0	mit	2026-06-16	Python	FastAPI GPU inference server for image generation
+robinber/moe-sim	0	mit	2026-08-05	Rust	Trace-driven simulator for cache behavior in single-node, out-of-core Mixture-of-Experts inference.
+rewap23/cuda-inference-kernels	0		2026-10-14	Cuda	
+rahulunair/xpu_ray	0	apache-2.0	2024-12-19	Python	Diffusion model serving with Ray on Intel GPUs
+qizhengyang98/HADIS	0	mit	2026-09-22	Python	The artifact for paper "HADIS: A Hybrid Architecture for Query-Aware Diffusion Model Serving"
+proximity-gateway/native-granite-compilation	0		2025-03-22	C++	Simple GGUF inference program written utilising llama.cpp
+phenx-inc/moe-lightup	0	mit	2026-07-19	HTML	Interactive explainer for Mixture-of-Experts inference, built from a real recorded trace of OLMoE-1B-7B on an RTX 4090. 
+papisamba28-blip/4tous-runtime	0	mit	2026-04-16		A lightweight, open‑source local LLM runtime inspired by Ollama. Built for developers who want fast, private, offline AI
+oscarmherrera/modelruntime	0		2026-01-18	Go	Unified Go library for managing local LLM runtimes (vLLM/llama.cpp) with OpenAI-compatible interface
+offstef/rust-gguf-inference	0		2025-11-07	Rust	Simple inference with llama-cpp rust package
+nocturnal629/local-LLM-runtime	0	mit	2026-09-27	Python	Local LLM inference setup running on GPU — general-purpose infra for local AI projects.
+morgannito/blackwell-moe	0	other	2026-09-16	Python	FP8 & INT4 Mixture-of-Experts inference kernels for NVIDIA Blackwell (sm_120) - 8.3x faster than bf16 cuBLASLt on MoE wo
+masrisystems/awesome-ai-developer-stack	0	mit	2026-08-28		The ultimate curated stack of 120+ top-tier AI Agent frameworks, Model Context Protocol (MCP) servers, portable agent sk
+kuju63/code-review-agents	0		2026-11-05	HTML	Code Review Agent for web application using Local LLM runtime(Ollama, LM Studio, etc.,)
+kosa8ai/langchain-llamay	0	mit	2026-10-29	Python	LangChain integration for llamay, a local LLM runtime
+kjoshiDTX/llmtop	0		2026-10-21	Rust	Watch local LLM runtimes (Ollama, llama.cpp, vLLM) in one table
+kevinottawa/ProjectEVM	0	mit	2026-07-22	Python	Research prototype for short-horizon working-set residency in Mixture-of-Experts inference
+kenvandine/lemonade-sdk	0		2026-09-16		Local LLM runtime for running open-weight models.
+jumpingjo01/distributed-llm-engine	0		2026-02-04	Python	Draft-and-verify speculative decoding LLM engine
+itspriyanshuks17/ollama_learning	0		2026-02-07	Python	This guide explains how to install and uninstall Ollama, a lightweight local LLM runtime, across different operating sys
+ishandutta2007/Awesome-Local-LLM-Runtimes	0	mit	2026-10-23		Top Local LLM Runtimes (Opensource)  Star if you like it! 
+hussamkhoury/speculative-decoding-llm	0		2026-03-31	Python	
+husoelrey/SecureOpsLocal	0		2026-08-29	Python	Air-gapped AI decision-support platform for cybersecurity incident triage and multi-source log correlation, powered by l
+heyMahalo/Mapping-the-Fidelity-Latency-Frontier-of-Heterogeneous-Mixture-of-Experts-Inference	0		2026-09-22	Python	
+hboppana/Atlas	0		2026-09-07	Python	A research assistant for academic literature built from scratch, from CUDA inference kernels to an autonomous LangGraph 
+hbfreed/megablocks-variable	0	apache-2.0	2026-11-02	Python	Triton and CuTe GPU kernels for variable-width mixture-of-experts inference and training.
+haaamin/Fiddlestick_Efficient_memory_optimization_for_Mixture_of_Experts_inference_framework	0	apache-2.0	2026-11-05	Python	Data repository for the paper: Fiddlestick: Efficient memory optimization for Mixture of Experts inference framework
+gerbear1990/llama-control-center	0	mit	2026-10-10	Python	A lightweight local dashboard for discovering GGUF models, detecting local LLM runtimes, preparing llama.cpp launch comm
+flakerimi/base-mlx	0	mit	2026-05-23	Rust	Local LLM runtime for Apple Silicon. Rust + MLX. OpenAI-compatible. Targeting LM Studio parity.
+fatihsoysalcom/speculative-decoding-llm-speedup-simulation	0	mit	2026-09-16		This example simulates speculative decoding for Large Language Models (LLMs). It compares a traditional autoregressive g
+dannyliv/delegation-lab	0	mit	2026-09-06	Python	An interactive agent delegation security lab with scoped permissions, recorded browser experiments, and a configurable l
+chenzhenai/infer-kernels	0	mit	2026-11-02	Cuda	CUDA inference kernels from vector add to FlashAttention and mini LLM engine.
+bnabis93/Stable-Diffusion-Model-Serving	0	mit	2023-07-18		This repository provides an end-to-end guide for serving generative models, specifically focusing on Stable Diffusion mo
+bernardbdas/vllm-speculative-serving-mesh	0		2026-10-15	TypeScript	High-Throughput Speculative Decoding LLM Inference Mesh with Triton Fused Kernels & Semantic Response Cache
+andreipath26/KILN	0	mit	2026-10-29	Rust	The fastest local LLM runtime on Earth. One binary per platform. One model file. One API. No cloud. No GPU required. No 
+algoryunov/llm-local-inference-sheet	0	mit	2026-10-03	HTML	Benchmarking local LLM runtimes (llama.cpp, MLX-LM, Ollama) on Apple Silicon
+alenMangattu/speculative-decoding-llm	0		2026-07-11		
+akhilarya123/AetherMoE	0		2026-08-10	C++	A Distributed-Style Mixture-of-Experts Inference Engine
+YusufBalmumcu/llamux	0	mit	2026-07-21	Rust	A local LLM runtime that wraps llama.cpp behind an OpenAI-compatible API with model management and a web UI.
+YOUSSEF-BOUJYDAH/Local-LLM-Runtime-Platform	0		2026-05-09		
+VitaliyVV/calm	0	mit	2026-07-31	C	Zero-dependency local LLM runtime in pure C. GGUF → tokenization → inference → tool calling → HTTP API. Runs on ARM/x86.
+Treibs/kp-speculative-decoding-llms	0		2026-06-15		kpm knowledge package: speculative decoding for fast LLM inference — 17 citations verified live, 37 claims grounded. Bui
+Sucepls/FAQ-ChatBot	0		2026-02-14	Python	Production-grade FAQ chatbot using Retrieval-Augmented Generation (RAG) with strict knowledge boundaries, deterministic 
+SanketGore10/myllm	0	mit	2026-01-17	Python	Local LLM Runtime System
+Rumisufi/GGUF-Inference	0		2025-02-23		SentiVita SentiCoreAI Inference
+NodeZ3r0/wopr-ollama	0		2026-01-26		WOPR Module: Local LLM runtime
+MdRaf1/llm-lab	0	mit	2026-09-30	Python	Exact Mixture-of-Experts inference on a GPU-less commodity PC. I measured and disproved the streaming hypothesis — decod
+LookUpMark/verba	0	mit	2026-10-12	Python	Verba — local-first, open-source language learning: AI-generated curricula, conversational tutor with error judging, Fas
+KOE73/SPLA	0	mit	2026-09-23	C#	Portable local AI assistant for safe filesystem and project automation with local LLM runtimes, Avalonia UI, MCP tools, 
+Jorge-GitHub/LlmLocalSharp	0		2026-06-28	C#	Local LLM runtime for .NET.
+Jay-Lokhande/ai-catalog	0	other	2026-10-16	Shell	Catalog of AI chat apps, coding tools, APIs, open models, and local LLM runtimes
+Gpar377/speculative-decoding-llm	0		2026-06-25	Python	
+GiannisKitsos/cuda-inference-kernels	0		2026-08-30	Cuda	Hand-optimised CUDA kernels for BatchNorm and depthwise conv2d inference — 1.05 ms and 0.086 ms on sm_89, with Nsight Co
+Ericmok0312/ai-dc-net	0	mit	2025-12-13		A high-performance networking research monorepo focused on transport protocols, collective communications, and traffic s
+DeepSeekOracle/lygo-console	0	other	2026-10-30	Python	LYGO LLM Console 1.9.1 (Public Beta) - sovereign local LLM runtime for Windows: local GGUF engine, tools, media limbs, l
+ChristieLiam/sndri	0		2026-07-21		Local LLM runtime with a bring-your-own-model UI
+Anuradha-Agrawal-07/AI-policy-gateway	0		2025-12-15		A privacy-first AI policy gateway that enforces rule-based sanitization, role-based access control, and auditability bef
+AlokXCreate/UltronX	0		2026-09-02	Dart	UltronX - Private AI Anywhere. Cyberpunk on-device AI platform, local LLM runtime, multimodal voice, RAG knowledge bases
+221370145-boop/pvm_assistant	0		2026-06-26		100% Implementation Submission: AI-Powered Clinical Documentation System using Llama-3-8B with Mixture of Expert Inferen
+221370145-boop/Pre_Visit_Medical_Assistant	0		2026-06-26	JavaScript	100% Implementation Submission: AI-Powered Clinical Documentation System using Llama-3-8B with Mixture of Expert Inferen
+1Anton10/omnicore-engine	0	other	2026-07-17	C++	Local LLM runtime: CUDA, mmap, PC auto-tune, trusted HF model hub
+0xN0n4m3d3v/local-llm-runtime	0		2026-06-08	Rust	

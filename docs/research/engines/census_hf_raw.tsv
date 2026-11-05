@@ -1,0 +1,800 @@
+8032442	19156	Qwen/Qwen3.8-27B	transformers	transformers,safetensors	Qwen3.8-27B
+7117770	1170	ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+7117770	1170	ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf	Flash-Next
+6303033	3050	zai-org/GLM-5.3-Flash	transformers	transformers,safetensors	GLM-5.3-Flash
+6303033	3050	zai-org/GLM-5.3-Flash	transformers	transformers,safetensors	GLM-5.3
+6029431	5541	unsloth/Qwen3.8-27B-GGUF		gguf	Qwen3.8-27B
+4890540	961	Qwen/Qwen3.8-27B-FP8	transformers	transformers,safetensors	Qwen3.8-27B
+3781476	6786	Qwen/Qwen3.8-Flash-Next	transformers	transformers,safetensors	Qwen3.8-Flash-Next
+3781476	6786	Qwen/Qwen3.8-Flash-Next	transformers	transformers,safetensors	Flash-Next
+3553512	689	SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+3553512	689	SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Flash-Next
+3476597	1761	huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF	transformers	gguf,transformers	Qwen3.8-27B
+3253739	122	lmstudio-community/Qwen3.8-27B-MLX-4bit	transformers	mlx,transformers,safetensors	Qwen3.8-27B
+3176629	46	cdiamond/Qwen3.8-27B-iMatrix-NVFP4-MTP-GGUF		gguf,nvfp4,llama.cpp	Qwen3.8-27B
+3100651	53	lmstudio-community/Qwen3.8-27B-MLX-8bit	transformers	mlx,transformers,safetensors	Qwen3.8-27B
+3079313	42	lmstudio-community/Qwen3.8-27B-MLX-6bit	transformers	mlx,transformers,safetensors	Qwen3.8-27B
+3072709	18	lmstudio-community/Qwen3.8-27B-MLX-5bit	transformers	mlx,transformers,safetensors	Qwen3.8-27B
+2941366	4094	deepseek-ai/DeepSeek-V4-Flash-0731	transformers	transformers,safetensors	DeepSeek-V4-Flash
+2650934	604	ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+2650934	604	ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF	gguf	gguf	DeepSeek-V4-Flash
+2633054	1884	JonathanColetti/Qwen3.8-27B-Uncensored-GGUF	llama.cpp	gguf,llama.cpp	Qwen3.8-27B
+2370518	2275	HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF		gguf	Qwen3.8-27B
+2287718	2381	zai-org/GLM-5.3	transformers	transformers,safetensors	GLM-5.3
+2044852	187	byteshape/Qwen3.8-27B-GGUF	transformers	gguf,transformers,dflash	Qwen3.8-27B
+1971047	149	ggml-org/Qwen3.8-27B-GGUF		gguf	Qwen3.8-27B
+1950966	4863	deepseek-ai/DeepSeek-V4.1-Flash	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+1950966	4863	deepseek-ai/DeepSeek-V4.1-Flash	transformers	transformers,safetensors	DeepSeek-V4-Flash
+1652796	533	unsloth/Qwen3.8-27B-NVFP4		safetensors,nvfp4,compressed-tensors	Qwen3.8-27B
+1593264	484	ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+1403315	2491	DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF		gguf	Qwen3.8-27B
+1372229	258	peculiar-ragdoll/Dirk-Qwen3.8-27B-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+1353578	2548	ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF	gguf	gguf	Qwen3.8-27B
+1224005	90	antirez/deepseek-v4.1-flash-gguf		gguf	DeepSeek-V4.1-Flash
+1224005	90	antirez/deepseek-v4.1-flash-gguf		gguf	DeepSeek-V4-Flash
+1199669	26	kindlingai/glm-5.3-exlr8-k2-k3-k4	trellis	exl3	GLM-5.3
+1194004	1375	unsloth/Qwen3.8-Flash-Next-GGUF		gguf	Qwen3.8-Flash-Next
+1194004	1375	unsloth/Qwen3.8-Flash-Next-GGUF		gguf	Flash-Next
+1143570	835	0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF	transformers	gguf,transformers,safetensors	Qwen3.8-27B
+1127805	1297	orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+1127805	1297	orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF	gguf	gguf,llama.cpp	Flash-Next
+1122089	93	lmstudio-community/Qwen3.8-27B-GGUF		gguf	Qwen3.8-27B
+1088553	2370	deepseek-ai/DeepSeek-V4-Flash	transformers	transformers,safetensors	DeepSeek-V4-Flash
+1084426	131	cyankiwi/Qwen3.8-27B-AWQ-INT4	transformers	transformers,safetensors,awq,compressed-tensors	Qwen3.8-27B
+946128	97	peasantsmith/GLM-5.3-Flash-Maya-GGUF		gguf,maya	GLM-5.3-Flash
+946128	97	peasantsmith/GLM-5.3-Flash-Maya-GGUF		gguf,maya	GLM-5.3
+929712	96	bottlecapai/ThinkingCap-Qwen3.8-27B-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+925007	124	RadixArk/Qwen3.8-27B-NVFP4	Model Optimizer	safetensors,nvfp4	Qwen3.8-27B
+904489	29	jegreene/Swift-1.5-Qwen3.8-27B-heretic-GSQ-RCO-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+902152	101	agentionai/Qwen3.8-27B-AP-GGUF	gguf	gguf	Qwen3.8-27B
+847156	280	DavidAU/Qwen3.8-27B-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF		gguf	Qwen3.8-27B
+828448	577	ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+828448	577	ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF	gguf	gguf	Flash-Next
+828165	514	unsloth/GLM-5.3-Flash-GGUF		gguf	GLM-5.3-Flash
+828165	514	unsloth/GLM-5.3-Flash-GGUF		gguf	GLM-5.3
+802111	525	nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2		gguf,vllm,sglang,safetensors,nvfp4,dflash,compressed-tensors,llama.cpp	Qwen3.8-27B
+767622	247	ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+767622	247	ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf,llama.cpp	Flash-Next
+748659	167	agentionai/Qwen3.8-Flash-Next-Gyro-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+748659	167	agentionai/Qwen3.8-Flash-Next-Gyro-GGUF	gguf	gguf	Flash-Next
+702365	48	agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+702365	48	agentionai/Qwen3.8-Flash-Next-Gyro-abliterated-Huihui-GGUF	gguf	gguf	Flash-Next
+690137	344	unsloth/DeepSeek-V4.1-Flash-1017-GGUF		gguf	DeepSeek-V4.1-Flash
+690137	344	unsloth/DeepSeek-V4.1-Flash-1017-GGUF		gguf	DeepSeek-V4-Flash
+688311	30	mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-GGUF	transformers	gguf,transformers	Qwen3.8-27B
+589826	233	mlx-community/Qwen3.8-27B-4bit	mlx	mlx,safetensors	Qwen3.8-27B
+547159	76	philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF		gguf,llama.cpp	Qwen3.8-27B
+526173	55	Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata	strata	gguf,nvfp4,strata,gptq	Qwen3.8-Flash-Next
+526173	55	Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata	strata	gguf,nvfp4,strata,gptq	Flash-Next
+523605	184	huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF	transformers	gguf,transformers,strata,llama.cpp	Qwen3.8-Flash-Next
+523605	184	huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF	transformers	gguf,transformers,strata,llama.cpp	Flash-Next
+518700	1624	OBLITERATUS/Qwen3.8-27B-OBLITERATED	mlx	gguf,mlx,safetensors	Qwen3.8-27B
+498245	476	ukisai/Swift-Qwen3.8-27B-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+488305	205	AtomicChat/Qwen3.8-Flash-Next-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+488305	205	AtomicChat/Qwen3.8-Flash-Next-GGUF	gguf	gguf,llama.cpp	Flash-Next
+440251	158	z-lab/Qwen3.8-27B-DFlash2-GGUF	llama.cpp	gguf,dflash,llama.cpp	Qwen3.8-27B
+438904	145	SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+438904	145	SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Flash-Next
+421688	86	Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF		gguf,strata,llama.cpp	DeepSeek-V4.1-Flash
+421688	86	Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF		gguf,strata,llama.cpp	DeepSeek-V4-Flash
+416898	210	ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+408261	143	RadixArk/Qwen3.8-Flash-Next-NVFP4	Model Optimizer	sglang,safetensors,nvfp4	Qwen3.8-Flash-Next
+408261	143	RadixArk/Qwen3.8-Flash-Next-NVFP4	Model Optimizer	sglang,safetensors,nvfp4	Flash-Next
+400129	221	alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF	gguf	gguf,strata	Qwen3.8-Flash-Next
+400129	221	alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Strata-GGUF	gguf	gguf,strata	Flash-Next
+372584	47	jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata		gguf,strata	Qwen3.8-Flash-Next
+372584	47	jimmy31chen/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-IQ3_S-Strata		gguf,strata	Flash-Next
+370207	45	sakamakismile/Qwen3.8-27B-MTP-NVFP4	vllm	vllm,safetensors,nvfp4,compressed-tensors	Qwen3.8-27B
+364665	3	kindlingai/glm-5.3-flash-exlr8-k2-k3-k4	trellis	exl3	GLM-5.3-Flash
+364665	3	kindlingai/glm-5.3-flash-exlr8-k2-k3-k4	trellis	exl3	GLM-5.3
+361410	296	incoai/Qwen3.8-27B-DFlash2	transformers	vllm,sglang,transformers,safetensors,dflash	Qwen3.8-27B
+355514	115	unsloth/GLM-5.3-GGUF	transformers	gguf,transformers	GLM-5.3
+350409	236	huihui-ai/Huihui-DeepSeek-V4-Flash-0731-abliterated-GGUF	gguf	gguf	DeepSeek-V4-Flash
+342639	339	DavidAU/Qwen3.8-27B-Cold-Fusion-GAIN-V1.1-NM-DAU-NEO-MAX-MTP-GGUF		gguf	Qwen3.8-27B
+339907	201	huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF	transformers	gguf,transformers,strata,llama.cpp	Qwen3.8-Flash-Next
+339907	201	huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF	transformers	gguf,transformers,strata,llama.cpp	Flash-Next
+325939	51	0xSero/deepseek-v4-flash-0731-spark	trellis	exl3,safetensors	DeepSeek-V4-Flash
+304807	255	cyjin-yl/Qwen3.8-27B-Uncensored-Cyber-agentic-imatrix-GGUF		gguf,llama.cpp	Qwen3.8-27B
+287898	365	empero-ai/Qwen3.8-27B-Ridge-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+283236	223	bartowski/Qwen3.8-27B-GGUF		gguf	Qwen3.8-27B
+274725	150	huihui-ai/Huihui-DeepSeek-V4-Flash-abliterated-ds4-GGUF	transformers	gguf,transformers,llama.cpp	DeepSeek-V4-Flash
+274289	54	DavidAU/Qwen3.8-27B-Jumbo-Fusion-IQ-747-900-Turbo-Brilliance-50X-Reasoning-Instruct-NEO-MAX-MTP-GGUF		gguf	Qwen3.8-27B
+273107	121	esatapedico/Qwen3.8-27B-NVFP4-MTP-GGUF	gguf	gguf,nvfp4,llama.cpp	Qwen3.8-27B
+267572	15	antirez/qwen3.8-flash-next-gguf		gguf	Qwen3.8-Flash-Next
+267572	15	antirez/qwen3.8-flash-next-gguf		gguf	Flash-Next
+264050	436	nvidia/Qwen3.8-Flash-Next-NVFP4	Model Optimizer	safetensors,nvfp4	Qwen3.8-Flash-Next
+264050	436	nvidia/Qwen3.8-Flash-Next-NVFP4	Model Optimizer	safetensors,nvfp4	Flash-Next
+254761	176	gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090	transformers	vllm,sglang,transformers,safetensors,nvfp4	Qwen3.8-27B
+227714	229	nvidia/Qwen3.8-27B-NVFP4	Model Optimizer	safetensors,nvfp4	Qwen3.8-27B
+227405	69	nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-GGUF-NInfer	ninfer	gguf,dflash,llama.cpp	Qwen3.8-27B
+221621	5279	deepseek-ai/DeepSeek-V4.1-Flash-1017	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+221621	5279	deepseek-ai/DeepSeek-V4.1-Flash-1017	transformers	transformers,safetensors	DeepSeek-V4-Flash
+219810	43	BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF	gguf	gguf	GLM-5.3-Flash
+219810	43	BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF	gguf	gguf	GLM-5.3
+207476	90	RadixArk/Qwen3.8-27B-DSpark	transformers	sglang,transformers,safetensors,nvfp4	Qwen3.8-27B
+196481	60	peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF		gguf,maya	DeepSeek-V4.1-Flash
+196481	60	peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF		gguf,maya	DeepSeek-V4-Flash
+193917	63	bartowski/orcarouter_Qwen3.8-27B-Uncensored-GGUF		gguf	Qwen3.8-27B
+191055	61	RedHatAI/Qwen3.8-27B-INT4	transformers	vllm,transformers,safetensors,compressed-tensors	Qwen3.8-27B
+179745	964	deepseek-ai/DeepSeek-V4-Flash-Vision-Exp	transformers	transformers,safetensors	DeepSeek-V4-Flash
+176841	48	nvidia/GLM-5.3-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3
+176425	1601	MiniMaxAI/MiniMax-M3	transformers	transformers,safetensors	MiniMax-M3
+171227	42	mradermacher/Qwen3.8-Flash-Next-Uncensored-i1-GGUF	transformers	gguf,transformers	Qwen3.8-Flash-Next
+171227	42	mradermacher/Qwen3.8-Flash-Next-Uncensored-i1-GGUF	transformers	gguf,transformers	Flash-Next
+159577	74	ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+159577	74	ukisai/Swift-1.5-Qwen3.8-Flash-Next-GGUF	gguf	gguf,llama.cpp	Flash-Next
+155298	64	orcarouter/Qwen3.8-Flash-Next-Uncensored-FP8	transformers	vllm,transformers,safetensors	Qwen3.8-Flash-Next
+155298	64	orcarouter/Qwen3.8-Flash-Next-Uncensored-FP8	transformers	vllm,transformers,safetensors	Flash-Next
+151230	84	neroued/Qwen3.8-27B-NInfer	ninfer		Qwen3.8-27B
+150650	780	unsloth/DeepSeek-V4-Flash-0731-GGUF		gguf	DeepSeek-V4-Flash
+147240	292	Qwen/Qwen3.8-Flash-Next-FP8	transformers	transformers,safetensors	Qwen3.8-Flash-Next
+147240	292	Qwen/Qwen3.8-Flash-Next-FP8	transformers	transformers,safetensors	Flash-Next
+145996	38	DavidAU/Qwen3.8-Flash-Next-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF		gguf	Qwen3.8-Flash-Next
+145996	38	DavidAU/Qwen3.8-Flash-Next-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF		gguf	Flash-Next
+145681	3	azukivc/Qwen3.8-27B-Uncensored-GGUF	llama.cpp	gguf,llama.cpp	Qwen3.8-27B
+138241	259	ukisai/Swift-1.5-Qwen3.8-27B-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+138013	309	deepseek-ai/DeepSeek-V4-Flash-DSpark	transformers	transformers,safetensors	DeepSeek-V4-Flash
+125269	61	local-inference-lab/Qwen3.8-Flash-Next-NVFP4	transformers	transformers,safetensors,nvfp4	Qwen3.8-Flash-Next
+125269	61	local-inference-lab/Qwen3.8-Flash-Next-NVFP4	transformers	transformers,safetensors,nvfp4	Flash-Next
+124794	1871	orcarouter/Qwen3.8-27B-Uncensored-FP8	transformers	vllm,transformers,safetensors	Qwen3.8-27B
+124078	180	nvidia/GLM-5.3-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3-Flash
+124078	180	nvidia/GLM-5.3-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3
+123675	0	axi0mX/Qwen3.8-Flash-Next-Uncensored-GGUF		gguf	Qwen3.8-Flash-Next
+123675	0	axi0mX/Qwen3.8-Flash-Next-Uncensored-GGUF		gguf	Flash-Next
+121924	871	dealignai/GLM-5.3-CYBERSECURITY-FP8		safetensors	GLM-5.3
+121467	81	zai-org/GLM-5.3-Flash-BF16	transformers	transformers,safetensors	GLM-5.3-Flash
+121467	81	zai-org/GLM-5.3-Flash-BF16	transformers	transformers,safetensors	GLM-5.3
+118995	13	nazeshinjite/DeepSeek-V4.1-Flash-1017-ds4-GGUF		gguf	DeepSeek-V4.1-Flash
+118995	13	nazeshinjite/DeepSeek-V4.1-Flash-1017-ds4-GGUF		gguf	DeepSeek-V4-Flash
+118268	11	sh0wie/Qwen3.8-Flash-Next-REAP-288-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+118268	11	sh0wie/Qwen3.8-Flash-Next-REAP-288-GGUF	gguf	gguf,llama.cpp	Flash-Next
+115238	24	WaveCut/Qwen3.8-27B-GSQ-RCO-IQ3_S-NInfer-v3	ninfer	gguf,dflash	Qwen3.8-27B
+111293	148	DavidAU/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF		gguf	Qwen3.8-Flash-Next
+111293	148	DavidAU/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-GGUF		gguf	Flash-Next
+105997	1705	orcarouter/Qwen3.8-27B-Uncensored-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+105092	46	bartowski/Qwen3.8-Flash-Next-GGUF		gguf	Qwen3.8-Flash-Next
+105092	46	bartowski/Qwen3.8-Flash-Next-GGUF		gguf	Flash-Next
+101118	9	RadixArk/GLM-5.3-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3-Flash
+101118	9	RadixArk/GLM-5.3-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3
+90494	5	Ar4ikov/Qwen3.8-27B-AWQ-W4A16-ASYM	transformers	vllm,transformers,safetensors,awq,compressed-tensors	Qwen3.8-27B
+88477	32	philbert440/Qwen3.8-27B-W4A16-AWQ	transformers	transformers,safetensors,awq,compressed-tensors	Qwen3.8-27B
+88413	14	audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF		gguf,maya	DeepSeek-V4.1-Flash
+88413	14	audreyt/DeepSeek-V4.1-Flash-Abliterated-GGUF		gguf,maya	DeepSeek-V4-Flash
+88202	56	ajgazin/Swift-1.5-Qwen3.8-27B-Uncensored-Dynamic-MTP-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+87746	10	pearsonkyle/Qwen3.8-27B-GPTQ-W4A16	transformers	vllm,transformers,safetensors,gptq,compressed-tensors	Qwen3.8-27B
+86977	21	Inferact/Qwen3.8-27B-NVFP4	transformers	transformers,safetensors,nvfp4	Qwen3.8-27B
+86740	1	tattrongvu/GLM-5.3-Flash-NVFP4		sglang,safetensors,nvfp4	GLM-5.3-Flash
+86740	1	tattrongvu/GLM-5.3-Flash-NVFP4		sglang,safetensors,nvfp4	GLM-5.3
+83132	181	AtomicChat/Qwen3.8-27B-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+82589	118	neroued/Qwen3.8-27B-nvfp4-NInfer	ninfer	nvfp4	Qwen3.8-27B
+82145	225	LessThanThreeAI/Qwen3.8-27B-Humanlike-Chat-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+73761	5	Inferact/GLM-5.3-NVFP4	transformers	transformers,safetensors,nvfp4	GLM-5.3
+73696	10	fyb1214/Huihui-Qwen3.8-27B-Abliterated-Swift-1.5-GSQ-RCO-NInfer	ninfer	gguf	Qwen3.8-27B
+73659	294	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF	gguf	gguf,strata	DeepSeek-V4.1-Flash
+73659	294	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF	gguf	gguf,strata	DeepSeek-V4-Flash
+73282	160	ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+73282	160	ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF	gguf	gguf	DeepSeek-V4-Flash
+68626	4	kyuz0/deepseek-v4.1-flash-gguf		gguf	DeepSeek-V4.1-Flash
+68626	4	kyuz0/deepseek-v4.1-flash-gguf		gguf	DeepSeek-V4-Flash
+67873	2	sokada4/Qwen3.8-27B-GPTQ-Int4		vllm,safetensors,gptq	Qwen3.8-27B
+67826	1	WaveCut/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-NInfer-v3	ninfer	gguf,dflash	Qwen3.8-Flash-Next
+67826	1	WaveCut/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-NInfer-v3	ninfer	gguf,dflash	Flash-Next
+65432	38	ggml-org/Qwen3.8-Flash-Next-GGUF		gguf	Qwen3.8-Flash-Next
+65432	38	ggml-org/Qwen3.8-Flash-Next-GGUF		gguf	Flash-Next
+64005	68	0bserverx/Qwen3.8-27B-Heretic-GSQ-RCO-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+62107	699	huihui-ai/Huihui-Qwen3.8-27B-abliterated	transformers	transformers,safetensors	Qwen3.8-27B
+62025	15	sgl-project/DeepSeek-V4-Flash-FP8		safetensors	DeepSeek-V4-Flash
+61452	120	nerkyor/Qwen3.8-27B-EfficientThink-Uncensored-K3-Opus5-Grok4.6-GPT5.6Sol-SFT-SimPO-DFlash2-GGUF		gguf,dflash,llama.cpp	Qwen3.8-27B
+60039	24	SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF		gguf,llama.cpp	GLM-5.3-Flash
+60039	24	SyndicateLabs/GLM-5.3-Flash-CYBERSECURITY-GGUF		gguf,llama.cpp	GLM-5.3
+59615	3	WarlaxZ/Qwen3.8-27B-NInfer-3090	ninfer		Qwen3.8-27B
+58903	26	mradermacher/Qwen3.8-Flash-Next-Uncensored-GGUF	transformers	gguf,transformers	Qwen3.8-Flash-Next
+58903	26	mradermacher/Qwen3.8-Flash-Next-Uncensored-GGUF	transformers	gguf,transformers	Flash-Next
+57799	40	antirez/glm-5.3-flash-gguf		gguf	GLM-5.3-Flash
+57799	40	antirez/glm-5.3-flash-gguf		gguf	GLM-5.3
+56989	26	RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead	Model Optimizer	safetensors,nvfp4	Qwen3.8-27B
+56944	268	Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF	gguf	gguf,dflash,llama.cpp	Qwen3.8-27B
+56542	328	z-lab/Qwen3.8-27B-DFlash2	transformers	vllm,sglang,transformers,safetensors,dflash	Qwen3.8-27B
+56092	20	unsloth/Qwen3.8-27B-unsloth-bnb-4bit		safetensors	Qwen3.8-27B
+55251	1626	orcarouter/Qwen3.8-27B-Uncensored-MLX	mlx	mlx,safetensors	Qwen3.8-27B
+55189	1	IstroSec/ThinkingCap-Qwen3.8-27B-abliterated-NVFP4A16	transformers	vllm,transformers,safetensors,nvfp4,gptq,compressed-tensors	Qwen3.8-27B
+54254	34	huihui-ai/Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-GGUF	transformers	gguf,transformers,dflash	Qwen3.8-27B
+53207	11	GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF	gguf	gguf	GLM-5.3-Flash
+53207	11	GCSA-AiLab/GLM-5.3-Flash-Uncensored-RCO-GSQ-GGUF	gguf	gguf	GLM-5.3
+52216	39	agentionai/Signal-3.8-Flash-Next-GGUF	gguf	gguf	Flash-Next
+52051	25	dongfangshuo/Dongfangshuo-Qwen3.8-27B-NSFW-v4	transformers	gguf,transformers,safetensors,llama.cpp	Qwen3.8-27B
+51581	2	mradermacher/Qwen-3.8-27B-Uncensored-GGUF	transformers	gguf,transformers	Qwen3.8-27B
+51178	24	patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF	gguf	gguf	GLM-5.3-Flash
+51178	24	patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF	gguf	gguf	GLM-5.3
+51152	2	TensorFold/Qwen3.8-27B-MLX-4bit	mlx	mlx,safetensors	Qwen3.8-27B
+50041	40	agentionai/Qwen3.8-Flash-Next-AP-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+50041	40	agentionai/Qwen3.8-Flash-Next-AP-GGUF	gguf	gguf	Flash-Next
+48976	17	vmlinux/Qwen3.8-Flash-Next-Uncensored-Gufo-Q4Mix-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+48976	17	vmlinux/Qwen3.8-Flash-Next-Uncensored-Gufo-Q4Mix-GGUF	gguf	gguf	Flash-Next
+48913	16	dongfangshuo/Dongfangshuo-Qwen3.8-27B-NSFW-v2-GGUF		gguf,safetensors	Qwen3.8-27B
+47869	60	bytkim/Qwen3.8-27B-pi-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+47860	125	Jundot/Qwen3.8-Flash-Next-oQ4e-mtp	mlx	mlx,safetensors	Qwen3.8-Flash-Next
+47860	125	Jundot/Qwen3.8-Flash-Next-oQ4e-mtp	mlx	mlx,safetensors	Flash-Next
+47774	345	Jackrong/Qwen3.5-9B-DeepSeek-V4-Flash-GGUF	transformers	gguf,transformers	DeepSeek-V4-Flash
+47124	18	MirkoCovizzi/Qwen3.8-27B-QUASAR-NVFP4-NInfer	ninfer	nvfp4,dflash	Qwen3.8-27B
+46957	103	chimingw/Qwen3.8-27B-Uncensored-OrcaRouter-GGUF		gguf,safetensors,llama.cpp	Qwen3.8-27B
+46331	24	AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+46331	24	AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF	gguf	gguf,llama.cpp	Flash-Next
+44673	362	huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF	transformers	gguf,transformers	GLM-5.3-Flash
+44673	362	huihui-ai/Huihui-GLM-5.3-Flash-abliterated-GGUF	transformers	gguf,transformers	GLM-5.3
+44448	6	0xSojalSec/Qwen3.8-Flash-Next-Uncensored-GSQ-RCO-12-GB-GPU	gguf	gguf	Qwen3.8-Flash-Next
+44448	6	0xSojalSec/Qwen3.8-Flash-Next-Uncensored-GSQ-RCO-12-GB-GPU	gguf	gguf	Flash-Next
+44429	63	MiniMaxAI/MiniMax-M3-MXFP8	transformers	transformers,safetensors	MiniMax-M3
+44124	60	RentedNoodle/Qwen3.8-27B-OrcaRouter-GSQ-RCO-IQ3_XXS-Uncensored	gguf	gguf	Qwen3.8-27B
+43713	19	mradermacher/Qwen3.8-27B-Heretic-JP-Roleplay-NSFW-DanbooruTags-i1-GGUF	transformers	gguf,transformers	Qwen3.8-27B
+42266	20	pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2		gguf	DeepSeek-V4.1-Flash
+42266	20	pyrodog/DeepSeek-V4.1-Flash-UNCENSORED-DwarfStar-Q2		gguf	DeepSeek-V4-Flash
+42008	162	QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4	transformers	vllm,sglang,transformers,safetensors,nvfp4,compressed-tensors	Qwen3.8-27B
+41712	236	DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-L-Uncensored-NM-DAU-NEO-MTP-GGUF		gguf	Qwen3.8-27B
+41582	2	abliterant/Qwen3.8-27B-RANA-abliterated-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+41116	126	JonathanColetti/Qwen3.8-27B-Uncensored	transformers	transformers,safetensors	Qwen3.8-27B
+40796	42	amd/Qwen3.8-27B-Quark-AWQ-MXFP4	transformers	transformers,safetensors,mxfp4,awq	Qwen3.8-27B
+40437	53	pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+40437	53	pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF	gguf	gguf	Flash-Next
+39391	93	DavidAU/Qwen3.8-27B-TWIN-TURBO-Fable-Cold-Fusion-709-ULTRA-HERETIC-Uncensored-NM-DAU-NEO-MTP-GGUF		gguf	Qwen3.8-27B
+39303	19	twolven/Qwen3.8-27B-abliterated-AWQ-MTP	transformers	vllm,transformers,safetensors,awq,compressed-tensors	Qwen3.8-27B
+39046	4	avyukth/Qwen3.8-27B-AWQ-INT4	transformers	vllm,transformers,safetensors,awq,compressed-tensors	Qwen3.8-27B
+38929	66	agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+38929	66	agentionai/Qwen3.8-Flash-Next-Gyro-Coder-GGUF	gguf	gguf	Flash-Next
+38903	11	Adolphsson/DeepSeek-V4.1-Flash-UNCENSORED-GGUF		gguf	DeepSeek-V4.1-Flash
+38903	11	Adolphsson/DeepSeek-V4.1-Flash-UNCENSORED-GGUF		gguf	DeepSeek-V4-Flash
+38860	354	deepseek-ai/DeepSeek-V4-Flash-Base		safetensors	DeepSeek-V4-Flash
+38313	12	Barding-Defense/Qwen3.8-27B-huihui-abliterated-NVFP4-NInfer	ninfer	nvfp4	Qwen3.8-27B
+38061	6	mradermacher/Huihui-Qwen3.8-27B-abliterated-GGUF	transformers	gguf,transformers	Qwen3.8-27B
+37824	0	WaveCut/Qwen3.8-Flash-Next-ngram-table-NInfer-v3	ninfer	gguf	Qwen3.8-Flash-Next
+37824	0	WaveCut/Qwen3.8-Flash-Next-ngram-table-NInfer-v3	ninfer	gguf	Flash-Next
+37097	12	dongfangshuo/Dongfangshuo-Qwen3.8-Flash-Next-NSFW	transformers	gguf,transformers,safetensors,strata,llama.cpp	Qwen3.8-Flash-Next
+37097	12	dongfangshuo/Dongfangshuo-Qwen3.8-Flash-Next-NSFW	transformers	gguf,transformers,safetensors,strata,llama.cpp	Flash-Next
+37073	13	peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF		gguf,maya	GLM-5.3-Flash
+37073	13	peasantsmith/GLM-5.3-Flash-Maya-M-Derisked-IQ2_S-GGUF		gguf,maya	GLM-5.3
+36777	5	lxe/DeepSeek-V4.1-Flash-1017-dsx-t16	dsx	gguf,exl3	DeepSeek-V4.1-Flash
+36777	5	lxe/DeepSeek-V4.1-Flash-1017-dsx-t16	dsx	gguf,exl3	DeepSeek-V4-Flash
+36525	1	amd/MiniMax-M3-MXFP4-AttnFP8	transformers	transformers,safetensors,mxfp4	MiniMax-M3
+36500	61	zai-org/GLM-5.3-BF16	transformers	transformers,safetensors	GLM-5.3
+36201	22	mrfakename/DeepSeek-V4.1-Flash-1017-GGUF		gguf,llama.cpp	DeepSeek-V4.1-Flash
+36201	22	mrfakename/DeepSeek-V4.1-Flash-1017-GGUF		gguf,llama.cpp	DeepSeek-V4-Flash
+36182	10	Lucebox/DeepSeek-V4.1-Flash-1017-ROCMFP-GGUF		gguf	DeepSeek-V4.1-Flash
+36182	10	Lucebox/DeepSeek-V4.1-Flash-1017-ROCMFP-GGUF		gguf	DeepSeek-V4-Flash
+35820	97	lued/Qwen3.8-27B-INT8-W8A16-MTP	vllm	vllm,safetensors,compressed-tensors	Qwen3.8-27B
+34836	127	nvidia/DeepSeek-V4.1-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4.1-Flash
+34836	127	nvidia/DeepSeek-V4.1-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4-Flash
+34218	57	unsloth/Qwen3.8-27B		safetensors	Qwen3.8-27B
+34090	307	autotrust/Qwen3.8-Flash-Next-E384-FP4-Local	vllm	vllm,safetensors,nvfp4	Qwen3.8-Flash-Next
+34090	307	autotrust/Qwen3.8-Flash-Next-E384-FP4-Local	vllm	vllm,safetensors,nvfp4	Flash-Next
+33551	481	orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+33551	481	orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+32693	38	huihui-ai/Huihui-DeepSeek-V4-Flash-Vision-Exp-abliterated-GGUF	transformers	gguf,transformers	DeepSeek-V4-Flash
+32682	11	hardhant/Qwen3.8-Flash-Next-FP4-Local-Strata	gguf	gguf,nvfp4,strata	Qwen3.8-Flash-Next
+32682	11	hardhant/Qwen3.8-Flash-Next-FP4-Local-Strata	gguf	gguf,nvfp4,strata	Flash-Next
+31804	119	huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF	transformers	gguf,transformers,strata,maya	DeepSeek-V4.1-Flash
+31804	119	huihui-ai/Huihui-DeepSeek-V4.1-Flash-1017-abliterated-GGUF	transformers	gguf,transformers,strata,maya	DeepSeek-V4-Flash
+31059	383	nvidia/Qwen3.8-Flash-Next-FP4-Local	Model Optimizer	safetensors	Qwen3.8-Flash-Next
+31059	383	nvidia/Qwen3.8-Flash-Next-FP4-Local	Model Optimizer	safetensors	Flash-Next
+31035	15	fleetml/Qwen3.8-27B-Uncensored-NVFP4-RTX5090	transformers	sglang,transformers,safetensors,nvfp4	Qwen3.8-27B
+31024	92	nvidia/MiniMax-M3-NVFP4		safetensors,nvfp4	MiniMax-M3
+30882	191	outsourc-e/Qwen3.8-27B-Unleashed-GGUF	gguf	gguf	Qwen3.8-27B
+30854	4	vcruz305/GLM-5.3-Flash-GGUF	gguf	gguf,llama.cpp	GLM-5.3-Flash
+30854	4	vcruz305/GLM-5.3-Flash-GGUF	gguf	gguf,llama.cpp	GLM-5.3
+30761	20	pentacoxian-dev/Qwen3.8-Flash-Next-IQ3E-Q8D-MTP-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+30761	20	pentacoxian-dev/Qwen3.8-Flash-Next-IQ3E-Q8D-MTP-GGUF	gguf	gguf,llama.cpp	Flash-Next
+30635	0	Arki05/Qwen3.8-27B-GGUF-shards		gguf	Qwen3.8-27B
+30534	9	IsValorum/Swift-1.5-Qwen3.8-27B-Uncensored-MTP-VAL-APEX-I-MiniPlus-V3-GGUF	gguf	gguf,llama.cpp	Qwen3.8-27B
+30316	0	win10/EVE-27b-XENO-HAT-DeepSeek-V4-Flash		safetensors	DeepSeek-V4-Flash
+30302	2	cc1244578151/Qwen3.8-Flash-Next-Abliterated-Uncensored-GGUF		gguf	Qwen3.8-Flash-Next
+30302	2	cc1244578151/Qwen3.8-Flash-Next-Abliterated-Uncensored-GGUF		gguf	Flash-Next
+30247	5	Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata	strata	gguf,nvfp4,strata	Qwen3.8-Flash-Next
+30247	5	Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata	strata	gguf,nvfp4,strata	Flash-Next
+30211	548	MiniMaxAI/MiniMax-M3.1-Flash	transformers	transformers,safetensors	MiniMax-M3
+30123	5	lte-ai/GLM-5.3-Flash-Strata-Q2Q3-Experts		gguf,strata	GLM-5.3-Flash
+30123	5	lte-ai/GLM-5.3-Flash-Strata-Q2Q3-Experts		gguf,strata	GLM-5.3
+29412	5	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+29412	5	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-DwarfStar-GGUF	gguf	gguf	DeepSeek-V4-Flash
+29361	9	DatKurai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-Uncen-IQ1-332Exp-GGUF	strata	gguf,strata	Qwen3.8-Flash-Next
+29361	9	DatKurai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-Uncen-IQ1-332Exp-GGUF	strata	gguf,strata	Flash-Next
+29119	28	lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF	gguf	gguf,llama.cpp	GLM-5.3-Flash
+29119	28	lapadatbogdan/GLM-5.3-Flash-Coder-RCO-152E-GGUF	gguf	gguf,llama.cpp	GLM-5.3
+29025	22	AliceThirty/GLM-5.3-Flash-UNCENSORED-GGUF		gguf	GLM-5.3-Flash
+29025	22	AliceThirty/GLM-5.3-Flash-UNCENSORED-GGUF		gguf	GLM-5.3
+28642	73	autotrust/GLM5.3-Flash-E224-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3-Flash
+28642	73	autotrust/GLM5.3-Flash-E224-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3
+27938	120	nvidia/DeepSeek-V4-Flash-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4-Flash
+27920	12	peasantsmith/MiniMax-M3.1-Flash-Maya-GGUF		gguf,safetensors,maya	MiniMax-M3
+27883	4	davetha/Qwen3.8-Flash-Next-DERISKED-W4A16-AWQ	transformers	vllm,transformers,safetensors,awq,compressed-tensors	Qwen3.8-Flash-Next
+27883	4	davetha/Qwen3.8-Flash-Next-DERISKED-W4A16-AWQ	transformers	vllm,transformers,safetensors,awq,compressed-tensors	Flash-Next
+27554	1	amd/GLM-5.3-Flash-Quark-MXFP4		safetensors,mxfp4	GLM-5.3-Flash
+27554	1	amd/GLM-5.3-Flash-Quark-MXFP4		safetensors,mxfp4	GLM-5.3
+26545	1059	autotrust/Qwen3.8-Flash-Next-E384-FP4-V2	vllm	vllm,safetensors,nvfp4	Qwen3.8-Flash-Next
+26545	1059	autotrust/Qwen3.8-Flash-Next-E384-FP4-V2	vllm	vllm,safetensors,nvfp4	Flash-Next
+25979	8	Maximilian228/OrcaRouter-Qwen3.8-Flash-Next-Uncensored-NVFP4-GPTQ-Strata	strata	gguf,nvfp4,strata,gptq	Qwen3.8-Flash-Next
+25979	8	Maximilian228/OrcaRouter-Qwen3.8-Flash-Next-Uncensored-NVFP4-GPTQ-Strata	strata	gguf,nvfp4,strata,gptq	Flash-Next
+25967	317	orcarouter/GLM-5.3-Flash-Uncensored-FP8	transformers	transformers,safetensors	GLM-5.3-Flash
+25967	317	orcarouter/GLM-5.3-Flash-Uncensored-FP8	transformers	transformers,safetensors	GLM-5.3
+25934	829	dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+25934	829	dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8	transformers	transformers,safetensors	DeepSeek-V4-Flash
+25143	19	alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Coder-Strata-GGUF	gguf	gguf,strata	Qwen3.8-Flash-Next
+25143	19	alesha-pro/Qwen3.8-Flash-Next-abliterated-GSQ-RCO-Coder-Strata-GGUF	gguf	gguf,strata	Flash-Next
+25114	1	fairfieldt/Qwen3.8-Flash-Next-NVFP4-QAD-GGUF		gguf,nvfp4	Qwen3.8-Flash-Next
+25114	1	fairfieldt/Qwen3.8-Flash-Next-NVFP4-QAD-GGUF		gguf,nvfp4	Flash-Next
+24732	27	autotrust/GLM5.3-Flash-E192-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3-Flash
+24732	27	autotrust/GLM5.3-Flash-E192-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3
+24431	6	antirez/glm-5.3-gguf		gguf	GLM-5.3
+24364	6	UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF		gguf	Qwen3.8-Flash-Next
+24364	6	UltimateIntent/Qwen3.8-Flash-Next-Abliterated-s1.5-GGUF		gguf	Flash-Next
+23816	17	RadixArk/GLM-5.3-NVFP4	Model Optimizer	safetensors,nvfp4	GLM-5.3
+23518	5	Maximilian228/Huihui-Qwen3.8-Flash-Next-abliterated-NVFP4-GPTQ-Strata		gguf,nvfp4,strata,gptq	Qwen3.8-Flash-Next
+23518	5	Maximilian228/Huihui-Qwen3.8-Flash-Next-abliterated-NVFP4-GPTQ-Strata		gguf,nvfp4,strata,gptq	Flash-Next
+23476	38	IndrasMirror/DeepSeek-V4.1-Flash-1017-XQ-Uncensored		gguf,strata,gptq	DeepSeek-V4.1-Flash
+23476	38	IndrasMirror/DeepSeek-V4.1-Flash-1017-XQ-Uncensored		gguf,strata,gptq	DeepSeek-V4-Flash
+23254	0	mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-i1-GGUF	transformers	gguf,transformers	Qwen3.8-Flash-Next
+23254	0	mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-i1-GGUF	transformers	gguf,transformers	Flash-Next
+22926	89	agentionai/Qwen3.8-Flash-Next-ROCmFP4-FAST-imatrix-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+22926	89	agentionai/Qwen3.8-Flash-Next-ROCmFP4-FAST-imatrix-GGUF	gguf	gguf	Flash-Next
+22851	260	unsloth/DeepSeek-V4-Flash-GGUF		gguf	DeepSeek-V4-Flash
+22658	22	pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+22658	22	pfeifferj/DeepSeek-V4.1-Flash-GSQ-RCO-GGUF	gguf	gguf	DeepSeek-V4-Flash
+22460	2	auto7x/OrcaRouter-Qwen3.8-Flash-Next-Uncensored-ModelOpt-NVFP4-GGUF	transformers	gguf,transformers,nvfp4,strata	Qwen3.8-Flash-Next
+22460	2	auto7x/OrcaRouter-Qwen3.8-Flash-Next-Uncensored-ModelOpt-NVFP4-GGUF	transformers	gguf,transformers,nvfp4,strata	Flash-Next
+22326	128	incoai/GLM-5.3-Flash-DFlash2	transformers	sglang,transformers,safetensors,dflash	GLM-5.3-Flash
+22326	128	incoai/GLM-5.3-Flash-DFlash2	transformers	sglang,transformers,safetensors,dflash	GLM-5.3
+22298	17	softwareweaver/GLM-5.3-Uncensored-GGUF	gguf	gguf	GLM-5.3
+22228	1	wy2pay/Qwen3.8-Flash-Next-abliterated-GGUF-IQ4XS		gguf	Qwen3.8-Flash-Next
+22228	1	wy2pay/Qwen3.8-Flash-Next-abliterated-GGUF-IQ4XS		gguf	Flash-Next
+22128	3	OneNexus/GLM-5.3-Flash-MXFP4	transformers	sglang,transformers,safetensors,mxfp4	GLM-5.3-Flash
+22128	3	OneNexus/GLM-5.3-Flash-MXFP4	transformers	sglang,transformers,safetensors,mxfp4	GLM-5.3
+21833	5	amd/MiniMax-M3-MXFP4	transformers	transformers,safetensors,mxfp4	MiniMax-M3
+21511	11	mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF		gguf	DeepSeek-V4.1-Flash
+21511	11	mrfakename/DeepSeek-V4.1-Flash-1017-abliterated-GGUF		gguf	DeepSeek-V4-Flash
+20876	36	pfeifferj/GLM-5.3-Flash-GSQ-RCO-GGUF	gguf	gguf	GLM-5.3-Flash
+20876	36	pfeifferj/GLM-5.3-Flash-GSQ-RCO-GGUF	gguf	gguf	GLM-5.3
+20481	163	orcarouter/GLM-5.3-Flash-Uncensored-GGUF	gguf	gguf,llama.cpp	GLM-5.3-Flash
+20481	163	orcarouter/GLM-5.3-Flash-Uncensored-GGUF	gguf	gguf,llama.cpp	GLM-5.3
+20389	8	Jundot/DeepSeek-V4.1-Flash-oQ4e-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+20389	8	Jundot/DeepSeek-V4.1-Flash-oQ4e-mtp	mlx	mlx,safetensors	DeepSeek-V4-Flash
+20332	44	vcruz305/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+20332	44	vcruz305/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+20208	49	unsloth/MiniMax-M3.1-Flash-GGUF		gguf	MiniMax-M3
+20000	34	0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+20000	34	0bserverx/RVN-Qwen3.8-Flash-Next-Abliterated-Uncensored-GGUF	gguf	gguf,llama.cpp	Flash-Next
+19222	8	LyJonathan/MiniMax-M3.1-Flash-GGUF		gguf	MiniMax-M3
+19100	12	Solstice-AI/DeepSeek-V4.1-Flash-UNCENSORED-Protium-GGUF		gguf,vllm,sglang,llama.cpp	DeepSeek-V4.1-Flash
+19100	12	Solstice-AI/DeepSeek-V4.1-Flash-UNCENSORED-Protium-GGUF		gguf,vllm,sglang,llama.cpp	DeepSeek-V4-Flash
+18967	13	slider-meister-pub/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+18967	13	slider-meister-pub/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-GGUF	gguf	gguf	Flash-Next
+18747	3	boxrunner/Qwen3.8-Flash-Next-IQ3_S-GGUF		gguf	Qwen3.8-Flash-Next
+18747	3	boxrunner/Qwen3.8-Flash-Next-IQ3_S-GGUF		gguf	Flash-Next
+18306	5	Jundot/GLM-5.3-Flash-oQ4e-mtp	mlx	mlx,safetensors	GLM-5.3-Flash
+18306	5	Jundot/GLM-5.3-Flash-oQ4e-mtp	mlx	mlx,safetensors	GLM-5.3
+18190	45	kaushikvira/DeepSeek-V4.1-Flash-1017-GSQ-agentic-strata	strata	gguf,safetensors,strata	DeepSeek-V4.1-Flash
+18190	45	kaushikvira/DeepSeek-V4.1-Flash-1017-GSQ-agentic-strata	strata	gguf,safetensors,strata	DeepSeek-V4-Flash
+18097	46	mazinb/Qwen3.8-Flash-Next-Uncensored-NVFP4	transformers	vllm,transformers,safetensors,nvfp4	Qwen3.8-Flash-Next
+18097	46	mazinb/Qwen3.8-Flash-Next-Uncensored-NVFP4	transformers	vllm,transformers,safetensors,nvfp4	Flash-Next
+17961	21	DogContext/GLM-5.3-Flash-Uncensored-Q2-ds4	ds4	gguf	GLM-5.3-Flash
+17961	21	DogContext/GLM-5.3-Flash-Uncensored-Q2-ds4	ds4	gguf	GLM-5.3
+17956	9	Jundot/DeepSeek-V4-Flash-0731-oQ4e-mtp	mlx	mlx,safetensors	DeepSeek-V4-Flash
+17549	4	mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF	transformers	gguf,transformers	Qwen3.8-Flash-Next
+17549	4	mradermacher/Huihui-Qwen3.8-Flash-Next-abliterated-GGUF	transformers	gguf,transformers	Flash-Next
+17412	31	Inferact/Qwen3.8-Flash-Next-NVFP4	transformers	transformers,safetensors,nvfp4	Qwen3.8-Flash-Next
+17412	31	Inferact/Qwen3.8-Flash-Next-NVFP4	transformers	transformers,safetensors,nvfp4	Flash-Next
+17174	7	lmstudio-community/DeepSeek-V4-Flash-0731-GGUF		gguf	DeepSeek-V4-Flash
+17063	7	BattleGhost/Qwen3.8-Flash-Next-UNCENSORED-IQ2_XXS-GGUF	llama.cpp	gguf,llama.cpp	Qwen3.8-Flash-Next
+17063	7	BattleGhost/Qwen3.8-Flash-Next-UNCENSORED-IQ2_XXS-GGUF	llama.cpp	gguf,llama.cpp	Flash-Next
+16875	4	spiritfather/cyberneurova-Qwen3.8-Flash-Next-i1-GGUF	llama.cpp	gguf,llama.cpp	Qwen3.8-Flash-Next
+16875	4	spiritfather/cyberneurova-Qwen3.8-Flash-Next-i1-GGUF	llama.cpp	gguf,llama.cpp	Flash-Next
+16735	9	DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF	strata	gguf,strata	Qwen3.8-Flash-Next
+16735	9	DatKurai/Qwen3.8-Flash-Next-GSQ-RCO-Coder-Uncen-IQ1_M-GGUF	strata	gguf,strata	Flash-Next
+16644	15	Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+16644	15	Abiray/Qwen3.8-Flash-Next-Orca-Abliterated-GSQ-RCO-Coder-GGUF	gguf	gguf,llama.cpp	Flash-Next
+16417	182	dealignai/GLM-5.3-Flash-UNCENSORED-FP8		safetensors	GLM-5.3-Flash
+16417	182	dealignai/GLM-5.3-Flash-UNCENSORED-FP8		safetensors	GLM-5.3
+16196	77	incoai/Qwen3.8-Flash-Next-DFlash2	transformers	sglang,transformers,safetensors,dflash	Qwen3.8-Flash-Next
+16196	77	incoai/Qwen3.8-Flash-Next-DFlash2	transformers	sglang,transformers,safetensors,dflash	Flash-Next
+15276	5	alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF	gguf	gguf,maya	GLM-5.3-Flash
+15276	5	alesha-pro/GLM-5.3-Flash-abliterated-Maya-M-GGUF	gguf	gguf,maya	GLM-5.3
+14868	2	ScottzillaSystems/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Qwen3.8-Flash-Next
+14868	2	ScottzillaSystems/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF	gguf	gguf	Flash-Next
+14761	49	RedHatAI/GLM-5.3-Flash-NVFP4	transformers	vllm,transformers,safetensors,nvfp4,compressed-tensors	GLM-5.3-Flash
+14761	49	RedHatAI/GLM-5.3-Flash-NVFP4	transformers	vllm,transformers,safetensors,nvfp4,compressed-tensors	GLM-5.3
+14674	10	Lucebox/DeepSeek-V4.1-Flash-ROCMFP23-GGUF		gguf	DeepSeek-V4.1-Flash
+14674	10	Lucebox/DeepSeek-V4.1-Flash-ROCMFP23-GGUF		gguf	DeepSeek-V4-Flash
+14366	7	Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ4e-DFlash2	mlx	gguf,mlx,safetensors,dflash	GLM-5.3-Flash
+14366	7	Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ4e-DFlash2	mlx	gguf,mlx,safetensors,dflash	GLM-5.3
+14232	0	PrimeIntellect/DeepSeek-V4-Flash-Base-bf16		safetensors	DeepSeek-V4-Flash
+14079	8	cygnal/Qwen3.8-Flash-Next-Heretic2-IQ4XS-NGQ4-GGUF	llama-cpp	gguf	Qwen3.8-Flash-Next
+14079	8	cygnal/Qwen3.8-Flash-Next-Heretic2-IQ4XS-NGQ4-GGUF	llama-cpp	gguf	Flash-Next
+13869	562	dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+13869	562	dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8	transformers	transformers,safetensors	DeepSeek-V4-Flash
+13853	2	modal-labs/GLM-5.3-NVFP4-DFlash	transformers	sglang,transformers,safetensors,nvfp4,dflash	GLM-5.3
+13769	2	Schiltmans/Qwen3.8-Flash-Next-Coder-cut240		gguf	Qwen3.8-Flash-Next
+13769	2	Schiltmans/Qwen3.8-Flash-Next-Coder-cut240		gguf	Flash-Next
+13235	2	manuuuel/mica-qwen3.8-flash-next-q4		gguf	Qwen3.8-Flash-Next
+13235	2	manuuuel/mica-qwen3.8-flash-next-q4		gguf	Flash-Next
+13118	65	sh0wie/Qwen3.8-Flash-Next-REAP-288-MLX-4bit	mlx-vlm	mlx,safetensors	Qwen3.8-Flash-Next
+13118	65	sh0wie/Qwen3.8-Flash-Next-REAP-288-MLX-4bit	mlx-vlm	mlx,safetensors	Flash-Next
+13090	2	him0413/Qwen3.8-Flash-Next-Uncensored-Q4_K_M-MTP	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+13090	2	him0413/Qwen3.8-Flash-Next-Uncensored-Q4_K_M-MTP	gguf	gguf,llama.cpp	Flash-Next
+12791	5	amd/Qwen3.8-Flash-Next-Quark-MXFP4	transformers	transformers,safetensors,mxfp4	Qwen3.8-Flash-Next
+12791	5	amd/Qwen3.8-Flash-Next-Quark-MXFP4	transformers	transformers,safetensors,mxfp4	Flash-Next
+12786	9	neuralll/GLM-5.3-Flash-GSQ-RCO-3.0bit-Q4Kattn-GGUF	gguf	gguf	GLM-5.3-Flash
+12786	9	neuralll/GLM-5.3-Flash-GSQ-RCO-3.0bit-Q4Kattn-GGUF	gguf	gguf	GLM-5.3
+12676	2	DarkKitsune/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-PLE-50pct	llama.cpp	gguf,llama.cpp	Qwen3.8-Flash-Next
+12676	2	DarkKitsune/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-PLE-50pct	llama.cpp	gguf,llama.cpp	Flash-Next
+12616	13	ji-farthing/Qwen3.8-Flash-Next-Uncensored-ik-llama-GGUF		gguf	Qwen3.8-Flash-Next
+12616	13	ji-farthing/Qwen3.8-Flash-Next-Uncensored-ik-llama-GGUF		gguf	Flash-Next
+12460	2	WaveCut/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-NInfer-v3	ninfer	gguf,dflash	Qwen3.8-Flash-Next
+12460	2	WaveCut/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-NInfer-v3	ninfer	gguf,dflash	Flash-Next
+12428	6	lmstudio-community/Qwen3.8-Flash-Next-GGUF		gguf	Qwen3.8-Flash-Next
+12428	6	lmstudio-community/Qwen3.8-Flash-Next-GGUF		gguf	Flash-Next
+12056	4	smalinin/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+12056	4	smalinin/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+12047	0	AhmedPPL/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF	transformers	gguf,transformers,strata,llama.cpp	Qwen3.8-Flash-Next
+12047	0	AhmedPPL/Huihui-Qwen3.8-Flash-Next-abliterated-v2-GGUF	transformers	gguf,transformers,strata,llama.cpp	Flash-Next
+11804	30	autotrust/GLM-5.3-Flash-GGUF-DGX-Spark		gguf,llama.cpp	GLM-5.3-Flash
+11804	30	autotrust/GLM-5.3-Flash-GGUF-DGX-Spark		gguf,llama.cpp	GLM-5.3
+11526	2	doth4580/Qwen3.8-Flash-Next-EXL3-4.05bpw	trellis	exl3,safetensors	Qwen3.8-Flash-Next
+11526	2	doth4580/Qwen3.8-Flash-Next-EXL3-4.05bpw	trellis	exl3,safetensors	Flash-Next
+11490	11	Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ8e-DFlash2	mlx	gguf,mlx,safetensors,dflash	GLM-5.3-Flash
+11490	11	Solstice-AI/GLM-5.3-Flash-UNCENSORED-mlx-oQ8e-DFlash2	mlx	gguf,mlx,safetensors,dflash	GLM-5.3
+11359	4	alesha-pro/Qwen3.8-Flash-Next-S-abliterated-Strata-GGUF	gguf	gguf,strata	Qwen3.8-Flash-Next
+11359	4	alesha-pro/Qwen3.8-Flash-Next-S-abliterated-Strata-GGUF	gguf	gguf,strata	Flash-Next
+11312	9	rSalone/Qwen3.8-Flash-Next-GSQ-RCO-uncensored-q8g-GGUF		gguf,strata	Qwen3.8-Flash-Next
+11312	9	rSalone/Qwen3.8-Flash-Next-GSQ-RCO-uncensored-q8g-GGUF		gguf,strata	Flash-Next
+11127	4	BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF	llama.cpp	gguf,llama.cpp	GLM-5.3-Flash
+11127	4	BoldingBuilds/GLM-5.3-Flash-Uncensored-GGUF	llama.cpp	gguf,llama.cpp	GLM-5.3
+11055	0	Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF		gguf,maya	DeepSeek-V4.1-Flash
+11055	0	Adolphsson/DeepSeek-V4.1-Flash-1017-UNCENSORED-MTP-Maya-Q4-K-IQ4-GGUF		gguf,maya	DeepSeek-V4-Flash
+10978	170	unsloth/MiniMax-M3-GGUF	transformers	gguf,transformers	MiniMax-M3
+10575	22	IndrasMirror/DeepSeek-V4.1-Flash-GSQ-Uncensored		gguf,strata,gptq	DeepSeek-V4.1-Flash
+10575	22	IndrasMirror/DeepSeek-V4.1-Flash-GSQ-Uncensored		gguf,strata,gptq	DeepSeek-V4-Flash
+10366	5	jedisct1/DeepSeek-V4-Flash-imatrix-aligned	gguf	gguf	DeepSeek-V4-Flash
+10327	8	bartowski/GLM-5.3-Flash-BF16-GGUF		gguf	GLM-5.3-Flash
+10327	8	bartowski/GLM-5.3-Flash-BF16-GGUF		gguf	GLM-5.3
+10308	46	Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed	mtplx	mlx,safetensors	Qwen3.8-Flash-Next
+10308	46	Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Speed	mtplx	mlx,safetensors	Flash-Next
+10092	0	PrimeIntellect/DeepSeek-V4-Flash-0731-bf16	transformers	transformers,safetensors	DeepSeek-V4-Flash
+10061	29	mrfakename/DeepSeek-V4.1-Flash-1017-abliterated		gguf,safetensors	DeepSeek-V4.1-Flash
+10061	29	mrfakename/DeepSeek-V4.1-Flash-1017-abliterated		gguf,safetensors	DeepSeek-V4-Flash
+9769	10	windowsxp811203/Qwen3.8-Flash-Next-Abliterated-GGUF	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+9769	10	windowsxp811203/Qwen3.8-Flash-Next-Abliterated-GGUF	gguf	gguf,llama.cpp	Flash-Next
+9688	0	kevinzhou21/Qwen3.5-9B-Distill-Deepseek-V4.1-Flash-20261004		gguf,llama.cpp	DeepSeek-V4.1-Flash
+9688	0	kevinzhou21/Qwen3.5-9B-Distill-Deepseek-V4.1-Flash-20261004		gguf,llama.cpp	DeepSeek-V4-Flash
+9676	62	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+9676	62	AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+9598	24	autotrust/GLM5.3-Flash-E256-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3-Flash
+9598	24	autotrust/GLM5.3-Flash-E256-DGX-Spark	vllm	vllm,safetensors,nvfp4	GLM-5.3
+9357	45	dealignai/Qwen3.8-Flash-Next-CYBERSECURITY-NVFP4	sglang	sglang,safetensors,nvfp4	Qwen3.8-Flash-Next
+9357	45	dealignai/Qwen3.8-Flash-Next-CYBERSECURITY-NVFP4	sglang	sglang,safetensors,nvfp4	Flash-Next
+9060	1	90-008/Swift-1.5-Qwen3.8-Flash-Next-REAP-Pruned-GGUF		gguf,llama.cpp	Qwen3.8-Flash-Next
+9060	1	90-008/Swift-1.5-Qwen3.8-Flash-Next-REAP-Pruned-GGUF		gguf,llama.cpp	Flash-Next
+8967	4	amd/GLM-5.3-Quark-MXFP4-AttnFP8	transformers	transformers,safetensors,mxfp4	GLM-5.3
+8869	58	ddalcu/Qwen3.8-Flash-Next-MLX-Serve-mixed-4-8bit	mlx-serve	mlx,safetensors	Qwen3.8-Flash-Next
+8869	58	ddalcu/Qwen3.8-Flash-Next-MLX-Serve-mixed-4-8bit	mlx-serve	mlx,safetensors	Flash-Next
+8800	4	lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit	dsx	gguf,gptq	DeepSeek-V4.1-Flash
+8800	4	lxe/DeepSeek-V4.1-Flash-1017-dsx-2bit	dsx	gguf,gptq	DeepSeek-V4-Flash
+8729	4	bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw	exllamav3	exl3,safetensors	DeepSeek-V4.1-Flash
+8729	4	bertholomus/DeepSeek-V4.1-Flash-1017-EXL3-2.5bpw	exllamav3	exl3,safetensors	DeepSeek-V4-Flash
+8646	37	huihui-ai/Huihui-GLM-5.3-abliterated-GGUF	transformers	gguf,transformers	GLM-5.3
+8621	6	mradermacher/Qwen3.8-Flash-Next-i1-GGUF	transformers	gguf,transformers	Qwen3.8-Flash-Next
+8621	6	mradermacher/Qwen3.8-Flash-Next-i1-GGUF	transformers	gguf,transformers	Flash-Next
+8568	37	Intel/Qwen3.8-Flash-Next-W4A16-AutoRound	transformers	transformers,safetensors	Qwen3.8-Flash-Next
+8568	37	Intel/Qwen3.8-Flash-Next-W4A16-AutoRound	transformers	transformers,safetensors	Flash-Next
+8501	6	meshllm/GLM-5.3-Flash-UD-Q4_K_XL-layers	mesh-llm	gguf	GLM-5.3-Flash
+8501	6	meshllm/GLM-5.3-Flash-UD-Q4_K_XL-layers	mesh-llm	gguf	GLM-5.3
+8355	1	hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash	gguf	gguf,safetensors,dflash,strata	Qwen3.8-Flash-Next
+8355	1	hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash	gguf	gguf,safetensors,dflash,strata	Flash-Next
+8248	10	ggml-org/GLM-5.3-Flash-GGUF		gguf	GLM-5.3-Flash
+8248	10	ggml-org/GLM-5.3-Flash-GGUF		gguf	GLM-5.3
+8185	142	nvidia/GLM-5.3-Flash-FP4-Local	Model Optimizer	safetensors	GLM-5.3-Flash
+8185	142	nvidia/GLM-5.3-Flash-FP4-Local	Model Optimizer	safetensors	GLM-5.3
+8174	5	apetersson/DeepSeek-V4.1-Flash-MixedQ2-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+8174	5	apetersson/DeepSeek-V4.1-Flash-MixedQ2-GGUF	gguf	gguf	DeepSeek-V4-Flash
+8117	9	KeinNiemand/DeepSeek-V4-Flash-0731-IK_GGUF		gguf,mxfp4,llama.cpp	DeepSeek-V4-Flash
+8001	0	NeosQ/Qwen3.8-Flash-Next-Uncensored-UD-Q4_K_XL	gguf	gguf	Qwen3.8-Flash-Next
+8001	0	NeosQ/Qwen3.8-Flash-Next-Uncensored-UD-Q4_K_XL	gguf	gguf	Flash-Next
+7970	3	icecubetr/DeepSeek-V4.1-Flash-1017-dsx-2.6bit	dsx	gguf,gptq	DeepSeek-V4.1-Flash
+7970	3	icecubetr/DeepSeek-V4.1-Flash-1017-dsx-2.6bit	dsx	gguf,gptq	DeepSeek-V4-Flash
+7910	2	TensorFold/Qwen3.8-Flash-Next-MLX-2bit-MTP	mlx	mlx,safetensors	Qwen3.8-Flash-Next
+7910	2	TensorFold/Qwen3.8-Flash-Next-MLX-2bit-MTP	mlx	mlx,safetensors	Flash-Next
+7854	10	cygnal/Qwen3.8-Flash-Next-Uncensored-IQ4XS-NGQ4-GGUF		gguf,llama.cpp	Qwen3.8-Flash-Next
+7854	10	cygnal/Qwen3.8-Flash-Next-Uncensored-IQ4XS-NGQ4-GGUF		gguf,llama.cpp	Flash-Next
+7756	10	Solstice-AI/GLM-5.3-Flash-UNCENSORED-NVFP4-DFlash2	Model Optimizer	gguf,vllm,sglang,safetensors,nvfp4,dflash	GLM-5.3-Flash
+7756	10	Solstice-AI/GLM-5.3-Flash-UNCENSORED-NVFP4-DFlash2	Model Optimizer	gguf,vllm,sglang,safetensors,nvfp4,dflash	GLM-5.3
+7677	3	apetersson/Qwen3.8-Flash-Next-Abliterated	gguf	gguf,llama.cpp	Qwen3.8-Flash-Next
+7677	3	apetersson/Qwen3.8-Flash-Next-Abliterated	gguf	gguf,llama.cpp	Flash-Next
+7583	16	mlx-community/Qwen3.8-Flash-Next-4bit	mlx	mlx,safetensors	Qwen3.8-Flash-Next
+7583	16	mlx-community/Qwen3.8-Flash-Next-4bit	mlx	mlx,safetensors	Flash-Next
+7525	27	ARC4NUM/Qwen3.8-Flash-Next-Uncensored-MLX-Serve-4bit	mlx-serve	mlx,safetensors	Qwen3.8-Flash-Next
+7525	27	ARC4NUM/Qwen3.8-Flash-Next-Uncensored-MLX-Serve-4bit	mlx-serve	mlx,safetensors	Flash-Next
+7439	7	julianmb/Qwen3.8-Flash-Next-IQ4_XS-GGUF		gguf	Qwen3.8-Flash-Next
+7284	56	mlx-community/DeepSeek-V4-Flash-2bit-DQ	mlx	mlx,safetensors	DeepSeek-V4-Flash
+7274	2	Sica-Quants-2/Minimax-M3-abliterated_GGUF	transformers	gguf,transformers	MiniMax-M3
+7144	33	mlx-community/DeepSeek-V4-Flash-4bit	mlx	mlx,safetensors	DeepSeek-V4-Flash
+7098	100	unsloth/DeepSeek-V4-Flash-Vision-Exp-GGUF	transformers	gguf,transformers	DeepSeek-V4-Flash
+6912	26	aj9o9/GLM-5.3-Flash-GGUF		gguf,llama.cpp	GLM-5.3-Flash
+6912	26	aj9o9/GLM-5.3-Flash-GGUF		gguf,llama.cpp	GLM-5.3
+6887	40	Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw	exllamav3	exl3,safetensors	DeepSeek-V4.1-Flash
+6887	40	Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw	exllamav3	exl3,safetensors	DeepSeek-V4-Flash
+6855	17	mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+6855	17	mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp	mlx	mlx,safetensors	DeepSeek-V4-Flash
+6831	3	inference-optimization/GLM-5.3-Flash-0.1B-A0.1B	transformers	transformers,safetensors	GLM-5.3-Flash
+6831	3	inference-optimization/GLM-5.3-Flash-0.1B-A0.1B	transformers	transformers,safetensors	GLM-5.3
+6719	16	puwaer/DeepSeek-V4-Flash-0731-reap-150b-gguf	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+6648	161	Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold-Ablit		exl3,safetensors	GLM-5.3-Flash
+6648	161	Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold-Ablit		exl3,safetensors	GLM-5.3
+6635	2	Baekpica/GLM-5.3-Flash-Uncensored-VQ-GGUF		gguf	GLM-5.3-Flash
+6635	2	Baekpica/GLM-5.3-Flash-Uncensored-VQ-GGUF		gguf	GLM-5.3
+6567	42	orcarouter/GLM-5.3-Flash-MLX	mlx	mlx,safetensors	GLM-5.3-Flash
+6567	42	orcarouter/GLM-5.3-Flash-MLX	mlx	mlx,safetensors	GLM-5.3
+6335	1	Baekpica/GLM-5.3-Flash-VQ-GGUF		gguf	GLM-5.3-Flash
+6335	1	Baekpica/GLM-5.3-Flash-VQ-GGUF		gguf	GLM-5.3
+6323	3	Baekpica/MiniMax-M3.1-Flash-VQ-GGUF		gguf	MiniMax-M3
+6317	54	dealignai/GLM-5.3-Flash-UNCENSORED-NVFP4		safetensors,nvfp4	GLM-5.3-Flash
+6317	54	dealignai/GLM-5.3-Flash-UNCENSORED-NVFP4		safetensors,nvfp4	GLM-5.3
+6165	28	apetersson/DeepSeek-V4.1-Flash-1017-Abliterated-MLX	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+6165	28	apetersson/DeepSeek-V4.1-Flash-1017-Abliterated-MLX	mlx	mlx,safetensors	DeepSeek-V4-Flash
+6119	58	LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw		exl3,safetensors	DeepSeek-V4.1-Flash
+6119	58	LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw		exl3,safetensors	DeepSeek-V4-Flash
+6038	0	elvezjp/DeepSeek-V4.1-Flash-1017-ELVEZ-Q2-gguf		gguf	DeepSeek-V4.1-Flash
+6038	0	elvezjp/DeepSeek-V4.1-Flash-1017-ELVEZ-Q2-gguf		gguf	DeepSeek-V4-Flash
+6033	0	eatang/GLM-5.3-Flash-4layer		safetensors	GLM-5.3-Flash
+6033	0	eatang/GLM-5.3-Flash-4layer		safetensors	GLM-5.3
+5948	15	Inferact/MiniMax-M3-EAGLE3	transformers	vllm,transformers,safetensors,eagle	MiniMax-M3
+5867	10	Anbeeld/GLM-5.3-Flash-DFlash2-GGUF	transformers	gguf,sglang,transformers,safetensors,dflash	GLM-5.3-Flash
+5867	10	Anbeeld/GLM-5.3-Flash-DFlash2-GGUF	transformers	gguf,sglang,transformers,safetensors,dflash	GLM-5.3
+5761	4	otheru/DeepSeek-V4-Flash-Vision-Strix-Halo-GGUF		gguf	DeepSeek-V4-Flash
+5478	32	AtomicChat/DeepSeek-V4-Flash-0731-GGUF	gguf	gguf,mxfp4,llama.cpp	DeepSeek-V4-Flash
+5451	5	AtlasCloud/DeepSeek-V4-Flash-0731-FP8-DSpark	sglang	sglang,safetensors	DeepSeek-V4-Flash
+5398	71	Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold		exl3,safetensors	GLM-5.3-Flash
+5398	71	Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold		exl3,safetensors	GLM-5.3
+5227	19	apetersson/DeepSeek-V4-Flash-Vision-Exp-Abliterated	transformers	gguf,transformers,safetensors	DeepSeek-V4-Flash
+5119	14	TensorFold/GLM-5.3-Flash-MLX-4bit-MTP	mlx	mlx,safetensors	GLM-5.3-Flash
+5119	14	TensorFold/GLM-5.3-Flash-MLX-4bit-MTP	mlx	mlx,safetensors	GLM-5.3
+5110	7	staccs/DeepSeek-V4.1-Flash-1017-abliterated-dealignai-lecore-vq11cal-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+5110	7	staccs/DeepSeek-V4.1-Flash-1017-abliterated-dealignai-lecore-vq11cal-GGUF	gguf	gguf	DeepSeek-V4-Flash
+5077	7	shashanth-27xA9/GLM-5.3-SuperExpert-v2-9.2GB		gguf,safetensors,llama.cpp	GLM-5.3
+5071	47	dealignai/GLM-5.3-Flash-CYBERSECURITY-W4A16		safetensors,compressed-tensors	GLM-5.3-Flash
+5071	47	dealignai/GLM-5.3-Flash-CYBERSECURITY-W4A16		safetensors,compressed-tensors	GLM-5.3
+4954	3	hell0ks/GLM-5.3-Flash-Uncensored-AWQ	transformers	transformers,safetensors,awq,compressed-tensors	GLM-5.3-Flash
+4954	3	hell0ks/GLM-5.3-Flash-Uncensored-AWQ	transformers	transformers,safetensors,awq,compressed-tensors	GLM-5.3
+4757	15	pipenetwork/GLM-5.3-Flash-MLX-mixed-4_8bit	mlx	mlx,safetensors	GLM-5.3-Flash
+4757	15	pipenetwork/GLM-5.3-Flash-MLX-mixed-4_8bit	mlx	mlx,safetensors	GLM-5.3
+4487	20	autotrust/GLM-5.3-GGUF-DGX-Spark		gguf,llama.cpp	GLM-5.3
+4455	1	AMAImedia/DeepSeek-V4.1-Flash-1017-FP8-GGUF	transformers	gguf,transformers,safetensors	DeepSeek-V4.1-Flash
+4455	1	AMAImedia/DeepSeek-V4.1-Flash-1017-FP8-GGUF	transformers	gguf,transformers,safetensors	DeepSeek-V4-Flash
+4416	17	ukisai/Swift-1.5-GLM-5.3-Flash-GGUF	gguf	gguf,llama.cpp	GLM-5.3-Flash
+4416	17	ukisai/Swift-1.5-GLM-5.3-Flash-GGUF	gguf	gguf,llama.cpp	GLM-5.3
+4366	3	RedHatAI/GLM-5.3-MXFP4	transformers	vllm,transformers,safetensors,mxfp4,compressed-tensors	GLM-5.3
+4359	18	local-inference-lab/GLM-5.3-Flash-NVFP4-Spark	transformers	transformers,safetensors,nvfp4	GLM-5.3-Flash
+4359	18	local-inference-lab/GLM-5.3-Flash-NVFP4-Spark	transformers	transformers,safetensors,nvfp4	GLM-5.3
+4338	21	canada-quant/GLM-5.3-Flash-W4A16-MTP	transformers	vllm,transformers,safetensors,dflash,gptq,compressed-tensors	GLM-5.3-Flash
+4338	21	canada-quant/GLM-5.3-Flash-W4A16-MTP	transformers	vllm,transformers,safetensors,dflash,gptq,compressed-tensors	GLM-5.3
+4252	0	kevinzhou21/Qwen3.5-9B-Distill-Deepseek-V4.1-Flash-20261003		gguf,llama.cpp	DeepSeek-V4.1-Flash
+4252	0	kevinzhou21/Qwen3.5-9B-Distill-Deepseek-V4.1-Flash-20261003		gguf,llama.cpp	DeepSeek-V4-Flash
+4192	3	Inferact/MiniMax-M3-EAGLE3-GQA	transformers	vllm,transformers,safetensors,eagle	MiniMax-M3
+4117	27	ox-ox/DeepSeek-V4-Flash-0731-gguf-ds4		gguf	DeepSeek-V4-Flash
+4026	1	modal-labs/GLM-5.3-Flash-DFlash	transformers	sglang,transformers,safetensors,dflash	GLM-5.3-Flash
+4026	1	modal-labs/GLM-5.3-Flash-DFlash	transformers	sglang,transformers,safetensors,dflash	GLM-5.3
+4020	4	SixVolts/GLM-5.3-Flash-ewaste-edition-GGUF		gguf,llama.cpp	GLM-5.3-Flash
+4020	4	SixVolts/GLM-5.3-Flash-ewaste-edition-GGUF		gguf,llama.cpp	GLM-5.3
+4011	24	incoai/GLM-5.3-DFlash2	transformers	sglang,transformers,safetensors,dflash	GLM-5.3
+3975	22	wtdcode/GLM-5.3-Flash-AWQ-W4A16		safetensors,awq,compressed-tensors	GLM-5.3-Flash
+3975	22	wtdcode/GLM-5.3-Flash-AWQ-W4A16		safetensors,awq,compressed-tensors	GLM-5.3
+3970	34	apetersson/DeepSeek-V4-Flash-0731-Abliterated-DS4-Headroom128		gguf	DeepSeek-V4-Flash
+3965	2	pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF		gguf	DeepSeek-V4.1-Flash
+3965	2	pqhaz/DeepSeek-V4.1-Flash-1017-heretic-GGUF		gguf	DeepSeek-V4-Flash
+3900	0	kindlingai/deepseek-v4.1-flash-exlr8	trellis	mxfp4	DeepSeek-V4.1-Flash
+3900	0	kindlingai/deepseek-v4.1-flash-exlr8	trellis	mxfp4	DeepSeek-V4-Flash
+3850	6	OpensourceWTF/DeepSeek-V4.1-Flash-streaming-repack-exl3	mlx-serve	mlx,exl3	DeepSeek-V4.1-Flash
+3850	6	OpensourceWTF/DeepSeek-V4.1-Flash-streaming-repack-exl3	mlx-serve	mlx,exl3	DeepSeek-V4-Flash
+3840	68	LibertAIDAI/GLM-5.3-Flash-NVFP4		vllm,sglang,safetensors,nvfp4	GLM-5.3-Flash
+3840	68	LibertAIDAI/GLM-5.3-Flash-NVFP4		vllm,sglang,safetensors,nvfp4	GLM-5.3
+3717	6	Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge	gguf	gguf	GLM-5.3-Flash
+3717	6	Cypherfox/GLM-5.3-Flash-dealignai-orcarouter-merge	gguf	gguf	GLM-5.3
+3688	6	Baekpica/GLM-5.3-Flash-Uncensored-Mixed-Quant-GGUF		gguf	GLM-5.3-Flash
+3688	6	Baekpica/GLM-5.3-Flash-Uncensored-Mixed-Quant-GGUF		gguf	GLM-5.3
+3648	175	nvidia/DeepSeek-V4.1-Flash-1017-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4.1-Flash
+3648	175	nvidia/DeepSeek-V4.1-Flash-1017-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4-Flash
+3629	362	Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw	exllamav3	exl3,safetensors	GLM-5.3
+3507	57	nvidia/DeepSeek-V4-Flash-0731-NVFP4	Model Optimizer	safetensors,nvfp4	DeepSeek-V4-Flash
+3504	1	pokey2025/DeepSeek-V4.1-Flash-ik-llama-GGUF		gguf,llama.cpp	DeepSeek-V4.1-Flash
+3504	1	pokey2025/DeepSeek-V4.1-Flash-ik-llama-GGUF		gguf,llama.cpp	DeepSeek-V4-Flash
+3472	3	Starw1/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-MXFP8-Engram-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+3472	3	Starw1/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-MXFP8-Engram-GGUF	gguf	gguf	DeepSeek-V4-Flash
+3467	2	lxe/DeepSeek-V4.1-Flash-1017-dsx-mxfp4	dsx	gguf,mxfp4	DeepSeek-V4.1-Flash
+3467	2	lxe/DeepSeek-V4.1-Flash-1017-dsx-mxfp4	dsx	gguf,mxfp4	DeepSeek-V4-Flash
+3438	10	mlx-community/DeepSeek-V4.1-Flash-1017-oQ2.5e-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+3438	10	mlx-community/DeepSeek-V4.1-Flash-1017-oQ2.5e-mtp	mlx	mlx,safetensors	DeepSeek-V4-Flash
+3354	64	turboderp/GLM-5.3-Flash-exl3		exl3	GLM-5.3-Flash
+3354	64	turboderp/GLM-5.3-Flash-exl3		exl3	GLM-5.3
+3282	206	dealignai/GLM-5.3-UNCENSORED-FP8		safetensors	GLM-5.3
+3262	0	meshllm/GLM-5.3-UD-Q4_K_XL-layers	mesh-llm	gguf	GLM-5.3
+3112	29	teamblobfish/DeepSeek-V4-Flash-GGUF		gguf,llama.cpp	DeepSeek-V4-Flash
+3092	1	batiai/GLM-5.3-Flash-GGUF	llama.cpp	gguf,llama.cpp	GLM-5.3-Flash
+3092	1	batiai/GLM-5.3-Flash-GGUF	llama.cpp	gguf,llama.cpp	GLM-5.3
+3051	8	mlx-community/GLM-5.3-Flash-4bit	mlx	mlx,safetensors	GLM-5.3-Flash
+3051	8	mlx-community/GLM-5.3-Flash-4bit	mlx	mlx,safetensors	GLM-5.3
+3003	5	AtomicChat/MiniMax-M3.1-Flash-GGUF	gguf	gguf,llama.cpp	MiniMax-M3
+2993	1	hsmorikawa/DeepSeek-V4.1-Flash-1017-abliterated-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+2993	1	hsmorikawa/DeepSeek-V4.1-Flash-1017-abliterated-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4-Flash
+2992	527	audnai/penclaw-GLM-5.3-abliterated	transformers	transformers,safetensors	GLM-5.3
+2959	13	orcarouter/GLM-5.3-MLX	mlx	mlx,safetensors	GLM-5.3
+2948	0	ivanfioravanti/DeepSeek-V4.1-Flash-DS4-IQ2		gguf	DeepSeek-V4.1-Flash
+2948	0	ivanfioravanti/DeepSeek-V4.1-Flash-DS4-IQ2		gguf	DeepSeek-V4-Flash
+2896	3	puwaer/DeepSeek-V4-Flash-0731-reap-150b	transformers	transformers,safetensors	DeepSeek-V4-Flash
+2880	11	spiritfather/MiniMax-M3-uncensored-GGUF	llama.cpp	gguf,llama.cpp	MiniMax-M3
+2860	10	bartowski/MiniMax-M3-GGUF		gguf	MiniMax-M3
+2854	16	ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-iQ-MLX-3.0bpw	mlx-serve	mlx,safetensors,gptq	DeepSeek-V4.1-Flash
+2854	16	ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-iQ-MLX-3.0bpw	mlx-serve	mlx,safetensors,gptq	DeepSeek-V4-Flash
+2848	26	incoai/GLM-5.3-NVFP4	transformers	transformers,safetensors,nvfp4	GLM-5.3
+2834	5	TensorFold/DeepSeek-V4.1-Flash-MLX-2bit-MTP	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+2834	5	TensorFold/DeepSeek-V4.1-Flash-MLX-2bit-MTP	mlx	mlx,safetensors	DeepSeek-V4-Flash
+2766	9	gnahzhang/DeepSeek-V4.1-Flash-1017-LSQ3-G128-MLX	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+2766	9	gnahzhang/DeepSeek-V4.1-Flash-1017-LSQ3-G128-MLX	mlx	mlx,safetensors	DeepSeek-V4-Flash
+2755	18	unsloth/GLM-5.3-Flash	transformers	transformers,safetensors	GLM-5.3-Flash
+2755	18	unsloth/GLM-5.3-Flash	transformers	transformers,safetensors	GLM-5.3
+2725	14	avar6/GLM-5.3-Flash-BF16-gguf		gguf	GLM-5.3-Flash
+2725	14	avar6/GLM-5.3-Flash-BF16-gguf		gguf	GLM-5.3
+2723	1	patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+2723	1	patrickbdevaney/DeepSeek-V4.1-Flash-1017-REAP192-GGUF	gguf	gguf	DeepSeek-V4-Flash
+2714	1	WaveCut/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-NInfer-v3	ninfer	gguf	DeepSeek-V4.1-Flash
+2714	1	WaveCut/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-NInfer-v3	ninfer	gguf	DeepSeek-V4-Flash
+2675	11	Justvugg/GLM-5.3-colibri-int4-g64	colibri		GLM-5.3
+2656	0	AMAImedia/GLM-5.3-Flash-FP8-GGUF	transformers	gguf,transformers,safetensors	GLM-5.3-Flash
+2656	0	AMAImedia/GLM-5.3-Flash-FP8-GGUF	transformers	gguf,transformers,safetensors	GLM-5.3
+2595	0	axi0mX/GLM-5.3-Flash-Uncensored-GGUF		gguf	GLM-5.3-Flash
+2595	0	axi0mX/GLM-5.3-Flash-Uncensored-GGUF		gguf	GLM-5.3
+2535	0	hyukudan/DeepSeek-V4.1-Flash-1017-strix-trellis-EXL3	trellis	exl3	DeepSeek-V4.1-Flash
+2535	0	hyukudan/DeepSeek-V4.1-Flash-1017-strix-trellis-EXL3	trellis	exl3	DeepSeek-V4-Flash
+2507	7	ggml-org/DeepSeek-V4-Flash-Vision-Exp-GGUF		gguf	DeepSeek-V4-Flash
+2493	4	Harsha001/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-StrixHalo-GGUF	gguf	gguf	DeepSeek-V4.1-Flash
+2478	4	inferencerlabs/DeepSeek-V4.1-Flash-MLX-Q4i	mlx	mlx	DeepSeek-V4.1-Flash
+2467	8	grant-ai/GLM-5.3-Flash-Abliterated-MLX-4bit	mlx	mlx,safetensors,dflash	GLM-5.3-Flash
+2467	8	grant-ai/GLM-5.3-Flash-Abliterated-MLX-4bit	mlx	mlx,safetensors,dflash	GLM-5.3
+2423	4	rapid-mlx/DeepSeek-V4.1-Flash-1017-MLX	mlx	mlx,safetensors,gptq	DeepSeek-V4.1-Flash
+2413	1	GreenBitAI/DeepSeek-V4.1-Flash-4bit-paged	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+2402	1	lxe/DeepSeek-V4.1-Flash-1017-dsx-ud	dsx	gguf	DeepSeek-V4.1-Flash
+2372	35	diffbot/DeepSeek-V4.1-Flash-EXL3-3bpw-2x-RTX-PRO-6000		exl3,vllm,safetensors	DeepSeek-V4.1-Flash
+2339	20	ormandj/GLM-5.3-Flash-W4A16-NVFP4-K32-Experts-FP8-WO	transformers	sglang,transformers,safetensors,nvfp4	GLM-5.3-Flash
+2339	20	ormandj/GLM-5.3-Flash-W4A16-NVFP4-K32-Experts-FP8-WO	transformers	sglang,transformers,safetensors,nvfp4	GLM-5.3
+2230	13	local-inference-lab/GLM-5.3-Flash-NVFP4-MXFP8-CSF-QAD		safetensors,nvfp4	GLM-5.3-Flash
+2230	13	local-inference-lab/GLM-5.3-Flash-NVFP4-MXFP8-CSF-QAD		safetensors,nvfp4	GLM-5.3
+2202	3	TensorFold/GLM-5.3-Flash-MLX-2bit-MTP	mlx	mlx,safetensors	GLM-5.3-Flash
+2197	3	acrogenesis/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+2187	11	mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-ngram-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+2162	44	local-inference-lab/GLM-5.3-Flash-NVFP4	transformers	transformers,safetensors,nvfp4	GLM-5.3-Flash
+2146	0	kyuz0/GLM-5.3-Flash-Mixed-Q2-Q4-GGUF		gguf	GLM-5.3-Flash
+2130	14	Baekpica/DeepSeek-V4.1-Flash-1017-VQ-GGUF		gguf	DeepSeek-V4.1-Flash
+2128	0	webmp3/Sakura-MiniMax-M3.1-Flash-Q3_K_M-GGUF	gguf	gguf,safetensors	MiniMax-M3
+2105	5	Jundot/DeepSeek-V4.1-Flash-oQ3e-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+2079	1	defnoteatin/PseudoBrain-DeepSeek-V4.1-Flash-1017-Chronos-v7.5-Abliterated		vllm,safetensors,nvfp4	DeepSeek-V4.1-Flash
+2022	1	rapid-mlx/DeepSeek-V4.1-Flash-REAP-2bit-MLX	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1979	249	OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+1948	25	dealignai/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw-UNCENSORED	exllamav3	exl3,safetensors	DeepSeek-V4.1-Flash
+1914	0	infosave/GLM-5.3-Flash-cmf	cortiq		GLM-5.3-Flash
+1894	4	pipenetwork/DeepSeek-V4.1-Flash-MLX-mixed-4_8bit	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1894	0	BioDec/GLM-5.3-Flash-GSQ-RCO-MTP-GGUF		gguf	GLM-5.3-Flash
+1890	101	orcarouter/GLM-5.3-Flash-Uncensored-NVFP4	transformers	vllm,transformers,safetensors,nvfp4,compressed-tensors	GLM-5.3-Flash
+1864	2	prometheusAIR/DeepSeek-V4.1-Flash-1017-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+1845	2	mxxm-t/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,mxfp4,llama.cpp	DeepSeek-V4.1-Flash
+1811	1	Lucebox/DeepSeek-V4.1-Flash-DSpark-GGUF		gguf	DeepSeek-V4.1-Flash
+1810	5	GreenBitAI/DeepSeek-V4.1-Flash-1017-4bit-paged	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1794	4	Sebesky/MiniMax-M3-W4A16-GPTQ	transformers	vllm,transformers,safetensors,gptq,compressed-tensors	MiniMax-M3
+1793	2	rapid-mlx/DeepSeek-V4.1-Flash-DSpark-4d2e-MLX	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1792	3	mlx-community/DeepSeek-V4.1-Flash-1017-oQ2e-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1773	7	TensorFold/GLM-5.3-Flash-MLX-oQ4-MTP	mlx	mlx,safetensors	GLM-5.3-Flash
+1762	22	Mia-AiLab/DeepSeek-V4.1-Flash-EXL3-2.9bpw	exllamav3	exl3,vllm,safetensors	DeepSeek-V4.1-Flash
+1755	2	amd/MiniMax-M3.1-Flash-Quark-MXFP4		safetensors,mxfp4	MiniMax-M3
+1734	2	pipenetwork/DeepSeek-V4.1-Flash-1017-MLX-mixed-4_8bit	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1722	1	AMAImedia/MiniMax-M3.1-Flash-NVFP4-GGUF	transformers	gguf,transformers,safetensors,nvfp4	MiniMax-M3
+1721	6	6block/GLM-5.3-Flash-GGUF		gguf,llama.cpp	GLM-5.3-Flash
+1715	10	AesSedai/GLM-5.3-Flash-GGUF		gguf	GLM-5.3-Flash
+1704	0	XcaliburMoon/deepseek-v4.1-flash-1017-gguf		gguf,llama.cpp	DeepSeek-V4.1-Flash
+1670	0	baerquants/GLM-5.3-Flash-UD-Q4_K_XL-layers	mesh-llm	gguf	GLM-5.3-Flash
+1608	54	Infatoshi/DeepSeek-V4.1-Flash-1017-MXFP4-uncensored	vllm	vllm,safetensors,mxfp4	DeepSeek-V4.1-Flash
+1598	1	SaturnHeaven/DeepSeek-V4.1-Flash-UNCENSORED-EXL3-2.9bpw-RANMA-EXL3-GGUF	gguf	gguf,exl3	DeepSeek-V4.1-Flash
+1542	5	denjhang/Spark-X2.5-4B-Therapy-InterleavedThink-Qwen38FlashNext-MiniMaxM3-GLM5.3-ZCode-SFT8K-MultiDPO-v3h		gguf	MiniMax-M3
+1515	0	sekkit/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF	gguf	gguf,strata	DeepSeek-V4.1-Flash
+1509	3	smalinin/DeepSeek-V4.1-Flash-1017-IQ2_XXS-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+1509	0	defnoteatin/PseudoBrain-GLM-5.3-Flash-Chronos-v7.5	vllm	vllm,safetensors,nvfp4	GLM-5.3-Flash
+1491	4	mlx-community/DeepSeek-V4.1-Flash-1017-oQ3e-ngram-mtp	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1478	15	Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF	gguf	gguf,strata,llama.cpp	DeepSeek-V4.1-Flash
+1457	4	INCModel3/GLM-5.3-Flash-MXFP4-Mixed-CT-AutoRound	transformers	transformers,safetensors,mxfp4,compressed-tensors	GLM-5.3-Flash
+1445	12	unsloth/DeepSeek-V4.1-Flash-1017	transformers	transformers,safetensors	DeepSeek-V4.1-Flash
+1392	13	jayleaton/DeepSeek-V4.1-Flash-1017-EXL3-2.8bpw	exllamav3	exl3,safetensors	DeepSeek-V4.1-Flash
+1374	4	OpensourceWTF/DeepSeek-V4.1-Flash-MTPLX-streaming-q2	mlx	mlx,safetensors	DeepSeek-V4.1-Flash
+1371	1	SaturnHeaven/GLM-5.3-Flash-RANMA-EXL3-GGUF	gguf	gguf,exl3	GLM-5.3-Flash
+1358	0	coolbho3k/DeepSeek-V4.1-Flash-GRAFT-3bpw	trellis	exl3,safetensors,mxfp4	DeepSeek-V4.1-Flash
+1354	2	Solstice-AI/DeepSeek-V4.1-Flash-GGUF	gguf	gguf,llama.cpp	DeepSeek-V4.1-Flash
+1339	0	Harsha001/MiniMax-M3.1-Flash-StrixHalo-GGUF	gguf	gguf	MiniMax-M3
+1332	0	lausannequants/GLM-5.3-Flash-UD-Q4_K_XL-layers	mesh-llm	gguf	GLM-5.3-Flash
+1327	2	xautonomics/GLM-5.3-Flash-UD-IQ4_XS.LAYR.GGUF	llama.cpp	gguf,llama.cpp	GLM-5.3-Flash
+1303	18	Intel/GLM-5.3-Flash-W4A16-AutoRound	transformers	transformers,safetensors	GLM-5.3-Flash
+1266	15	marcorez8/GLM-5.3-Flash-Abliterated-Heretic-V2-UD-IQ4_XS		gguf,llama.cpp	GLM-5.3-Flash
+1262	11	DevQuasar/zai-org.GLM-5.3-Flash-GGUF		gguf	GLM-5.3-Flash
+1245	0	fudan-generative-ai/GLM-5.3-Flash-REMORY-1.24B	pytorch	safetensors	GLM-5.3-Flash
+1222	2	Jundot/GLM-5.3-Flash-oQ2e-mtp	mlx	mlx,safetensors	GLM-5.3-Flash
+1180	1	smalinin/MiniMax-M3.1-Flash-Q2_K-GGUF	llama_cpp	gguf	MiniMax-M3
+1173	0	vultr/GLM-5.3-Flash-GGUF		gguf,llama.cpp	GLM-5.3-Flash
+1162	6	avlp12/GLM-5.3-Flash-Alis-MLX-4bit	mlx	mlx,safetensors	GLM-5.3-Flash
+1154	4	pipenetwork/GLM-5.3-Flash-MLX-4bit	mlx	mlx,safetensors	GLM-5.3-Flash
+1147	0	junmo-k/GLM-5.3-Flash-UNCENSORED-JK-oQ3.5e	mlx	mlx,safetensors,gptq	GLM-5.3-Flash
+1132	3	Mia-AiLab/MiniMax-M3.1-Flash-EXL3-EAQ-v1-3.5-bpw	exllamav3	exl3,safetensors	MiniMax-M3
+1078	5	mlx-community/MiniMax-M3.1-Flash-Text-4bit	mlx	mlx,safetensors	MiniMax-M3
+995	4	mlx-community/MiniMax-M3.1-Flash-oQ4e-mtp	mlx	mlx,safetensors	MiniMax-M3
+868	0	huggingface-mic/MiniMax-M3-MXFP8-mic		safetensors	MiniMax-M3
+847	4	mlx-community/MiniMax-M3.1-Flash-oQ3e-mtp	mlx	mlx,safetensors	MiniMax-M3
+792	13	unsloth/MiniMax-M3.1-Flash	transformers	transformers,safetensors	MiniMax-M3
+789	1	frz1/MiniMax-M3-uncensored-GGUF		gguf	MiniMax-M3
+767	18	nvidia/MiniMax-M3-DSpark	Model Optimizer	safetensors	MiniMax-M3
+764	20	orcarouter/MiniMax-M3.1-Flash-abliterated-GGUF	gguf	gguf,llama.cpp	MiniMax-M3
+730	0	LyJonathan/MiniMax-M3.1-Flash-GGUF-wip		gguf	MiniMax-M3
+676	7	mlx-community/MiniMax-M3-4bit	mlx	mlx,safetensors	MiniMax-M3
+668	1	DevQuasar/MiniMaxAI.MiniMax-M3-GGUF		gguf	MiniMax-M3
+648	19	AesSedai/MiniMax-M3-GGUF		gguf	MiniMax-M3
+611	0	inferencerlabs/MiniMax-M3.1-Flash-MLX	mlx	mlx,safetensors	MiniMax-M3
+577	2	infosave/MiniMax-M3.1-Flash-cmf	cortiq		MiniMax-M3
+571	2	mlx-community/MiniMax-M3.1-Flash-oQ3.5e-mtp	mlx	mlx,safetensors	MiniMax-M3
+568	2	EmbeddedLLM/MiniMax-M3-FP8-dynamic	transformers	vllm,transformers,safetensors,compressed-tensors	MiniMax-M3
+535	18	kaitchup/MiniMax-M3-GGUF-MoQ		gguf	MiniMax-M3
+533	1	BobClawblaw/MiniMax-M3.1-Flash-MLX-mix34	tensorfold	mlx,safetensors	MiniMax-M3
+526	2	mlx-community/MiniMax-M3.1-Flash-Text-3bit	mlx	mlx,safetensors	MiniMax-M3
+519	18	incoai/MiniMax-M3.1-Flash-DFlash2	transformers	sglang,transformers,safetensors,dflash	MiniMax-M3
+490	1	vultr/MiniMax-M3-GGUF		gguf,llama.cpp	MiniMax-M3
+451	0	IlyasMoutawwakil/tiny-random-MiniMaxM3-MXFP8	transformers	transformers,safetensors	MiniMax-M3
+399	1	prometheusAIR/MiniMax-M3-sm120-safe-GGUF		gguf,llama.cpp	MiniMax-M3
+387	4	gghfexp/MiniMax-M3-IQ2_KT-experimental		gguf	MiniMax-M3
+339	1	reduxv1/MiniMax-M3-GGUF	transformers	gguf,transformers	MiniMax-M3
+335	0	BobClawblaw/MiniMax-M3.1-Flash-MLX-mix256k	tensorfold	mlx,safetensors	MiniMax-M3
+314	38	ressl/MiniMax-M3-uncensored	transformers	transformers,safetensors	MiniMax-M3
+314	6	OsaurusAI/MiniMax-M3-Coder-Small	mlx	mlx,safetensors,awq	MiniMax-M3
+306	6	spectator2026/MiniMax-M3-AWQ-int4	vllm	vllm,safetensors,awq,compressed-tensors	MiniMax-M3
+303	3	gghfez/MiniMax-M3-control-vectors	transformers	gguf,transformers	MiniMax-M3
+303	3	Mia-AiLab/MiniMax-M3.1-Flash-EXL3-EAQ-v1-3.06-bpw	exllamav3	exl3,safetensors	MiniMax-M3
+301	5	vcruz305/MiniMax-M3.1-Flash-EXL3-SAGE-2.15bpw	exllamav3	exl3,safetensors	MiniMax-M3
+294	9	unsloth/MiniMax-M3	transformers	transformers,safetensors	MiniMax-M3
+281	1	Anbeeld/MiniMax-M3-DSpark-GGUF		gguf,safetensors	MiniMax-M3
+264	4	RadixArk/Minimax-M3.1-Flash-Dflash2	sglang	sglang,safetensors,dflash	MiniMax-M3
+228	0	DevQuasar/MiniMaxAI.MiniMax-M3.1-Flash-GGUF		gguf	MiniMax-M3
+225	21	m9e/MiniMax-M3-uncensored-RP-LC-Q4HQ-GGUF	gguf	gguf,llama.cpp	MiniMax-M3
+222	11	ressl/MiniMax-M3-uncensored-NVFP4	transformers	sglang,transformers,safetensors,nvfp4	MiniMax-M3
+222	2	primitive-ai/MiniMax-M3.1-Flash-pruned-285B-NVFP4	vllm	vllm,safetensors,nvfp4,compressed-tensors	MiniMax-M3
+220	3	webmp3/Sakura-MiniMax-M3.1-Flash-Q2_K-GGUF	gguf	gguf,safetensors	MiniMax-M3
+216	2	Sciguy429/MiniMax-M3-MSA-GGUF		gguf	MiniMax-M3
+214	10	cyankiwi/MiniMax-M3-AWQ-INT4	transformers	transformers,safetensors,awq,compressed-tensors	MiniMax-M3
+186	16	sparkarena/Minimax-M3-v0-NVFP4	transformers	transformers,safetensors,nvfp4	MiniMax-M3
+180	0	Kanposer/MiniMax-M3-speedy-colibri-nvfp4		nvfp4	MiniMax-M3
+178	6	olka-fi/MiniMax-M3-MXFP4	transformers	vllm,transformers,safetensors,mxfp4,compressed-tensors	MiniMax-M3
+178	0	Sm0r3s/MiniMax-M3.1-Flash-E32-unhealed		safetensors	MiniMax-M3
+177	1	sparkarena/Minimax-M3-v0-NVFP4-REAP25	transformers	transformers,safetensors,nvfp4	MiniMax-M3
+176	0	amd/MiniMax-M3-EAGLE3.1-Quark	transformers	vllm,transformers,safetensors,mxfp4,eagle	MiniMax-M3
+171	0	intel-ai/MiniMax-M3-MXFP4-CT-AutoRound	transformers	transformers,safetensors,mxfp4,compressed-tensors	MiniMax-M3
+161	1	Serpen/Minimax-M3-MSA-GGUF		gguf	MiniMax-M3
+159	0	kszlachcikowski/MiniMax-M3.1-Flash-oQ4e	mlx	mlx,safetensors	MiniMax-M3
+153	0	Arsh9210/MiniMax-M3-NVFP4		safetensors,nvfp4	MiniMax-M3
+151	0	Inferact/MiniMax-M3-EAGLE3-GQA-NVFP4	transformers	vllm,transformers,safetensors,nvfp4,eagle	MiniMax-M3
+145	0	ProprietaryLegal/minimax-m3-legal-reap-0.25	transformers	transformers,safetensors	MiniMax-M3
+143	1	pipenetwork/MiniMax-M3-MLX-4bit	mlx	mlx,safetensors	MiniMax-M3
+141	2	webmp3/Sakura-MiniMax-M3.1-Flash-Q4_K_M-GGUF	gguf	gguf,safetensors	MiniMax-M3
+141	0	pipenetwork/MiniMax-M3-MLX-3bit	mlx	mlx,safetensors	MiniMax-M3
+141	0	ProprietaryLegal/minimax-m3-legal-reap-0.22	transformers	transformers,safetensors	MiniMax-M3
+136	14	sparkarena/Minimax-M3-v0-NVFP4-REAP50	transformers	transformers,safetensors,nvfp4	MiniMax-M3
+133	2	pipenetwork/MiniMax-M3-MLX-mixed-3_6bit	mlx	mlx,safetensors	MiniMax-M3
+132	2	vcruz305/MiniMax-M3.1-Flash-EXL3-SAGE-4.26bpw	exllamav3	exl3,safetensors	MiniMax-M3
+132	0	SpaceGamer72/MiniMax-M3-uncensored	transformers	transformers,safetensors	MiniMax-M3
+126	23	lukealonso/MiniMax-M3-NVFP4		safetensors,nvfp4	MiniMax-M3
+126	2	tonjum/MiniMax-M3-EAGLE3-GGUF		gguf,eagle	MiniMax-M3
+122	2	unigilby/MiniMax-M3-oQ4	mlx	mlx,safetensors	MiniMax-M3
+106	11	OpenYourMind/Minimax-M3-abliterated-clean	transformers	transformers,safetensors	MiniMax-M3
+99	0	jayleaton/MiniMax-M3.1-Flash-EXL3-3.55bpw-mm31		exl3,safetensors	MiniMax-M3
+90	0	Spangler3000/MiniMax-M3-Mixed-4.5bit-MLX	mlx	mlx,safetensors	MiniMax-M3
+79	10	brandonmusic/MiniMax-M3-NVFP4		safetensors,nvfp4	MiniMax-M3
+76	0	operationrange/MiniMax-M3.1-Flash-abliterated-GGUF		gguf	MiniMax-M3
+74	3	Mapika/MiniMax-M3-NVFP4		safetensors,nvfp4	MiniMax-M3
+74	0	webmp3/Sakura-MiniMax-M3.1-Flash-Q5_K_M-GGUF	gguf	gguf,safetensors	MiniMax-M3
+70	1	the-fall-of-man/MiniMax-M3-uncensored	transformers	transformers,safetensors	MiniMax-M3
+65	0	hf-tiny-v2/tiny-random-MiniMaxM3VLModel		safetensors	MiniMax-M3
+64	0	thetom-ai/MiniMax-M3-ConfigI-MLX	mlx	mlx,safetensors	MiniMax-M3

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAIE2 Token Map</title>
+<style>
+  :root {
+    --bg: #f5f6fa; --panel: #ffffff; --ink: #141922; --muted: #5a6373; --line: rgba(16, 24, 40, 0.12);
+    --accent: #2f6fec; --hot: #e2581b; --good: #148f5a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0e14; --panel: #141924; --ink: #e8ecf2; --muted: #8e98a9; --line: rgba(255, 255, 255, 0.1);
+      --accent: #6ea8ff; --hot: #ff8a4c; --good: #3ddc97;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0e14; --panel: #141924; --ink: #e8ecf2; --muted: #8e98a9; --line: rgba(255, 255, 255, 0.1);
+    --accent: #6ea8ff; --hot: #ff8a4c; --good: #3ddc97;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stage { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: min(68vh, 620px); touch-action: none; cursor: grab; }
+  .lab { position: absolute; pointer-events: none; font-size: 12px; white-space: nowrap; padding: 2px 6px; border-radius: 6px;
+         background: color-mix(in srgb, var(--panel) 80%, transparent); border: 1px solid var(--line); transform: translate(-50%, -100%); }
+  .lab.hop { color: var(--hot); font-weight: 600; }
+  #tip { position: absolute; pointer-events: none; display: none; background: var(--panel); border: 1px solid var(--line);
+         border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.18); max-width: 260px; }
+  #clock { position: absolute; left: 12px; top: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  .controls button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .controls button.on { border-color: var(--accent); color: var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .bars { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; }
+  .bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin: 6px 0 2px; }
+  .bar div { height: 100%; }
+  .bar .g0 { background: #4c8dff; } .bar .h { background: var(--hot); } .bar .g1 { background: #7b61ff; }
+  .barlab { font-size: 12px; color: var(--muted); }
+  .notes { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .notes li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FAIE2-FN: one token, mapped</h1>
+  <p class="sub">Qwen3.8-Flash-Next on two RTX 5090s, Windows. Every bar is a part of the model that the cards read for each token. Drag to turn, scroll or pinch to zoom, hover a bar for its numbers.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="controls">
+    <button id="play" class="on">Pause</button>
+    <button id="hopBtn">Show the old 233 µs hop</button>
+    <button id="colorBtn">Color: by time share</button>
+    <button id="speedBtn">Speed: 1 µs = 1 ms</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D map of one decoded token across two GPUs"></canvas>
+    <div id="clock"></div>
+    <div id="tip"></div>
+  </div>
+  <div class="legend" id="legend" style="margin-top:10px"></div>
+
+  <div class="bars">
+    <div class="barlab">Now: GPU0 2,736 µs · both hops 2.78 µs (0.05%) · GPU1 2,670 µs = 5,408 µs per token (184.9 tok/s)</div>
+    <div class="bar" id="barNow"></div>
+    <div class="barlab" style="margin-top:10px">10-27 build: the hop alone was 233 µs, about 4% of a 5.63–5.70 ms token (172.9 tok/s)</div>
+    <div class="bar" id="barOld"></div>
+  </div>
+
+  <ul class="notes">
+    <li><b>Exact:</b> bar heights come from the model file (bytes each card reads per token; 10 of 512 experts per layer). Heights grow with the square root of megabytes so small and large parts both stay visible; hover shows the exact number.</li>
+    <li><b>Measured:</b> GPU0 2,736 µs, GPU1 2,670 µs, both hops 2.78 µs, old hop 233 µs (FN_REPORT_2026-10-28 §1–2).</li>
+    <li><b>Estimated:</b> the time of each single layer, which is the measured card time divided in proportion to bytes. Real kernels differ: experts run at ~0.6 TB/s, the dense parts nearer 1 TB/s.</li>
+    <li>Dimensions shown: layer (left–right), component (front–back), card (two plates), bytes (height), color (component or time share) and time (the moving token).</li>
+  </ul>
+</main>
+
+<script id="fn-data">/* FN-DATA (written by fn_layers_extract.py) */ window.FN = {"source": "Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00001-of-00002.gguf", "split": 26, "measured": {"gpu0_us": 2736, "gpu1_us": 2670, "hop_us": 2.78, "token_us": 5408, "note": "FN_REPORT_2026-10-28 \u00a71, median of 63 tokens, run 1; hop = both directions"}, "old_hop_us": 233, "layers": [{"i": 0, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 21341056, "routed experts": 18688000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 1, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 27485056, "routed experts": 13056000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "norms & small": 65740800, "mixer out": 16711680}}, {"i": 2, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 21341056, "routed experts": 18688000, "shared expert": 3793920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 3, "card": 0, "kind": "attention", "bytes": {"mixer in": 18485248, "mixer out": 16711680, "routed experts": 13056000, "shared expert": 3589120, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 4, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 28918656, "routed experts": 18688000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 5, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 28918656, "routed experts": 14080000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 6, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 22938496, "routed experts": 13056000, "shared expert": 3960320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 7, "card": 0, "kind": "attention", "bytes": {"mixer in": 18526208, "mixer out": 16711680, "routed experts": 13056000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 8, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 22938496, "routed experts": 18688000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 9, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 30516096, "routed experts": 14080000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 10, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 35062656, "routed experts": 14080000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 11, "card": 0, "kind": "attention", "bytes": {"mixer in": 19171328, "mixer out": 16711680, "routed experts": 13056000, "shared expert": 3589120, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 12, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 22160256, "routed experts": 15104000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 13, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 23757696, "routed experts": 13056000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 14, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 24249216, "routed experts": 14080000, "shared expert": 3793920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 15, "card": 0, "kind": "attention", "bytes": {"mixer in": 18485248, "mixer out": 16711680, "routed experts": 15104000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 16, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 27034496, "routed experts": 13056000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 17, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 23430016, "routed experts": 15104000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 18, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 23757696, "routed experts": 18688000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 19, "card": 0, "kind": "attention", "bytes": {"mixer in": 19089408, "mixer out": 16711680, "routed experts": 14080000, "shared expert": 3537920, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 20, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 22938496, "routed experts": 18688000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 21, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 22160256, "routed experts": 15104000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 22, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 28918656, "routed experts": 18688000, "shared expert": 3960320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 23, "card": 0, "kind": "attention", "bytes": {"mixer in": 18864128, "mixer out": 16711680, "routed experts": 18688000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 24, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 31007616, "routed experts": 18688000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 25, "card": 0, "kind": "deltanet", "bytes": {"mixer in": 35062656, "routed experts": 14080000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 26, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 24249216, "routed experts": 15104000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 27, "card": 1, "kind": "attention", "bytes": {"mixer in": 27957248, "mixer out": 16711680, "routed experts": 13056000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 28, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 27485056, "routed experts": 23296000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 29, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 27526016, "routed experts": 19712000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 30, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 31007616, "routed experts": 23296000, "shared expert": 3537920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 31, "card": 1, "kind": "attention", "bytes": {"mixer in": 27957248, "mixer out": 16711680, "routed experts": 17664000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 32, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 24249216, "routed experts": 23296000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 33, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 21341056, "routed experts": 18688000, "shared expert": 3537920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 34, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 32973696, "routed experts": 23296000, "shared expert": 3537920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 35, "card": 1, "kind": "attention", "bytes": {"mixer in": 19847168, "mixer out": 16711680, "routed experts": 21760000, "shared expert": 3960320, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 36, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 30516096, "routed experts": 17152000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 37, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 23757696, "routed experts": 23296000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 38, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 32973696, "routed experts": 19712000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 39, "card": 1, "kind": "attention", "bytes": {"mixer in": 27957248, "mixer out": 16711680, "routed experts": 18688000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 40, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 28918656, "routed experts": 15104000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 41, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 21341056, "routed experts": 17152000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 42, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 30516096, "routed experts": 19712000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 43, "card": 1, "kind": "attention", "bytes": {"mixer in": 27783168, "mixer out": 16711680, "routed experts": 23296000, "shared expert": 3153920, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}, {"i": 44, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 30516096, "routed experts": 21760000, "shared expert": 3371520, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 45, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 27485056, "routed experts": 17152000, "shared expert": 3793920, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 46, "card": 1, "kind": "deltanet", "bytes": {"mixer in": 29492096, "routed experts": 19712000, "shared expert": 3320320, "router": 2621440, "hyper-connections": 26460160, "mixer out": 16711680}}, {"i": 47, "card": 1, "kind": "attention", "bytes": {"mixer in": 15157248, "mixer out": 16711680, "routed experts": 21760000, "shared expert": 3486720, "router": 2621440, "hyper-connections": 26460160, "norms & small": 3277824}}], "extra": {"embedding + n-gram": 1100, "LM head": 450191360}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const D = window.FN;
+  const GROUPS = ["mixer in", "mixer out", "hyper-connections", "router", "shared expert", "routed experts", "norms & small"];
+  const COL = { "mixer in": 0x4c8dff, "mixer out": 0x7b61ff, "hyper-connections": 0x1fb5a8, "router": 0xf2b84b,
+                "shared expert": 0xd660a8, "routed experts": 0xff7a45, "norms & small": 0x8a94a6, "LM head": 0x3ddc97 };
+  const M = D.measured;
+  const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+
+  // ---- per-card bytes and estimated per-layer time (measured card span split by bytes)
+  const cardBytes = [0, 0];
+  D.layers.forEach(L => { L.total = Object.values(L.bytes).reduce((a, b) => a + b, 0); cardBytes[L.card] += L.total; });
+  const headBytes = D.extra["LM head"];
+  cardBytes[1] += headBytes;
+  const span = [M.gpu0_us, M.gpu1_us];
+  D.layers.forEach(L => { L.us = span[L.card] * L.total / cardBytes[L.card]; });
+  const headUs = span[1] * headBytes / cardBytes[1];
+
+  // ---- stat cards
+  const stats = [
+    [fmt(1e6 / M.token_us, 1) + " tok/s", "plain decode now, one user"],
+    [fmt(M.token_us) + " µs", "one token, start to end"],
+    [fmt(M.hop_us, 2) + " µs", "cross-GPU hop, both ways (was 233)"],
+    [fmt(cardBytes[0] / 1e9, 2) + " GB", "GPU0 reads per token (layers 0–25)"],
+    [fmt(cardBytes[1] / 1e9, 2) + " GB", "GPU1 reads per token (26–47 + head)"],
+  ];
+  document.getElementById("stats").innerHTML = stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  const legend = GROUPS.concat(["LM head"]).map(g => `<span><i style="background:#${COL[g].toString(16).padStart(6, "0")}"></i>${g}</span>`).join("");
+  document.getElementById("legend").innerHTML = legend + `<span><i style="background:var(--hot)"></i>cross-GPU hop</span>`;
+
+  // ---- timeline bars (true proportions)
+  const tot = M.token_us, oldTot = 5665;
+  document.getElementById("barNow").innerHTML =
+    `<div class="g0" style="width:${100 * M.gpu0_us / tot}%"></div><div class="h" style="width:max(2px, ${100 * M.hop_us / tot}%)"></div><div class="g1" style="width:${100 * M.gpu1_us / tot}%"></div>`;
+  const oldRest = (oldTot - 233) / 2;
+  document.getElementById("barOld").innerHTML =
+    `<div class="g0" style="width:${100 * oldRest / oldTot}%"></div><div class="h" style="width:${100 * 233 / oldTot}%"></div><div class="g1" style="width:${100 * oldRest / oldTot}%"></div>`;
+
+  if (!window.THREE) { document.getElementById("clock").textContent = "3D view needs three.js from cdnjs (offline?)"; return; }
+
+  // ---- scene
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const canvas = document.getElementById("c");
+  const stage = document.getElementById("stage");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(20, 40, 30); scene.add(sun);
+
+  const SP = 1.0, GAP = 5, ZS = 1.3;
+  const lx = i => i * SP + (i >= D.split ? GAP : 0) - (47 * SP + GAP) / 2;
+  const gz = g => (GROUPS.indexOf(g) - (GROUPS.length - 1) / 2) * ZS;
+  const hOf = bytes => Math.max(0.05, Math.sqrt(bytes / 1e6));
+  const headX = lx(47) + 3.2;
+
+  // card plates
+  const plateMat = c => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.18 });
+  const zDepth = GROUPS.length * ZS + 0.6;
+  const p0 = new THREE.Mesh(new THREE.BoxGeometry(lx(25) - lx(0) + 1.4, 0.08, zDepth), plateMat(0x4c8dff));
+  p0.position.set((lx(0) + lx(25)) / 2, -0.05, 0); scene.add(p0);
+  const p1 = new THREE.Mesh(new THREE.BoxGeometry(headX - lx(26) + 3, 0.08, zDepth), plateMat(0x7b61ff));
+  p1.position.set((lx(26) + headX) / 2 + 0.3, -0.05, 0); scene.add(p1);
+
+  // bars
+  const bars = [];
+  const maxUs = Math.max(headUs, ...D.layers.map(L => L.us));
+  D.layers.forEach(L => {
+    for (const g of GROUPS) {
+      const b = L.bytes[g]; if (!b) continue;
+      const h = hOf(b);
+      const mat = new THREE.MeshStandardMaterial({ color: COL[g], roughness: 0.55, metalness: 0.05 });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.72, h, 0.95), mat);
+      m.position.set(lx(L.i), h / 2, gz(g));
+      m.userData = { layer: L.i, card: L.card, kind: L.kind, group: g, bytes: b, us: L.us * b / L.total };
+      scene.add(m); bars.push(m);
+    }
+  });
+  const hh = hOf(headBytes);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(2.2, hh, 2.2), new THREE.MeshStandardMaterial({ color: COL["LM head"], roughness: 0.5 }));
+  head.position.set(headX, hh / 2, 0);
+  head.userData = { layer: "head", card: 1, kind: "LM head + argmax", group: "LM head", bytes: headBytes, us: headUs };
+  scene.add(head); bars.push(head);
+
+  // hop arc
+  const hopCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(lx(25), 0.6, gz(GROUPS[GROUPS.length - 1]) + 1.4),
+    new THREE.Vector3((lx(25) + lx(26)) / 2, 7, gz(GROUPS[GROUPS.length - 1]) + 1.4), new THREE.Vector3(lx(26), 0.6, gz(GROUPS[GROUPS.length - 1]) + 1.4));
+  const hopMesh = new THREE.Mesh(new THREE.TubeGeometry(hopCurve, 40, 0.09, 8, false),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color(css("--hot") || "#ff8a4c"), emissive: 0x331100 }));
+  scene.add(hopMesh);
+
+  // token pulse
+  const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 16),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffd27a, emissiveIntensity: 1.0 }));
+  scene.add(pulse);
+  const zPath = gz(GROUPS[GROUPS.length - 1]) + 1.4;
+
+  // ---- timeline segments (µs)
+  let oldHop = false;
+  function segments() {
+    const s = []; let t = 0;
+    const g0 = D.layers.filter(L => L.card === 0), g1 = D.layers.filter(L => L.card === 1);
+    g0.forEach(L => { s.push({ t0: t, t1: t + L.us, kind: "layer", L }); t += L.us; });
+    const hop = oldHop ? 233 : M.hop_us / 2;
+    s.push({ t0: t, t1: t + hop, kind: "hop" }); t += hop;
+    g1.forEach(L => { s.push({ t0: t, t1: t + L.us, kind: "layer", L }); t += L.us; });
+    s.push({ t0: t, t1: t + headUs, kind: "head" }); t += headUs;
+    const back = oldHop ? 0 : M.hop_us / 2;
+    s.push({ t0: t, t1: t + back, kind: "back" }); t += back;
+    return { s, total: t };
+  }
+  let tl = segments();
+
+  // ---- color modes
+  let heat = false;
+  const cool = new THREE.Color(0x2b6cb0), hot = new THREE.Color(0xff5a1f);
+  function recolor() {
+    for (const m of bars) {
+      if (heat) m.material.color.copy(cool.clone().lerp(hot, Math.min(1, m.userData.us / (maxUs * 0.25))));
+      else m.material.color.setHex(COL[m.userData.group]);
+    }
+  }
+
+  // ---- labels
+  const labels = [
+    { el: mk("lab", `GPU0 · layers 0–25 · ${fmt(M.gpu0_us)} µs`), at: new THREE.Vector3((lx(0) + lx(25)) / 2, -0.4, zDepth / 2 + 2.2) },
+    { el: mk("lab", `GPU1 · layers 26–47 + head · ${fmt(M.gpu1_us)} µs`), at: new THREE.Vector3((lx(26) + headX) / 2, -0.4, zDepth / 2 + 2.2) },
+    { el: mk("lab hop", `hop ${fmt(M.hop_us, 2)} µs (was 233)`), at: new THREE.Vector3((lx(25) + lx(26)) / 2, 9.5, zPath) },
+  ];
+  function mk(cls, text) { const d = document.createElement("div"); d.className = cls; d.textContent = text; stage.appendChild(d); return d; }
+
+  // ---- camera orbit (drag, wheel, pinch)
+  let theta = -0.55, phi = 1.05, radius = 62, dragging = false, lx0 = 0, ly0 = 0, pinch = 0;
+  const target = new THREE.Vector3(0, 3, 0);
+  function placeCam() {
+    camera.position.set(target.x + radius * Math.sin(phi) * Math.sin(theta), target.y + radius * Math.cos(phi),
+                        target.z + radius * Math.sin(phi) * Math.cos(theta));
+    camera.lookAt(target);
+  }
+  canvas.addEventListener("pointerdown", e => { dragging = true; lx0 = e.clientX; ly0 = e.clientY; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = "grabbing"; });
+  canvas.addEventListener("pointerup", e => { dragging = false; canvas.style.cursor = "grab"; });
+  canvas.addEventListener("pointermove", e => {
+    if (dragging && e.pointerType !== "touch" || (dragging && !pinch)) {
+      theta -= (e.clientX - lx0) * 0.006; phi = Math.min(1.5, Math.max(0.15, phi - (e.clientY - ly0) * 0.006));
+      lx0 = e.clientX; ly0 = e.clientY;
+    }
+    hover(e);
+  });
+  canvas.addEventListener("wheel", e => { e.preventDefault(); radius = Math.min(140, Math.max(12, radius * (1 + Math.sign(e.deltaY) * 0.08))); }, { passive: false });
+  canvas.addEventListener("touchmove", e => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinch) radius = Math.min(140, Math.max(12, radius * pinch / d));
+      pinch = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener("touchend", () => { pinch = 0; });
+
+  // ---- hover tooltip
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = document.getElementById("tip");
+  function hover(e) {
+    const r = canvas.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObjects(bars)[0];
+    if (!hit) { tip.style.display = "none"; return; }
+    const u = hit.object.userData;
+    tip.innerHTML = `<b>${u.layer === "head" ? "LM head + argmax" : "Layer " + u.layer + " · " + u.kind}</b><br>` +
+      `GPU${u.card} · ${u.group}<br>${fmt(u.bytes / 1e6, 1)} MB read per token<br>~${fmt(u.us, 1)} µs (estimated)`;
+    tip.style.display = "block";
+    tip.style.left = Math.min(r.width - 270, e.clientX - r.left + 14) + "px";
+    tip.style.top = (e.clientY - r.top + 14) + "px";
+  }
+
+  // ---- controls
+  let playing = true, speed = 1;   // µs of token time per ms of wall time
+  const bPlay = document.getElementById("play"), bHop = document.getElementById("hopBtn"),
+        bCol = document.getElementById("colorBtn"), bSpd = document.getElementById("speedBtn");
+  bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? "Pause" : "Play"; bPlay.classList.toggle("on", playing); };
+  bHop.onclick = () => { oldHop = !oldHop; tl = segments(); bHop.classList.toggle("on", oldHop);
+    bHop.textContent = oldHop ? "Back to the 2.78 µs hop" : "Show the old 233 µs hop"; };
+  bCol.onclick = () => { heat = !heat; recolor(); bCol.classList.toggle("on", heat);
+    bCol.textContent = heat ? "Color: by component" : "Color: by time share"; };
+  bSpd.onclick = () => { speed = speed === 1 ? 0.2 : 1; bSpd.textContent = speed === 1 ? "Speed: 1 µs = 1 ms" : "Speed: 1 µs = 5 ms"; };
+
+  // ---- resize
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setClearColor(new THREE.Color(css("--panel") || "#141924"));
+  }
+  window.addEventListener("resize", resize);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resize);
+
+  // ---- animate
+  let tUs = 0, last = performance.now(), lit = null;
+  const clock = document.getElementById("clock");
+  function frame(now) {
+    const dt = now - last; last = now;
+    if (playing) tUs = (tUs + dt * speed) % tl.total;
+    const seg = tl.s.find(s => tUs >= s.t0 && tUs < s.t1) || tl.s[0];
+    const f = seg.t1 > seg.t0 ? (tUs - seg.t0) / (seg.t1 - seg.t0) : 1;
+    let where;
+    if (seg.kind === "layer") { pulse.position.set(lx(seg.L.i) - 0.5 + f, 0.6, zPath); where = `layer ${seg.L.i} on GPU${seg.L.card}`; }
+    else if (seg.kind === "hop") { pulse.position.copy(hopCurve.getPoint(f)); where = "crossing to GPU1"; }
+    else if (seg.kind === "head") { pulse.position.set(headX - 1 + 2 * f, 0.6, zPath); where = "LM head + argmax on GPU1"; }
+    else { pulse.position.set(lx(0), 0.6, zPath); where = "token back to GPU0"; }
+    const curLayer = seg.kind === "layer" ? seg.L.i : seg.kind === "head" ? "head" : null;
+    if (curLayer !== lit) {
+      for (const m of bars) m.material.emissive.setHex(m.userData.layer === curLayer ? 0x3a2a00 : 0x000000);
+      lit = curLayer;
+    }
+    clock.textContent = `${fmt(tUs, 0)} of ${fmt(tl.total, 0)} µs · ${where}` + (oldHop ? " · old hop" : "");
+    placeCam();
+    renderer.render(scene, camera);
+    const r = canvas.getBoundingClientRect();
+    for (const lb of labels) {
+      const p = lb.at.clone().project(camera);
+      lb.el.style.left = ((p.x + 1) / 2 * r.width) + "px";
+      lb.el.style.top = ((1 - p.y) / 2 * r.height) + "px";
+      lb.el.style.display = p.z < 1 ? "block" : "none";
+    }
+    requestAnimationFrame(frame);
+  }
+  resize(); recolor(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

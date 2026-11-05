@@ -27,8 +27,22 @@ Agents connect to `http://127.0.0.1:8310/v1`.
 | `serve/` | Front door on :8310, brain launchers, registry |
 | `flashnext/`, `tests/`, `bench/` | Gates and benches |
 | `reference/` | Older FAIE and donor source, not in git |
+| `docs/` | Papers, reports, proofs, batons for every version |
 | `LOG.md` | What changed, newest first |
 | `SESSION_LOG.md` | Every past session that changed FAIE files |
+
+## One engine
+
+There is one engine, one folder and one repo: `faie-engine`. New work goes here, on `main`. Old versions are tags, not folders or repos.
+
+| Tag | What |
+|---|---|
+| `v0-faie`, `v0-faie-hf` | First FAIE, GitHub and Hugging Face versions |
+| `v0-faie-proofs-hf` | FAIE-proofs page |
+| `v1-faie2-27b`, `v1-faie2-27b-hf` | 27B engine as published 2026-10-27 |
+| `v1-faie2-flashnext`, `v1-faie2-flashnext-hf` | Flash-Next engine as published 2026-10-27 |
+
+Paperwork for every version is in `docs/`.
 
 ## State
 

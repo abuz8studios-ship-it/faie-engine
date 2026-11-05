@@ -38,3 +38,4 @@ bench/runs/
 engine/core/third_party/llama.cpp/
 engine/core/third_party/wheels/
 engine/core/build/
+!docs/**

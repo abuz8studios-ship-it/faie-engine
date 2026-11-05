@@ -2,6 +2,7 @@
 
 One line per change. Date, what changed, proof.
 
+- 2026-11-05: All old repos merged into `faie-engine` as tags; all paperwork moved to `docs/`.
 - 2026-11-05: Public repos checked from fresh clones: both engines compile, but 25 of 40 and 21 of 27 scripts have hard-coded E: paths and there are no install steps. Nothing changed on them.
 - 2026-11-05: Merge started. Maya tree imported to `engine/core`; `faie.ps1`, `build_all.cmd`, `run glm` added. All five binaries build (GLM, DeepSeek, 27B, Flash-Next; 167 of 167 steps). Not yet tested on the cards.
 - 2026-11-05: Local git and private `faie-engine` on GitHub. Restore point 8e0c83e.
