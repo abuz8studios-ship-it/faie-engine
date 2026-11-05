@@ -1,0 +1,177 @@
+<title>FAIE Engine Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single readable column, like an engine bench sheet: verdict first, then tables. */
+:root{--bg:#eef2f4;--panel:#fff;--fg:#141c22;--muted:#55636e;--line:#ccd6dc;--accent:#0a6a84;--good:#17734a;--warn:#946100;--bad:#b3322a;
+--display:"Archivo",system-ui,sans-serif;--body:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1419;--panel:#161e25;--fg:#e4ebef;--muted:#9aa9b3;--line:#2b3842;--accent:#58bcd8;--good:#5fce9a;--warn:#e3b553;--bad:#f0877e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1419;--panel:#161e25;--fg:#e4ebef;--muted:#9aa9b3;--line:#2b3842;--accent:#58bcd8;--good:#5fce9a;--warn:#e3b553;--bad:#f0877e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:grid;gap:36px}
+.wrap>*{min-width:0}
+h1{font:800 clamp(30px,6vw,46px)/1.08 var(--display);margin:0;text-wrap:balance}
+h2{font:800 23px/1.2 var(--display);margin:0 0 10px;text-wrap:balance}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--muted);font-size:15px}
+ul{margin:0;padding-left:20px;max-width:70ch}li{margin:4px 0}
+.verdict{background:var(--panel);border:1px solid var(--line);padding:18px 20px;border-radius:6px}
+.verdict p:last-child{margin:0}
+.table{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;color:var(--muted);white-space:nowrap}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-family:var(--mono);font-size:.9em}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font:600 12px/1.6 var(--mono);border:1px solid currentColor;white-space:nowrap}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+a{color:var(--accent)}
+</style>
+<div class="wrap">
+<header>
+<h1>FAIE Engine Report</h1>
+<p class="sub">5 November 2026. Private. Measured means run on this PC. Published means another project's own claim.</p>
+</header>
+
+<section class="verdict">
+<h2>Where it stands</h2>
+<p><strong>One engine repo now exists, and it is private.</strong> Flash-Next is running on your two 5090s and answering. All the code now builds from one tree, but GLM and DeepSeek have not run on the cards from it, and each brain is still its own process.</p>
+<p><strong>It is not ready to sell or to go public.</strong> A stranger could not install it yet.</p>
+</section>
+
+<section>
+<h2>The four brains</h2>
+<div class="table"><table>
+<tr><th>Brain</th><th>State</th><th>Measured here</th><th>What is missing</th></tr>
+<tr><td>Flash-Next</td><td><span class="pill good">Live now</span></td><td class="n">181 plain, about 370 on edits</td><td>Concurrent requests, a drafter. One request at a time</td></tr>
+<tr><td>27B</td><td><span class="pill good">Works, unloaded</span></td><td class="n">323 on code</td><td>Concurrent requests, 4-bit kernels. Shares the cards with Flash-Next only if Flash-Next drops to one card</td></tr>
+<tr><td>GLM-5.3-Flash</td><td><span class="pill warn">Built, untested here</span></td><td class="n">Old rewrite 11.67; Maya 21.95 / 21.50 on Nov 1</td><td>First run on the cards from <code>engine/core</code>. Set to 32K context, unproven</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td><span class="pill bad">Blocked</span></td><td class="n">0.002 on CPU</td><td>The engine compiles, but it reads EXL3 or GGUF. Your master is FP8/FP4 and your GGUF copy has 2 of 6 shards</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>What was merged</h2>
+<div class="table"><table>
+<tr><th>Was</th><th>Now</th><th>Old copy online</th></tr>
+<tr><td>GitHub <code>faie</code></td><td>Tag <code>v0-faie</code>, papers in <code>docs/v0-faie</code></td><td>Private, archived</td></tr>
+<tr><td>GitHub <code>faie2</code></td><td>Tag <code>v1-faie2-27b</code>, papers in <code>docs/v1-27b</code></td><td>Private, archived</td></tr>
+<tr><td>GitHub <code>faie2-flashnext</code></td><td>Tag <code>v1-faie2-flashnext</code>, papers in <code>docs/v1-flashnext</code></td><td>Private, archived</td></tr>
+<tr><td>Hugging Face <code>FAIE</code>, <code>FAIE2</code>, <code>FAIE2-FlashNext</code></td><td>Tags ending <code>-hf</code></td><td>Private</td></tr>
+<tr><td>Hugging Face <code>FAIE-proofs</code></td><td>Tag <code>v0-faie-proofs-hf</code>, <code>docs/proofs</code></td><td>Private</td></tr>
+<tr><td>Reports, batons, research folders</td><td><code>docs/</code></td><td>None</td></tr>
+</table></div>
+<p class="sub" style="margin-top:10px">The live repo is <code>abuz8studios-ship-it/faie-engine</code>. The seven old repos are hidden from the public but still exist. Deleting them is permanent, so that waits for your word. Pages that linked to them, such as abuz8ai.com or SUPERBRAIN, were not checked and may now show a dead link.</p>
+</section>
+
+<section>
+<h2>Why it took so long</h2>
+<ul>
+<li><strong>Every chat starts blank.</strong> Work carried over only when a session read the handoff files.</li>
+<li><strong>One folder, three engines.</strong> From Oct 25 everything stayed in <code>E:\ABU\FAIE2</code>, but 27B, Flash-Next and GLM were separate source files. All three share only 7 function names, so a fix in one never reached the others.</li>
+<li><strong>GLM was rewritten when it should have been absorbed.</strong> After the Nov 3 order, Maya's 21.95 tok/s was replaced by a new build at 11.67.</li>
+<li><strong>Too many reports.</strong> After the Nov 4 parking work, the research session produced documents and changed no engine code.</li>
+</ul>
+</section>
+
+<section>
+<h2>Timeline</h2>
+<div class="table"><table>
+<tr><th>Date</th><th>What happened</th></tr>
+<tr><td class="n">Jul 2026</td><td>First FAIE: custom kernels and expert paging. 32 tok/s with every expert in VRAM, 1.4-1.8 with paging</td></tr>
+<tr><td class="n">Oct 25-26</td><td>FAIE2 starts for 27B. Code 296, structured 301, prose 117</td></tr>
+<tr><td class="n">Oct 27-28</td><td>Flash-Next on two GPUs. Hop 233 to 2.8 µs, plain 184, edits 386-390</td></tr>
+<tr><td class="n">Nov 1</td><td>GLM served by Maya, 21.95 / 21.50. FAIE-GLM stage 1 written</td></tr>
+<tr><td class="n">Nov 2</td><td>Flash-Next context sweep: 181 at 512 tokens down to 48.8 at 262K</td></tr>
+<tr><td class="n">Nov 3</td><td>Maya stopped. FAIE-GLM served at 11.67 with lanes. Multi-brain front door on :8310</td></tr>
+<tr><td class="n">Nov 4</td><td>Parked sessions, Flash-Next back on both GPUs, engine atlas, code comparison</td></tr>
+<tr><td class="n">Nov 5</td><td>Git, one repo, one tree, one build, one command, one log</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>All models on disk</h2>
+<p>24 registered in <code>serve/brains.json</code>. Sizes are GB on disk. No model was downloaded for this work.</p>
+<div class="table"><table><tr><th>Model</th><th>Arch</th><th>GB</th><th>Status</th><th>Location</th></tr>
+<tr><td>deepseek-v4.1-flash-1017</td><td>deepseek_v41</td><td class=n>510.3</td><td><span class='pill warn'>building</span></td><td><code>G:\Models\DeepSeek-V4.1-Flash-1017</code></td></tr>
+<tr><td>glm-5.3-flash-maya-l-iq3_s</td><td>glm5-next</td><td class=n>156.32</td><td><span class='pill warn'>arch-known</span></td><td><code>G:\Models\GLM-5.3-Flash-Maya-L</code></td></tr>
+<tr><td>glm-5.3-flash-uncensored-q3_k_m</td><td>glm5next</td><td class=n>152.73</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\glm-5.3-flash-uncensored</code></td></tr>
+<tr><td>glm-5.3-flash</td><td>glm5-next</td><td class=n>152.73</td><td><span class='pill good'>served</span></td><td><code>E:\ABU\MODELS\llm\glm-5.3-flash-uncensored</code></td></tr>
+<tr><td>qwen3.8-flash-next-faie2fn</td><td>qwen4exp</td><td class=n>76.14</td><td><span class='pill good'>engine-built</span></td><td><code>E:\ABU\MODELS\llm\qwen3.8-flash-next-abliterated</code></td></tr>
+<tr><td>muse-glimmer-30b-hf</td><td>muse_glimmer</td><td class=n>49.95</td><td><span class='pill bad'>no-engine</span></td><td><code>G:\Models\muse-glimmer-30b-hf</code></td></tr>
+<tr><td>deepseek-v4.1-flash-1017-gsq-rco-iq2_xxs</td><td>deepseek41</td><td class=n>32.11</td><td><span class='pill bad'>incomplete-download</span></td><td><code>E:\ABU\MODELS\llm\deepseek-v4.1-flash-1017-gsq</code></td></tr>
+<tr><td>qwen3.8-27b-faie2</td><td>qwen35</td><td class=n>22.43</td><td><span class='pill good'>engine-built</span></td><td><code>E:\ABU\MODELS\llm\qwen3.8-27b-abliterated</code></td></tr>
+<tr><td>ornith-1.5-35b-a3b</td><td>qwen35moe</td><td class=n>21.86</td><td><span class='pill warn'>planned</span></td><td><code>E:\ABU\MODELS\llm\ornith-1.5-35b-a3b</code></td></tr>
+<tr><td>nvidia-nemotron-3.5-lightning-30b-a3b-ud-iq4_nl</td><td>nemotron_h_moe</td><td class=n>21.24</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\nemotron-3.5-lightning-30b</code></td></tr>
+<tr><td>muse-glimmer-30b-ud-q5_k_l</td><td>muse-glimmer</td><td class=n>19.77</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\muse-glimmer-30b-Q5</code></td></tr>
+<tr><td>qwen3.6-27b-fable-fus-711-unheretic-nm-dau-neo-max-neo-mtp-q4_k_m</td><td>qwen35</td><td class=n>18.5</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\qwen3.6-27b-fable-fusion</code></td></tr>
+<tr><td>huihui-qwen3.8-27b-abliterated-ud-dw-q4_k_s</td><td>qwen35</td><td class=n>15.62</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\qwen3.8-27b-abliterated</code></td></tr>
+<tr><td>bonsai-27b-ternary-crack-q2_0</td><td>qwen35</td><td class=n>8.25</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\bonsai-27b-crack</code></td></tr>
+<tr><td>ternary-bonsai-27b-q2_0</td><td>qwen35</td><td class=n>7.17</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\bonsai-27b</code></td></tr>
+<tr><td>gemma-4-e4b-it-q4_k_m</td><td>gemma4</td><td class=n>4.98</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\gemma-4-E4B</code></td></tr>
+<tr><td>mtp-qwen3.8-flash-next-q8_0</td><td>qwen4exp</td><td class=n>4.14</td><td><span class='pill warn'>component</span></td><td><code>E:\ABU\MODELS\llm\qwen3.8-flash-next-abliterated</code></td></tr>
+<tr><td>qwen3-1.7b-base</td><td>qwen3</td><td class=n>4.06</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\qwen3-1.7b-base</code></td></tr>
+<tr><td>gemma-4-e2b-it-q4_k_m</td><td>gemma4</td><td class=n>3.11</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\gemma-4-E2B</code></td></tr>
+<tr><td>qwen3.5-4b-q4_k_m</td><td>qwen35</td><td class=n>2.74</td><td><span class='pill warn'>arch-known</span></td><td><code>E:\ABU\MODELS\llm\Qwen3.5-4B</code></td></tr>
+<tr><td>dflash-qwen3.8-27b-q8_0</td><td>dflash</td><td class=n>2.06</td><td><span class='pill warn'>component</span></td><td><code>E:\ABU\MODELS\llm\qwen3.8-27b-dflash</code></td></tr>
+<tr><td>lfm2.5-2.6b-q4_k_m</td><td>lfm2</td><td class=n>1.67</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\lfm2.5-2.6b</code></td></tr>
+<tr><td>minimax-video-prompt-enhancer-2.6b-q4_k_m</td><td>lfm2</td><td class=n>1.67</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\minimax-prompt-26b</code></td></tr>
+<tr><td>nomic-embed-text-v1.5.f16</td><td>nomic-bert</td><td class=n>0.27</td><td><span class='pill bad'>no-engine</span></td><td><code>E:\ABU\MODELS\llm\nomic-embed</code></td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Sessions that changed FAIE</h2>
+<p>36 transcripts, helper agents included, out of 71 that discuss FAIE in depth. The same list is in <code>SESSION_LOG.md</code>.</p>
+<div class="table"><table><tr><th>Started</th><th>Last</th><th>ID</th><th>Folders changed</th><th>First message</th></tr>
+<tr><td class=n>2026-07-16</td><td class=n>2026-07-30</td><td class=n>7b6ecb39</td><td>NEOCORTEX/faie_generate.py, NEOCORTEX/faie_live.py, ~/.claude</td><td>REBUILD THE APP, THE ASR, THE SHELL, REBIULD IT TO BE CONNECTED AND ORGANIZED CO</td></tr>
+<tr><td class=n>2026-07-26</td><td class=n>2026-07-26</td><td class=n>agent-a9</td><td>NEOCORTEX/faie_generate.py</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-10-25</td><td class=n>2026-10-28</td><td class=n>1fd6ee3d</td><td>FAIE2/engine, FAIE2/tests, FAIE2/DESIGN.md, ~/.claude</td><td>I need you to pull the Engine we built for the ream project and use it to build </td></tr>
+<tr><td class=n>2026-10-25</td><td class=n>2026-10-26</td><td class=n>8a8bf867</td><td>FAIE2/DESIGN.md, ~/.claude, FAIE2/bench</td><td>I need you to pull the Engine we built for the ream project and use it to build </td></tr>
+<tr><td class=n>2026-10-26</td><td class=n>2026-10-27</td><td class=n>45236aa2</td><td>FAIE2/engine, FAIE2/flashnext, FAIE2/DESIGN.md</td><td>Background (from the session that started this one): Ahmad (ABUZ8 LLC) wants FAI</td></tr>
+<tr><td class=n>2026-10-26</td><td class=n>2026-10-27</td><td class=n>5553dd48</td><td>FAIE2/engine, FAIE2/flashnext</td><td>Pick Up where you left off and continue and tell me what the status is</td></tr>
+<tr><td class=n>2026-10-27</td><td class=n>2026-10-27</td><td class=n>e89b496f</td><td>FAIE2/engine, FAIE2/flashnext, FAIE2/research</td><td>This session is being continued from a previous conversation that ran out of con</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-28</td><td class=n>3c4dd44a</td><td>FAIE2/engine, FAIE2/serve, FAIE2/FN_REPORT_2026-10-27.md, FAIE2/flashnext</td><td># HANDOFF · FAIE2-FN serving build · 2026-10-27/28  ## Why this ran in a cloud s</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-28</td><td class=n>86678214</td><td>FAIE2/flashnext, FAIE2/serve, FAIE2/engine, FAIE2/product</td><td>At 172.9 tok/s decode across the two 5090s, how much of each token is the cross-</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-28</td><td class=n>1c901369</td><td>FAIE2/engine</td><td>Background (from the session that started this one): FAIE2 = Fused Arabic Infere</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-28</td><td class=n>1250f038</td><td>FAIE2/serve</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-28</td><td class=n>76c4c165</td><td>FAIE2/isnad</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-10-28</td><td class=n>2026-10-29</td><td class=n>b683570b</td><td>FAIE2/product, factory/staging, FAIE2/serve, FAIE2/research</td><td>Yes, make default</td></tr>
+<tr><td class=n>2026-10-29</td><td class=n>2026-10-29</td><td class=n>729c6b04</td><td>FAIE2/product, factory/staging, FAIE2/serve, FAIE2/research</td><td>Yes, make default</td></tr>
+<tr><td class=n>2026-11-01</td><td class=n>2026-11-01</td><td class=n>ad0665a6</td><td>FAIE2/serve, FAIE2/bench, FAIE2/product, ~/.claude</td><td>open up the last session and system details for Faie 2 , I believe muse spark in</td></tr>
+<tr><td class=n>2026-11-01</td><td class=n>2026-11-01</td><td class=n>ae9cbd3c</td><td>FAIE2/engine, FAIE2/serve, FAIE2/bench, FAIE2/product</td><td>Background (from the session that started this one): Ahmad (ABUZ8) wants a 150 G</td></tr>
+<tr><td class=n>2026-11-01</td><td class=n>2026-11-01</td><td class=n>c41661bd</td><td>FAIE2/product, FAIE2/dl</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-01</td><td class=n>2026-11-01</td><td class=n>502a915f</td><td>~/.claude</td><td>I had to reset the computer. What were the last sessions we were working on with</td></tr>
+<tr><td class=n>2026-11-02</td><td class=n>2026-11-02</td><td class=n>c39ca8c6</td><td>FAIE2/flashnext, ~/.claude</td><td>Bismillah  Continue from the last session  of Faie work.</td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-03</td><td class=n>06b37aa7</td><td>~/.claude, FAIE2/research, FAIE2/HANDOFF.md, FAIE2/MISSION_LOG_2026-11-03.md</td><td># Workflow authoring reference  A workflow structures work across many agents — </td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-03</td><td class=n>e2a025ed</td><td>~/.claude, FAIE2/research, FAIE2/HANDOFF.md, FAIE2/MISSION_LOG_2026-11-03.md</td><td># Workflow authoring reference  A workflow structures work across many agents — </td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-03</td><td class=n>ebfd3273</td><td>FAIE2/engine, FAIE2/HANDOFF.md, FAIE2/serve, FAIE2/MISSION_LOG_2026-11-03.md</td><td>Stop Maya do not use any other engine from now on. You only work on ours. You on</td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-03</td><td class=n>agent-a6</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-03</td><td class=n>9b92c746</td><td>~/AppData, FAIE2/engine, FAIE2/bench</td><td>Background (from the session that started this one): Ahmad orders FAIE (his own </td></tr>
+<tr><td class=n>2026-11-03</td><td class=n>2026-11-04</td><td class=n>87bf6dc6</td><td>FAIE2/engine, FAIE2/serve</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-04</td><td class=n>2026-11-04</td><td class=n>84d429d0</td><td>FAIE2/serve, FAIE2/bench, FAIE2/BATON_2026-11-04_0331.md, FAIE2/learning</td><td>You are picking up the work chatgpt left at with Faie and Qwen3.8. I need you to</td></tr>
+<tr><td class=n>2026-11-04</td><td class=n>2026-11-05</td><td class=n>31d8e732</td><td>FAIE2/research, ~/.claude, FAIE2/product</td><td>BATON — FAIE universal, Frankenstein direction Date: 2026-11-04 (time in filenam</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-a6</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-a5</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-a1</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-aa</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-a5</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-ad</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-a4</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-ad</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+<tr><td class=n>2026-11-05</td><td class=n>2026-11-05</td><td class=n>agent-ae</td><td>FAIE2/research</td><td>Helper agent</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>Next, in order</h2>
+<ul>
+<li>Run GLM from <code>engine/core</code> on the cards, twice, with the live brain down for that test.</li>
+<li>Build concurrent requests on Flash-Next.</li>
+<li>Choose how DeepSeek gets a readable file without a download: convert the master or use something else on disk.</li>
+<li>Build one binary and shared kernels, so a fix reaches every brain.</li>
+<li>Package for sale: remove hard-coded paths, write install steps, add third-party notices, then review licences with a lawyer. The DFlash2 drafter is non-commercial.</li>
+</ul>
+</section>
+</div>
