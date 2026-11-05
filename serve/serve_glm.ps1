@@ -67,7 +67,7 @@ foreach ($name in @('glm_server.out.log','glm_server.err.log')) {
     if (Test-Path -LiteralPath $priorLog) { Move-Item -LiteralPath $priorLog -Destination "$priorLog.$stamp" }
 }
 $useCore = (Test-Path $engineFile) -and ((Get-Content $engineFile -Raw).Trim() -eq 'core')
-$glmPy = if ($useCore) { 'E:\ABU\FAIE2eference\project-maya\.venv\Scripts\python.exe' } else { 'C:\Program Files\Python311\python.exe' }
+$glmPy = if ($useCore) { 'E:\ABU\FAIE2\reference\project-maya\.venv\Scripts\python.exe' } else { 'C:\Program Files\Python311\python.exe' }
 $glmArgs = if ($useCore) { @('E:\ABU\FAIE2\engine\core\maya.py', '--config', (Join-Path $PSScriptRoot 'glm_core.json'), '--port', "$Port") } else { @((Join-Path $PSScriptRoot 'faie_glm_server.py'), '--port', "$Port") }
 $glmCwd = if ($useCore) { 'E:\ABU\FAIE2\engine\core' } else { $PSScriptRoot }
 $p = Start-Process -FilePath $glmPy `

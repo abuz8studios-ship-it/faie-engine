@@ -2,6 +2,7 @@
 
 One line per change. Date, what changed, proof.
 
+- 2026-11-05: `faie.ps1 run glm` works on the merged engine (engine/core). Fixed a corrupted venv path in serve_glm.ps1 (a `` had become a carriage return). GLM up on :8312 in 45 s, both cards; fresh-prompt decode median 19.10 and 18.85 tok/s, 15.1 J/tok (bench/runs/fresh_faie_core_merged_20261105_024324.json); Maya on 11-01 was 21.95 / 21.50, so about 12% slower, cause not yet found. Flash-Next restored. DeepSeek and concurrency untested.
 - 2026-11-05: Old GitHub and Hugging Face repos made private, GitHub ones archived. Report: docs/FAIE_REPORT_2026-11-05.html. Baton: BATON_2026-11-05_0035.md.
 - 2026-11-05: All old repos merged into `faie-engine` as tags; all paperwork moved to `docs/`.
 - 2026-11-05: Public repos checked from fresh clones: both engines compile, but 25 of 40 and 21 of 27 scripts have hard-coded E: paths and there are no install steps. Nothing changed on them.
