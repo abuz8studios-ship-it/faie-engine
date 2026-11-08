@@ -1,0 +1,3 @@
+# One regex per line, matched against "process-name commandline". A match is tolerated by gpu_guard.ps1.
+# clm-serve: memory service on :8700 (~1.3 GB on one 5090). Approved by Ahmad 2026-11-07.
+clm-serve

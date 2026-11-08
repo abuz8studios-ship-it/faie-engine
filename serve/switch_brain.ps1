@@ -1,8 +1,16 @@
 # One command to choose what the two GPUs run. Rollback is the same command with the other name.
 #   switch_brain.ps1 -To flashnext   Flash-Next on both GPUs; 27B unloaded
 #   switch_brain.ps1 -To 27b         27B on GPU1, Flash-Next one-card on GPU0 (the 11-03 layout)
-#   switch_brain.ps1 -To glm         GLM on both GPUs from engine\core, 32K context
-param([Parameter(Mandatory)] [ValidateSet('flashnext', '27b', 'glm')] [string] $To, [int] $Ctx = 262144)
+#   switch_brain.ps1 -To glm         GLM on both GPUs from engine\core, 262144 context
+#   switch_brain.ps1 -To deepseek    DeepSeek V4.1 Flash 1017 GSQ-RCO IQ2_XXS on llama-server b11960 (:8314), both GPUs
+#   switch_brain.ps1 -To gguf -Model <shard 1 .gguf>   any GGUF on llama-server b11960 (:8314), both GPUs
+# deepseek/gguf (2026-11-07): the front door's default becomes that backend; agents are NOT repointed (point_agents.py
+# knows only the FAIE brains), so they keep asking for their own model id until switched back.
+# Every boot first passes serve\gpu_guard.ps1: no brain starts while a foreign process holds VRAM.
+param([Parameter(Mandatory)] [ValidateSet('flashnext', '27b', 'glm', 'deepseek', 'gguf')] [string] $To, [int] $Ctx = 262144,
+      [string] $Model = '', [int] $GgufCtx = 32768)
+$DEEPSEEK = 'E:\ABU\MODELS\llm\deepseek-v4.1-flash-1017-gsq\DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ2_XXS-00001-of-00006.gguf'
+if ($To -eq 'gguf' -and -not $Model) { throw '-To gguf needs -Model <path of shard 1>' }
 $ErrorActionPreference = 'Stop'
 $serve = $PSScriptRoot
 $logs = Join-Path $serve 'logs'
@@ -38,9 +46,18 @@ Remove-Item (Join-Path $logs 'brain_faie2.expect_up'), (Join-Path $logs 'brain_s
 Stop-Port 8311 '*fn_server.py*'
 Stop-Port 8300 '*faie2_server.py*'
 & (Join-Path $serve 'serve_glm.ps1') -Stop | ForEach-Object { Write-SwitchLog $_ }
+& (Join-Path $serve 'serve_gguf.ps1') -Stop | ForEach-Object { Write-SwitchLog $_ }
 Start-Sleep 5
 Write-SwitchLog "cards empty: $((nvidia-smi --query-gpu=index,memory.used --format=csv,noheader) -join ' | ')"
-if ($To -eq 'glm') {
+& (Join-Path $serve 'gpu_guard.ps1') -Who "switch:$To" | ForEach-Object { Write-SwitchLog $_ }
+if ($LASTEXITCODE -ne 0) { throw 'GPU guard refused: a foreign process holds VRAM (serve\logs\gpu_guard.log); nothing was started' }
+if ($To -in 'deepseek', 'gguf') {
+    $m = if ($To -eq 'deepseek') { $DEEPSEEK } else { $Model }
+    $alias = if ($To -eq 'deepseek') { 'deepseek-v4.1-flash' } else { '' }
+    & (Join-Path $serve 'serve_gguf.ps1') -Model $m -Alias $alias -Ctx $GgufCtx | ForEach-Object { Write-SwitchLog $_ }
+    Set-FrontDefault $To
+    Write-SwitchLog "agents not repointed: they keep their model id; ask :8310 for '$(if ($alias) { $alias } else { 'gguf' })'"
+} elseif ($To -eq 'glm') {
     'core' | Set-Content (Join-Path $logs 'glm_engine')
     & (Join-Path $serve 'serve_glm.ps1') -Port 8312 | ForEach-Object { Write-SwitchLog $_ }
     Set-FrontDefault 'glm'

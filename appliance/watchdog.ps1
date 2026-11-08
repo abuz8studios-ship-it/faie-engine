@@ -48,11 +48,30 @@ function Booting {
     return ((Get-Date) - $p.StartTime).TotalSeconds -lt 180
 }
 
+function AnyBrainUp {
+    # The front door refuses to start with no backend ("NOT READY: no backend is available"), so reviving it before a
+    # brain is up only burns the 600 s deadline. That ordering kept GLM down 10 min at 2026-11-07 01:27 and 02:22.
+    foreach ($bp in @($GlmPort, 8300, 8311, 8314)) {
+        if ((curl.exe -s -m 3 "http://127.0.0.1:$bp/health" 2>$null) -match '"status":\s*"ok"') { return $true }
+    }
+    return $false
+}
+
+function GpuGuardOk($who) {
+    # serve\gpu_guard.ps1: refuse a boot while a foreign process holds VRAM; it logs the pid and name
+    $g = Start-Process powershell -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+        (Join-Path $Root 'serve\gpu_guard.ps1'), '-Who', "watchdog-$who") -WindowStyle Hidden -Wait -PassThru
+    # Say writes to the output stream: un-voided, its line joins the return value and a refusal reads as $true
+    if ($g.ExitCode -ne 0) { [void](Say "GPU GUARD refused $who boot (see serve\\logs\\gpu_guard.log)"); return $false }
+    return $true
+}
+
 function Revive {
     # v2 (2026-10-30): never block on the launcher process itself. Fire
     # serve_fn.ps1 detached, then poll /health HERE with our own deadline.
     # (v1's `&`-wait never returned control on this box, twice observed:
     # relaunch succeeded but no post-relaunch line ever logged.)
+    # v3 (2026-11-07): stop waiting as soon as the launcher exits without a healthy door.
     $t0 = Get-Date
     Say "DOWN detected -> relaunching engine"
     "DOWN $(Get-Date -Format o) -- relaunching" | Set-Content $banner
@@ -62,12 +81,13 @@ function Revive {
         $cfgPath = if ([System.IO.Path]::IsPathRooted($cfg)) { $cfg } else { Join-Path $Root "serve\$cfg" }
         $cfgArg = @('-Config', $cfgPath)
     }
-    Start-Process powershell -ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-        (Join-Path $Root 'serve\serve_fn.ps1'), '-Port', "$Port") + $cfgArg) -WindowStyle Hidden
+    $launcher = Start-Process powershell -ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+        (Join-Path $Root 'serve\serve_fn.ps1'), '-Port', "$Port") + $cfgArg) -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(600)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep 2
         if (Healthy) { break }
+        if ($launcher.HasExited) { Start-Sleep 2; break }
     }
     $dt = ((Get-Date) - $t0).TotalSeconds
     if (Healthy) {
@@ -96,16 +116,25 @@ function BootingGlm {
 function ReviveGlm {
     # A prior health probe may have completed after the owner deliberately stopped GLM.
     if (-not (Test-Path $glmFlag) -or (Test-Path (Join-Path $Root 'engine\glm\GPU_EXCLUSIVE.lock'))) { return $false }
+    # A refused guard is retried once a minute, not every tick.
+    if ($script:glmRefusedAt -and ((Get-Date) - $script:glmRefusedAt).TotalSeconds -lt 60) { return $false }
+    if (-not (GpuGuardOk 'glm')) {
+        $script:glmRefusedAt = Get-Date
+        "GLM REFUSED $(Get-Date -Format o) -- foreign VRAM holder, see gpu_guard.log" | Set-Content $glmBanner
+        return $false
+    }
+    $script:glmRefusedAt = $null
     $t0 = Get-Date
     Say "GLM DOWN detected -> relaunching FAIE-GLM"
     "GLM DOWN $(Get-Date -Format o) -- relaunching" | Set-Content $glmBanner
     $glmArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Root 'serve\serve_glm.ps1'), '-Port', "$GlmPort")
     if (-not (InGlmMode)) { $glmArgs += @('-Ngl', "$GlmNgl", '-Ctx', "$GlmCtx") }   # GLM mode: serve_glm picks hybrid
-    Start-Process powershell -ArgumentList $glmArgs -WindowStyle Hidden
+    $launcher = Start-Process powershell -ArgumentList $glmArgs -WindowStyle Hidden -PassThru
     $deadline = (Get-Date).AddSeconds(900)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep 5
         if (HealthyGlm) { break }
+        if ($launcher.HasExited) { Start-Sleep 3; break }   # serve_glm.ps1 throws when the engine dies; don't sit out 900 s
     }
     $dt = ((Get-Date) - $t0).TotalSeconds
     if (HealthyGlm) {
@@ -122,6 +151,7 @@ function ReviveGlm {
 $brains = @(
     @{ Name = 'faie2';  Port = 8300; Launcher = (Join-Path $Root 'serve\serve_faie2.ps1'); Grace = 180 },
     @{ Name = 'sparse'; Port = 8311; Launcher = (Join-Path $Root 'serve\serve_sparse.ps1'); Grace = 420 },
+    @{ Name = 'gguf';   Port = 8314; Launcher = (Join-Path $Root 'serve\serve_gguf.ps1'); Grace = 1800 },
     @{ Name = 'evolve'; Port = 8320; Launcher = 'C:\Users\wirec\Documents\Codex\2026-11-03\use-weight-space-programming-to-make\outputs\qwen-evolution\Start-Evolution.ps1'; Grace = 60; Extra = @('-NoBrowser') }
 )
 $brainMiss = @{}
@@ -143,6 +173,7 @@ function SuperviseBrains {
         if ($brainStart.ContainsKey($b.Name) -and ((Get-Date) - $brainStart[$b.Name]).TotalSeconds -lt $b.Grace) { continue }
         $brainMiss[$b.Name] = [int] $brainMiss[$b.Name] + 1
         if ($brainMiss[$b.Name] -lt 3) { continue }
+        if (-not (GpuGuardOk $b.Name)) { $brainMiss[$b.Name] = -3; continue }   # next try in about a minute
         Say "BRAIN $($b.Name) DOWN on :$($b.Port) -> relaunching"
         $brainStart[$b.Name] = Get-Date
         $brainMiss[$b.Name] = 0
@@ -153,17 +184,11 @@ function SuperviseBrains {
 if (-not (Test-Path $flagUp)) {
     Say "expect_up flag absent -> engine intentionally down, watching only"
 }
+$script:glmRefusedAt = $null
+$doorWaitSaid = $false
 do {
-    if (-not $GlmOnly) {
-        SuperviseBrains
-        $expected = Test-Path $flagUp
-        if ($expected -and -not (Healthy) -and -not (Booting)) {
-            [void](Revive)
-        } elseif ($expected) {
-            $pidNow = Get-Content (Join-Path $logs 'fn_server.pid') -ErrorAction SilentlyContinue
-            "OK $(Get-Date -Format o) -- pid=$pidNow" | Set-Content $banner
-        }
-    }
+    # 2026-11-07: brains first, then the front door. The door cannot start without a backend, and Revive used to
+    # hold the loop 600 s on it before GLM was even tried.
     if (-not $NoGlm) {
         $glmExpected = Test-Path $glmFlag
         if ($glmExpected -and -not (Test-Path (Join-Path $Root 'engine\glm\GPU_EXCLUSIVE.lock')) -and -not (HealthyGlm) -and -not (BootingGlm)) {
@@ -171,6 +196,17 @@ do {
         } elseif ($glmExpected) {
             $glmPidNow = Get-Content $glmPid -ErrorAction SilentlyContinue
             "GLM OK $(Get-Date -Format o) -- pid=$glmPidNow" | Set-Content $glmBanner
+        }
+    }
+    if (-not $GlmOnly) {
+        SuperviseBrains
+        $expected = Test-Path $flagUp
+        if ($expected -and -not (Healthy) -and -not (Booting)) {
+            if (AnyBrainUp) { [void](Revive); $doorWaitSaid = $false }
+            elseif (-not $doorWaitSaid) { Say "front door down, waiting for a brain before relaunching it"; $doorWaitSaid = $true }
+        } elseif ($expected) {
+            $pidNow = Get-Content (Join-Path $logs 'fn_server.pid') -ErrorAction SilentlyContinue
+            "OK $(Get-Date -Format o) -- pid=$pidNow" | Set-Content $banner
         }
     }
     if ($Once) { break }

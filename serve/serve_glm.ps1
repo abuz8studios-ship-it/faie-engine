@@ -61,6 +61,9 @@ if ($listener) {
     "FAIE already listening on $Port pid=$($existing.ProcessId)"
     return
 }
+# GPU guard (2026-11-07): never boot onto a card a foreign process holds; the 11-06/11-07 boot failures were exactly that.
+& (Join-Path $PSScriptRoot 'gpu_guard.ps1') -Who glm | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'GPU guard refused the GLM boot: a foreign process holds VRAM (serve\logs\gpu_guard.log)' }
 $stamp = Get-Date -Format 'yyyyMMdd_HHmmss_fff'
 foreach ($name in @('glm_server.out.log','glm_server.err.log')) {
     $priorLog = Join-Path $logs $name

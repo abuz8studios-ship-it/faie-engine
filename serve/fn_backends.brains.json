@@ -1,5 +1,5 @@
 {
-  "default": "faie2fn",
+  "default": "glm",
   "_doc": "Multi-brain front door (:8310). Every brain is its own FAIE engine process on its own port; :8310 routes by model id. A brain that is not loaded answers 503 brain_not_loaded and is probed again on the next request. Registry of every model: serve/brains.json (serve/brains_scan.py), doc serve/BRAINS.md.",
   "backends": [
     {
@@ -34,6 +34,30 @@
         "qwen3.8-flash-next-faie2fn": "qwen3.8-flash-next-faie2fn"
       },
       "timeout": 900
+    },
+    {
+      "name": "deepseek",
+      "_doc": "DeepSeek V4.1 Flash 1017 GSQ-RCO IQ2_XXS on llama.cpp llama-server b11960, :8314 (serve_gguf.ps1). switch_brain.ps1 -To deepseek.",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8314/v1",
+      "models": {
+        "deepseek-v4.1-flash": "deepseek-v4.1-flash"
+      },
+      "timeout": 1800
+    },
+    {
+      "name": "gguf",
+      "_doc": "Any GGUF on llama.cpp llama-server b11960, :8314 (serve_gguf.ps1). switch_brain.ps1 -To gguf -Model <shard 1>. Ask for model 'gguf'.",
+      "type": "openai",
+      "enabled": true,
+      "fallback": false,
+      "base_url": "http://127.0.0.1:8314/v1",
+      "models": {
+        "gguf": "gguf"
+      },
+      "timeout": 1800
     }
   ]
 }
