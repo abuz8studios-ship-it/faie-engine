@@ -68,6 +68,7 @@ def render(page_file, browser):
     page.screenshot(path=s3)
     page.wait_for_timeout(3000)
     page.screenshot(path=s6)
+    rec["hud"] = page.evaluate("() => (document.body.innerText || '').slice(0, 200)")  # read with the 6 s shot
     page.mouse.click(640, 360)
     page.keyboard.down("w")
     page.wait_for_timeout(2000)
@@ -77,18 +78,24 @@ def render(page_file, browser):
     rec["canvas"] = page.evaluate("() => !!document.querySelector('canvas')")
     ctx.close()
     rec["picture_stddev"] = round(stats(s6), 1)       # ~0 = blank
+    rec["brightness"] = round(ImageStat.Stat(Image.open(s6).convert("L")).mean[0], 1)  # 0 black .. 255 white
     rec["animated_diff"] = round(diff(s3, s6), 2)       # > 0 = something moved between 3 s and 6 s
     rec["walk_diff"] = round(diff(s6, sw), 2)           # > 0 = holding W changed the view
     rec["shots"] = [pathlib.Path(p).name for p in (s3, s6, sw)]
     return rec
 
 
+def launch(p):
+    # The installed Playwright wants headless-shell 1234, which is not on disk; use the Chromium that is (no download).
+    return p.chromium.launch(executable_path=CHROME, headless=True,
+                             args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+
+
 def main():
     folder = pathlib.Path(sys.argv[1])
     rows = []
     with sync_playwright() as p:
-        # The installed Playwright wants headless-shell 1234, which is not on disk; use the Chromium that is (no download).
-        browser = p.chromium.launch(executable_path=CHROME, headless=True, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        browser = launch(p)
         for f in sorted(folder.glob("*_run*.html")):
             if f.name.endswith(".render.html"):
                 continue

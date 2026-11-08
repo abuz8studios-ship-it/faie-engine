@@ -38,8 +38,13 @@ function Set-FrontDefault($backend) {
     $f = Join-Path $serve 'fn_backends.brains.json'
     $t = [IO.File]::ReadAllText($f)
     [IO.File]::WriteAllText($f, ($t -replace '"default":\s*"[^"]+"', "`"default`": `"$backend`""))
-    & (Join-Path $serve 'serve_fn.ps1') -Port 8310 -Config $f | ForEach-Object { Write-SwitchLog $_ }
-    'up' | Set-Content (Join-Path $logs 'watchdog.expect_up')
+    # Hold the watchdog off the front door while this restarts it: on 2026-11-08 02:25 the watchdog saw the door down
+    # 2 s after serve_fn stopped it (GLM already healthy), relaunched it, serve_fn's own start then lost the port and
+    # threw, and the agents were never repointed. The flag comes back even if the start fails.
+    $flag = Join-Path $logs 'watchdog.expect_up'
+    Remove-Item $flag -ErrorAction SilentlyContinue
+    try { & (Join-Path $serve 'serve_fn.ps1') -Port 8310 -Config $f | ForEach-Object { Write-SwitchLog $_ } }
+    finally { 'up' | Set-Content $flag }
 }
 
 Remove-Item (Join-Path $logs 'brain_faie2.expect_up'), (Join-Path $logs 'brain_sparse.expect_up') -ErrorAction SilentlyContinue
