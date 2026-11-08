@@ -8,6 +8,9 @@ Endpoints
   POST /v1/completions        prompt as text or token ids
   POST /completion            llama-server style (prompt text or ids, n_predict, return_tokens), for existing tools
   POST /tokenize /detokenize /apply-template   (llama-server compatible)
+Pictures: chat messages may carry OpenAI image_url parts (data: URIs, file:// or local paths). FAIE's own encoder
+(engine/core maya-vision, the model's mmproj) turns each into rows the engine places at its <|image_pad|> run with
+interleaved M-RoPE positions (faie2_set_images). A request with pictures runs fresh and leaves no cached state.
   GET  /health /v1/models /props
 
 Decoding is greedy (lossless DFlash2 speculation in the engine); requests that ask for temperature > 0 are served
@@ -22,7 +25,12 @@ RAM (--park-gb). Agents taking turns then come back in a copy instead of a full 
 """
 
 import argparse
+import base64
+import ctypes
 import json
+import subprocess
+import tempfile
+import urllib.parse
 import os
 import re
 import sys
@@ -42,6 +50,10 @@ from episode_log import EpisodeLog  # noqa: E402
 
 MODEL = r"E:\ABU\MODELS\llm\qwen3.8-27b-abliterated\Qwen3.8-27B-ABLITERATED-Q6_K.gguf"
 DRAFT = r"E:\ABU\MODELS\llm\qwen3.8-27b-dflash\dflash-Qwen3.8-27B-Q8_0.gguf"
+MMPROJ = r"E:\ABU\MODELS\llm\qwen3.8-27b-abliterated\mmproj-Qwen3.8-27B-ABLITERATED-F16.gguf"
+VISION_EXE = os.path.join(HERE, "..", "engine", "core", "build-vision", "bin", "maya-vision.exe")
+IMAGE_PAD, VISION_START, VISION_END = 248056, 248053, 248054
+PICTURE = "<|vision_start|><|image_pad|><|vision_end|>"
 FINGERPRINT = "faie2-greedy-dflash2"
 EFFORT = {"minimal": "low", "low": "low", "medium": "medium", "high": "xhigh", "xhigh": "xhigh", "max": "xhigh"}
 PARK_SLOTS = 8
@@ -64,6 +76,117 @@ def common_prefix(a, b):
 
 
 # ---------------------------------------------------------------------------------------------
+# pictures: FAIE's image encoder (maya-vision, resident) and OpenAI image_url parsing
+
+class Vision:
+    """maya-vision on demand: started for a request's pictures, closed right after (close()), so its GPU memory is
+    the brain's again between requests. Kept resident it pushed GPU1 past 32 GB next to the 27B and the engine ran
+    at 27 tok/s instead of ~270 (2026-11-08 13:33, Arena v2). ENC <image> <out> -> rows float32 [n, n_embd], nx x ny."""
+
+    def __init__(self, mmproj, model, gpu=True):
+        self.cmd = [VISION_EXE, "--mmproj", mmproj, "--model", model]
+        if gpu:
+            self.cmd.append("--gpu")
+        self.proc = None
+        self.lock = threading.Lock()
+        self.dir = tempfile.mkdtemp(prefix="faie2_vision_")
+
+    def _start(self):
+        self.proc = subprocess.Popen(self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                     text=True, bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        while True:
+            line = self.proc.stdout.readline()
+            if not line:
+                raise RuntimeError("maya-vision exited before READY")
+            if line.startswith("READY"):
+                self.n_embd = int(line.split()[1])
+                return
+
+    def encode(self, path):
+        with self.lock:
+            if self.proc is None or self.proc.poll() is not None:
+                self._start()
+            out = os.path.join(self.dir, uuid.uuid4().hex + ".sve")
+            self.proc.stdin.write(f"ENC {path} {out}\n")
+            self.proc.stdin.flush()
+            line = self.proc.stdout.readline().strip()
+        if not line.startswith("OK"):
+            raise RuntimeError(f"picture encoder: {line or 'no answer'}")
+        hdr = np.fromfile(out, dtype=np.int32, count=5)
+        if hdr[0] != 0x31455653:
+            raise RuntimeError("picture encoder wrote a bad record")
+        n, nx, ny, d = (int(v) for v in hdr[1:])
+        rows = np.fromfile(out, dtype=np.float32, offset=20, count=n * d).reshape(n, d)
+        os.remove(out)
+        return rows, nx, ny, float(line.split()[-1])
+
+    def close(self):
+        with self.lock:
+            if self.proc is not None and self.proc.poll() is None:
+                try:
+                    self.proc.stdin.write("QUIT\n")
+                    self.proc.stdin.flush()
+                    self.proc.wait(timeout=10)
+                except Exception:
+                    self.proc.kill()
+            self.proc = None
+
+
+def _image_file(url, folder):
+    """data: URI, file:// URL or local path -> a local image path."""
+    if url.startswith("data:"):
+        head, b64 = url.split(",", 1)
+        ext = ".jpg" if "jpeg" in head or "jpg" in head else ".webp" if "webp" in head else ".png"
+        path = os.path.join(folder, uuid.uuid4().hex + ext)
+        with open(path, "wb") as f:
+            f.write(base64.b64decode(b64))
+        return path
+    if url.startswith("file://"):
+        return urllib.parse.unquote(urllib.parse.urlparse(url).path).lstrip("/") if os.name == "nt" else \
+            urllib.parse.unquote(urllib.parse.urlparse(url).path)
+    if os.path.exists(url):
+        return url
+    raise ValueError("pictures must be data: URIs, file:// URLs or local paths (this server does not fetch the web)")
+
+
+def split_pictures(messages, folder):
+    """Content-part lists -> strings with one PICTURE marker per image; returns (messages, image paths in order)."""
+    out, paths = [], []
+    for m in messages:
+        c = m.get("content")
+        if isinstance(c, list):
+            text = []
+            for part in c:
+                kind = part.get("type")
+                if kind in ("image_url", "input_image", "image"):
+                    iu = part.get("image_url") or part.get("image") or {}
+                    url = iu.get("url") if isinstance(iu, dict) else iu
+                    paths.append(_image_file(url, folder))
+                    text.append(PICTURE)
+                elif kind in ("text", "input_text"):
+                    text.append(part.get("text", ""))
+            m = dict(m, content="".join(text))
+        out.append(m)
+    return out, paths
+
+
+def expand_pictures(prompt, grids):
+    """One <|image_pad|> per picture -> nx*ny of them; returns (prompt, [first cell, nx, ny] per picture)."""
+    out, desc, k = [], [], 0
+    for t in prompt:
+        if t == IMAGE_PAD and k < len(grids):
+            nx, ny = grids[k]
+            desc += [len(out), nx, ny]
+            out += [IMAGE_PAD] * (nx * ny)
+            k += 1
+        else:
+            out.append(t)
+    if k != len(grids):
+        raise ValueError(f"{len(grids)} pictures but {k} picture places in the prompt")
+    return out, desc
+
+
+# ---------------------------------------------------------------------------------------------
 # engine with prefix cache
 
 class Engine:
@@ -82,6 +205,10 @@ class Engine:
             for name, args in (("faie2_park_alloc", [ctypes.c_int]), ("faie2_park_free", [ctypes.c_int]),
                                ("faie2_park_save", [ctypes.c_int] * 3), ("faie2_park_load", [ctypes.c_int] * 2)):
                 getattr(L, name).argtypes = args
+        self.has_images = hasattr(L, "faie2_set_images")
+        if self.has_images:
+            L.faie2_set_images.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
+        self.pictures = False    # the current request has pictures: run fresh, keep nothing
         t0 = time.time()
         self.eng.load(model, max_ctx=ctx)
         self.eng.load_drafter(draft)
@@ -158,6 +285,13 @@ class Engine:
 
     def prepare(self, prompt, marks):
         """Bring the engine to state prompt[:-1]; returns (anchor token, tokens reused, tokens prefilled)."""
+        if self.pictures:   # picture cells all hold the same token id: no prefix of another prompt may stand in
+            target = prompt[:-1]
+            self.eng.reset()
+            self.hist, self.snaps, self.source = [], {}, "fresh-pictures"
+            for pos in range(0, len(target), 64):
+                self.eng.forward(target[pos:pos + 64], want_logits=False)
+            return prompt[-1], 0, len(target)
         # Native snapshots restore recurrent state only. Positional attention memory is shared:
         # another prompt can overwrite it, so retain snapshots only along the current live token path.
         live = tuple(self.hist)
@@ -207,8 +341,27 @@ class Engine:
                 self._save(self.hist)
         return prompt[-1], reused, len(target) - reused
 
-    def generate(self, prompt, max_new, marks, on_tokens):
-        """Speculative greedy decode. on_tokens(new_ids) -> True to stop. Returns (tokens, finish, stats)."""
+    def generate(self, prompt, max_new, marks, on_tokens, pictures=None):
+        """Speculative greedy decode. on_tokens(new_ids) -> True to stop. Returns (tokens, finish, stats).
+        pictures: (rows float32 [n, D], desc [first, nx, ny]*k) for a prompt whose picture runs are expanded."""
+        if pictures:
+            if not self.has_images:
+                raise RuntimeError("this faie2.dll has no picture path (faie2_set_images)")
+            rows, desc = pictures
+            rows = np.ascontiguousarray(rows, dtype=np.float32)
+            d = np.ascontiguousarray(desc, dtype=np.int32)
+            self.eng._check(self.eng.lib.faie2_set_images(rows.ctypes.data, rows.shape[0], d.ctypes.data, len(desc) // 3))
+            self.pictures = True
+            try:
+                return self._generate(prompt, max_new, marks, on_tokens)
+            finally:
+                self.pictures = False
+                self.eng.reset()
+                self.hist, self.snaps = [], {}
+                self.eng._check(self.eng.lib.faie2_set_images(None, 0, None, 0))
+        return self._generate(prompt, max_new, marks, on_tokens)
+
+    def _generate(self, prompt, max_new, marks, on_tokens):
         t0 = time.perf_counter()
         try:
             anchor, reused, prefilled = self.prepare(prompt, marks)
@@ -502,8 +655,22 @@ class Handler(BaseHTTPRequestHandler):
         tools = req.get("tools") if req.get("tool_choice") != "none" else None
         kw = self._template_kwargs(req)
         thinking = kw.get("enable_thinking", True) is not False
-        text = TOK.render(normalize_messages(req["messages"]), tools=tools, **kw)
+        messages, paths = split_pictures(req["messages"], VISION.dir if VISION else tempfile.gettempdir())
+        if paths and VISION is None:
+            raise ValueError("pictures are off on this server (--no-vision)")
+        text = TOK.render(normalize_messages(messages), tools=tools, **kw)
         prompt = TOK.encode(text)
+        pictures, vis_ms = None, 0.0
+        if paths:
+            t_enc = time.perf_counter()
+            try:
+                enc = [VISION.encode(pth) for pth in paths]
+            finally:
+                VISION.close()   # its VRAM back to the engine before the prefill
+            vis_wall = round((time.perf_counter() - t_enc) * 1e3, 1)
+            prompt, desc = expand_pictures(prompt, [(nx, ny) for _, nx, ny, _ in enc])
+            pictures = (np.concatenate([r for r, _, _, _ in enc]), desc)
+            vis_ms = sum(ms for _, _, _, ms in enc)
         max_new = self._max_new(req, len(prompt))
         stops = req.get("stop") or []
         stops = [stops] if isinstance(stops, str) else stops
@@ -514,7 +681,9 @@ class Handler(BaseHTTPRequestHandler):
         if not req.get("stream"):
             with ENG.lock:
                 out, finish, stats = ENG.generate(prompt, max_new, prefix_marks(TOK, prompt),
-                                                  lambda ids: (st.push(ids), st.stopped)[1])
+                                                  lambda ids: (st.push(ids), st.stopped)[1], pictures)
+            if pictures:
+                stats["pictures"], stats["vision_ms"], stats["vision_wall_ms"] = len(desc) // 3, vis_ms, vis_wall
             msg = {"role": "assistant", "content": st.content.strip() or None}
             if thinking:
                 msg["reasoning_content"] = st.reasoning.strip()
@@ -554,7 +723,7 @@ class Handler(BaseHTTPRequestHandler):
             return st.stopped
 
         with ENG.lock:
-            out, finish, stats = ENG.generate(prompt, max_new, prefix_marks(TOK, prompt), on_tokens)
+            out, finish, stats = ENG.generate(prompt, max_new, prefix_marks(TOK, prompt), on_tokens, pictures)
         d = st.deltas(final=True)
         if d:
             send(d)
@@ -570,8 +739,11 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection = True
 
 
+VISION = None
+
+
 def main():
-    global ARGS, ENG, TOK, EOS, JOURNAL
+    global ARGS, ENG, TOK, EOS, JOURNAL, VISION
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--draft", default=DRAFT)
@@ -580,6 +752,9 @@ def main():
     ap.add_argument("--ctx", type=int, default=65536)
     ap.add_argument("--snapshots", type=int, default=4)
     ap.add_argument("--alias", default="qwen3.8-27b-faie2")
+    ap.add_argument("--mmproj", default=MMPROJ, help="the model's vision tower + projector (pictures)")
+    ap.add_argument("--no-vision", action="store_true", help="text only")
+    ap.add_argument("--vision-cpu", action="store_true", help="run the picture encoder on the CPU")
     ap.add_argument("--park-gb", type=float, default=12.0, help="host RAM for parked sessions; 0 turns parking off")
     ap.add_argument("--journal", default=os.path.join(HERE, "..", "learning", "episodes"), help="empty turns the journal off")
     ARGS = ap.parse_args()
@@ -587,9 +762,12 @@ def main():
     TOK = QwenTokenizer(ARGS.model)
     EOS = TOK.eos
     ENG = Engine(ARGS.model, ARGS.draft, ARGS.ctx, ARGS.snapshots, ARGS.park_gb)
+    if not ARGS.no_vision and os.path.exists(ARGS.mmproj) and os.path.exists(VISION_EXE) and ENG.has_images:
+        VISION = Vision(ARGS.mmproj, ARGS.model, gpu=not ARGS.vision_cpu)
     srv = ThreadingHTTPServer((ARGS.host, ARGS.port), Handler)
     print(f"FAIE2 server ready on http://{ARGS.host}:{ARGS.port}  ctx={ARGS.ctx} snapshots={ARGS.snapshots} "
-          f"load {ENG.load_s:.1f} s  GPU={os.environ.get('CUDA_VISIBLE_DEVICES', 'default')}", flush=True)
+          f"load {ENG.load_s:.1f} s  GPU={os.environ.get('CUDA_VISIBLE_DEVICES', 'default')}  "
+          f"pictures={'on' if VISION else 'off'}", flush=True)
     srv.serve_forever()
 
 

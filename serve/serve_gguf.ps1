@@ -5,9 +5,11 @@
 #   .\serve_gguf.ps1 -Model <shard 1 .gguf> [-Alias name] [-Ctx 32768] [-Port 8314] [-Extra '--flag','value']
 #   .\serve_gguf.ps1            # no -Model: start the last model again (logs\gguf_last.json); the watchdog uses this
 #   .\serve_gguf.ps1 -Stop
+# Pictures (2026-11-08): a vision tower (mmproj*.gguf, F16/BF16 first) in the model's folder loads with it, so the brain
+# reads image_url parts; -NoVision or an --mmproj already in -Extra leaves that alone.
 # Logs: serve\logs\gguf_server.*.log ; PID: serve\logs\gguf_server.pid
 param([string] $Model = '', [string] $Alias = '', [int] $Ctx = 32768, [int] $Port = 8314, [string[]] $Extra = @(),
-      [int] $BootSec = 1800, [switch] $Stop)
+      [int] $BootSec = 1800, [switch] $Stop, [switch] $NoVision)
 $ErrorActionPreference = 'Stop'
 $logs = Join-Path $PSScriptRoot 'logs'
 New-Item -ItemType Directory -Force $logs | Out-Null
@@ -36,6 +38,11 @@ if (-not $Model) {
 }
 if (-not (Test-Path -LiteralPath $Model)) { throw "model not found: $Model" }
 if (-not $Alias) { $Alias = ([IO.Path]::GetFileNameWithoutExtension($Model) -replace '-\d{5}-of-\d{5}$', '') }
+if (-not $NoVision -and -not ($Extra -contains '--mmproj')) {
+    $mm = Get-ChildItem -LiteralPath (Split-Path -LiteralPath $Model) -Filter 'mmproj*.gguf' -File -ErrorAction SilentlyContinue |
+        Sort-Object @{ e = { $_.Name -notmatch 'BF16|F16' } }, Name | Select-Object -First 1
+    if ($mm) { $Extra = @($Extra) + @('--mmproj', $mm.FullName); "vision tower: $($mm.Name)" }
+}
 
 Stop-Own
 $listener = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1

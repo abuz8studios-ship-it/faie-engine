@@ -44,6 +44,7 @@ constexpr int CONVCH  = 2 * NKH * DS + DINNER; // 10240
 constexpr int VOCAB   = 248320;
 constexpr int MAXT    = 8;       // max tokens per verify forward (speculation block)
 constexpr int MAXP    = 64;      // max tokens per prefill forward (8 groups of 8 through the same per-column math)
+constexpr int IMG_MAX_ROWS = 8192; // picture embedding rows one context can hold (a 1280x720 shot is 920)
 constexpr int N_RECR  = 48;
 constexpr int N_ATTN  = 16;
 constexpr float EPS        = 1e-6f;
@@ -2154,11 +2155,22 @@ __global__ void k_gated_norm_h(const float * __restrict__ o, const float * __res
 
 // --- full attention ---
 
+// pictures: a cell whose map entry is >= 0 takes that row of the image embeddings (maya-vision, n_embd = D) in place
+// of its <|image_pad|> token embedding.  grid nt, 256 threads.  An empty map (all -1) leaves x as it was.
+__global__ void k_img_inject(const int * __restrict__ d_pos0, const int * __restrict__ map, const float * __restrict__ img,
+                             float * __restrict__ x) {
+    const int t = blockIdx.x;
+    const int r = map[*d_pos0 + t];
+    if (r < 0) return;
+    for (int i = threadIdx.x; i < D; i += blockDim.x) x[(size_t) t * D + i] = img[(size_t) r * D + i];
+}
+
 // per-head rmsnorm + neox-style partial rope for q (24 heads) and k (4 heads); k, v go to the f16 cache.
 // grid (nt, NH + NKV), 256 threads (= head dim)
 __global__ void k_qk_norm_rope(const float * __restrict__ qf, const float * __restrict__ kf, const float * __restrict__ vf,
                                const float * __restrict__ qn_w, const float * __restrict__ kn_w, float * __restrict__ qout,
-                               __half * __restrict__ Kc, __half * __restrict__ Vc, const int * __restrict__ d_pos0) {
+                               __half * __restrict__ Kc, __half * __restrict__ Vc, const int * __restrict__ d_pos0,
+                               const int * __restrict__ mrope) {
     PDL_ENTRY();
     __shared__ float red[32];
     __shared__ float buf[HD];
@@ -2175,7 +2187,10 @@ __global__ void k_qk_norm_rope(const float * __restrict__ qf, const float * __re
     if (d < NROT) {
         const int p = d < NROT / 2 ? d : d - NROT / 2;
         const float theta_scale = powf(ROPE_BASE, -2.0f / NROT);
-        const float theta = (float) pos * powf(theta_scale, (float) p);
+        // interleaved M-RoPE (qwen35.rope.dimension_sections 11/11/10/0): pair p reads stream p % 3 (t, h, w) of this
+        // cell; text has t = h = w = the cell's position, so a text-only table gives exactly the old neox rope
+        const float rp = (float) __ldg(mrope + (size_t) pos * 3 + p % 3);
+        const float theta = rp * powf(theta_scale, (float) p);
         const float c = cosf(theta), s = sinf(theta);
         const float x0 = buf[p], x1 = buf[p + NROT / 2];
         r = d < NROT / 2 ? x0 * c - x1 * s : x0 * s + x1 * c;
@@ -2605,6 +2620,10 @@ struct Engine {
     uint8_t * tok_dev = nullptr; // raw Q6_K token_embd on the GPU; every path embeds through k_embed_q6k
     Drafter * df = nullptr;      // DFlash2 drafter, once loaded
     int * d_anchor = nullptr;    // next token to feed (the last emitted one)
+    int * d_mrope = nullptr;     // [cells][3] rotary (t, h, w) per KV cell; identity unless pictures are in the context
+    int * d_img_map = nullptr;   // [cells] row of d_img for a picture cell, else -1
+    float * d_img = nullptr;     // [IMG_MAX_ROWS][D] picture embeddings of the current context
+    bool img_active = false;
 
     std::vector<float *> snap_conv, snap_ssm;   // recurrent-state snapshots (faie2_snapshot_*)
     std::vector<int> snap_npast;
@@ -2949,6 +2968,7 @@ static void enqueue_forward(Engine & e, int nt, bool want_logits) {
     cudaStream_t s = e.stream;
     const int rows = (nt + 7) / 8 * 8;   // padded token rows (8 for a verify block, up to MAXP in prefill)
     launch(k_embed_q6k, dim3(nt), dim3(256), 0, s, e.d_tokens, e.tok_dev, e.x);
+    launch(k_img_inject, dim3(nt), dim3(256), 0, s, e.d_pos0, e.d_img_map, e.d_img, e.x);
     int ir = 0, ia = 0, ifeat = 0;
     for (int il = 0; il < e.layer_limit; ++il) {
         const LayerW & w = e.L[il];
@@ -2974,7 +2994,7 @@ static void enqueue_forward(Engine & e, int nt, bool want_logits) {
             gemv_seg(e, w.in_proj, {{NH * 2 * HD, e.big1}, {NKV * HD, e.kbuf}, {NKV * HD, e.vbuf}}, nt, false, s);
             __half * Kc = e.Kc + (size_t) ia * e.max_ctx * NKV * HD;
             __half * Vc = e.Vc + (size_t) ia * e.max_ctx * NKV * HD;
-            launch(k_qk_norm_rope, dim3(nt, NH + NKV), dim3(HD), 0, s, e.big1, e.kbuf, e.vbuf, w.q_norm, w.k_norm, e.qbuf, Kc, Vc, e.d_pos0);
+            launch(k_qk_norm_rope, dim3(nt, NH + NKV), dim3(HD), 0, s, e.big1, e.kbuf, e.vbuf, w.q_norm, w.k_norm, e.qbuf, Kc, Vc, e.d_pos0, e.d_mrope);
             if (g_attn_version == 2) {
                 launch_attn(k_fa_split<HD, NH / NKV, false>, dim3(FA_SPLIT, NKV, rows * (NH / NKV) / 16), dim3(FA_W * 32), FaSmem<HD>::BYTES, s,
                        e.qbuf, NH * HD, Kc, Vc, NKV, e.d_pos0, nt, rows, e.fa_o, e.fa_ml);
@@ -3159,6 +3179,15 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
         return -1;
     }
     CK(cudaMemset(e->sk_counter, 0, SK_TILES * sizeof(int)));
+    {   // pictures: position table (identity) and inject map (empty); cells run past max_ctx by a block at most
+        const size_t cells = (size_t) max_ctx + MAXP + 16;
+        if (dalloc(*e, &e->d_mrope, cells * 3) || dalloc(*e, &e->d_img_map, cells) ||
+            dalloc(*e, &e->d_img, (size_t) IMG_MAX_ROWS * D)) return -1;
+        std::vector<int> tab(cells * 3);
+        for (size_t c = 0; c < cells; ++c) tab[c * 3] = tab[c * 3 + 1] = tab[c * 3 + 2] = (int) c;
+        CK(cudaMemcpy(e->d_mrope, tab.data(), tab.size() * sizeof(int), cudaMemcpyHostToDevice));
+        CK(cudaMemset(e->d_img_map, 0xff, cells * sizeof(int)));
+    }
     if (dalloc(*e, &e->gr_partial, (size_t) 8 * MAXP * GR_MAX_ROWS)) return -1;
     g_gr_partial = e->gr_partial;
     if (gr_set_smem<2>() || gr_set_smem<3>() || gr_set_smem<4>() || gr_set_smem<5>() || gr_set_smem<6>() ||
@@ -3188,6 +3217,50 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
     CK(cudaDeviceSynchronize());
     e->n_past = 0;
     e->last_host_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    return 0;
+}
+
+// Pictures in the context.  rows: n_rows x D floats (maya-vision records, in prompt order); desc: n_img x
+// {first cell, nx, ny}, each image's nx * ny rows going to cells first .. first + nx*ny - 1 (its <|image_pad|> run).
+// M-RoPE as mtmd: an image starting at rotary position p gets t = p, h = p + y, w = p + x (row i: x = i % nx,
+// y = i / nx) and the text after it continues at p + max(nx, ny).  n_img = 0 restores text-only (identity).
+// Set before the prefill that reaches the first picture cell; holds until the next call.
+FAIE2_API int faie2_set_images(const float * rows, int n_rows, const int * desc, int n_img) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    if (n_img == 0 && !e->img_active) return 0;
+    if (n_rows < 0 || n_rows > IMG_MAX_ROWS) FAIL("too many picture rows for one context");
+    const size_t cells = (size_t) e->max_ctx + MAXP + 16;
+    std::vector<int> tab(cells * 3), map(cells, -1);
+    int k = 0, row = 0;
+    long long delta = 0;   // cells minus rotary positions so far
+    for (size_t c = 0; c < cells;) {
+        if (k < n_img && (long long) c == desc[k * 3]) {
+            const int nx = desc[k * 3 + 1], ny = desc[k * 3 + 2], n = nx * ny;
+            if (nx < 1 || ny < 1 || row + n > n_rows || c + n > (size_t) e->max_ctx) FAIL("picture descriptor out of range");
+            const int p = (int) ((long long) c - delta);
+            for (int i = 0; i < n; ++i) {
+                tab[(c + i) * 3] = p;
+                tab[(c + i) * 3 + 1] = p + i / nx;
+                tab[(c + i) * 3 + 2] = p + i % nx;
+                map[c + i] = row + i;
+            }
+            c += n;
+            row += n;
+            delta += n - std::max(nx, ny);
+            ++k;
+            continue;
+        }
+        const int v = (int) ((long long) c - delta);
+        tab[c * 3] = tab[c * 3 + 1] = tab[c * 3 + 2] = v;
+        ++c;
+    }
+    if (k != n_img) FAIL("picture descriptors must be in increasing cell order");
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaMemcpy(e->d_mrope, tab.data(), tab.size() * sizeof(int), cudaMemcpyHostToDevice));
+    CK(cudaMemcpy(e->d_img_map, map.data(), map.size() * sizeof(int), cudaMemcpyHostToDevice));
+    if (n_rows) CK(cudaMemcpy(e->d_img, rows, (size_t) n_rows * D * sizeof(float), cudaMemcpyHostToDevice));
+    e->img_active = n_img > 0;
     return 0;
 }
 

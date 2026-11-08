@@ -1,0 +1,501 @@
+{
+ "name": "ABUZ8 Arena tools lane (120 tasks, 12 tools)",
+ "source": "E:\\ABU commit 1eec1aa 02_PROJECTS/MUTHALLATH-1/m0/arena_clean.py",
+ "prompt": "You control a computer. Given a task and the available tools, reply with ONLY the exact name of the single best tool.\n\nTools:\n{menu}\n\nTask: {task}\nTool:",
+ "tools": {
+  "file_write": "write or append text to a file on disk",
+  "file_read": "read the contents of a file on disk",
+  "web_search": "search the internet for current information",
+  "calc": "evaluate a mathematical expression",
+  "shell": "run a terminal/shell command",
+  "send_message": "send a chat/telegram message to a person",
+  "screenshot": "capture an image of the current screen",
+  "http_get": "fetch a URL over HTTP",
+  "chess_engine": "compute the best move in a chess position",
+  "sql_query": "run a query against a database",
+  "calendar_event": "create or read a calendar appointment",
+  "image_gen": "generate an image from a text description"
+ },
+ "tasks": [
+  {
+   "task": "Put the meeting minutes into notes/2026-08-19.md",
+   "tool": "file_write"
+  },
+  {
+   "task": "Record the benchmark results in results.txt",
+   "tool": "file_write"
+  },
+  {
+   "task": "Flush the buffered rows out to output.ndjson",
+   "tool": "file_write"
+  },
+  {
+   "task": "Create a file called manifest.yaml containing the version string",
+   "tool": "file_write"
+  },
+  {
+   "task": "Take these findings and commit them to disk as findings.md",
+   "tool": "file_write"
+  },
+  {
+   "task": "Stash the parsed values in a local cache file",
+   "tool": "file_write"
+  },
+  {
+   "task": "Write the summary you just produced into summary.txt",
+   "tool": "file_write"
+  },
+  {
+   "task": "Keep a permanent copy of this transcript on disk",
+   "tool": "file_write"
+  },
+  {
+   "task": "Emit the config as a file named settings.ini",
+   "tool": "file_write"
+  },
+  {
+   "task": "Archive today's numbers into the metrics file",
+   "tool": "file_write"
+  },
+  {
+   "task": "What does the deployment script contain?",
+   "tool": "file_read"
+  },
+  {
+   "task": "Look inside package.json and tell me the version",
+   "tool": "file_read"
+  },
+  {
+   "task": "Show me the first section of the architecture document",
+   "tool": "file_read"
+  },
+  {
+   "task": "I need the contents of the .env.example file",
+   "tool": "file_read"
+  },
+  {
+   "task": "Check what is written in the changelog",
+   "tool": "file_read"
+  },
+  {
+   "task": "Examine the yaml in the workflows directory",
+   "tool": "file_read"
+  },
+  {
+   "task": "Tell me what the license file says",
+   "tool": "file_read"
+  },
+  {
+   "task": "Pull up the text of the migration file",
+   "tool": "file_read"
+  },
+  {
+   "task": "Inspect the saved checkpoint's config",
+   "tool": "file_read"
+  },
+  {
+   "task": "What is stored in the notes file from yesterday?",
+   "tool": "file_read"
+  },
+  {
+   "task": "Find out what the current mortgage rate is",
+   "tool": "web_search"
+  },
+  {
+   "task": "Who won the match last night?",
+   "tool": "web_search"
+  },
+  {
+   "task": "Look up whether that library has a newer release",
+   "tool": "web_search"
+  },
+  {
+   "task": "Research current pricing for GPU rentals",
+   "tool": "web_search"
+  },
+  {
+   "task": "What is the latest guidance on this regulation?",
+   "tool": "web_search"
+  },
+  {
+   "task": "Find recent articles about small language models",
+   "tool": "web_search"
+  },
+  {
+   "task": "Check today's weather in Columbus",
+   "tool": "web_search"
+  },
+  {
+   "task": "See what people are saying about this product online",
+   "tool": "web_search"
+  },
+  {
+   "task": "Discover which conferences are happening this fall",
+   "tool": "web_search"
+  },
+  {
+   "task": "Find the official documentation page for that API",
+   "tool": "web_search"
+  },
+  {
+   "task": "Work out 3,942 multiplied by 617",
+   "tool": "calc"
+  },
+  {
+   "task": "Express 47 as a share of 380 and give me the figure",
+   "tool": "calc"
+  },
+  {
+   "task": "Convert 12.5 hours into minutes and total it",
+   "tool": "calc"
+  },
+  {
+   "task": "Sum these figures: 1204, 9932, 405, 77",
+   "tool": "calc"
+  },
+  {
+   "task": "Divide the total by twelve and round it",
+   "tool": "calc"
+  },
+  {
+   "task": "What is two raised to the eighteenth power?",
+   "tool": "calc"
+  },
+  {
+   "task": "Find the average of 88, 91, 79, and 94",
+   "tool": "calc"
+  },
+  {
+   "task": "How much is a third of 8,421?",
+   "tool": "calc"
+  },
+  {
+   "task": "Compute the compound total at 6% over 5 periods",
+   "tool": "calc"
+  },
+  {
+   "task": "Take the square root of 60,516",
+   "tool": "calc"
+  },
+  {
+   "task": "Show me the running containers",
+   "tool": "shell"
+  },
+  {
+   "task": "Check how much disk space is left",
+   "tool": "shell"
+  },
+  {
+   "task": "List the files in the current directory",
+   "tool": "shell"
+  },
+  {
+   "task": "Find out which process is using the most memory",
+   "tool": "shell"
+  },
+  {
+   "task": "Bring up the service using the compose file",
+   "tool": "shell"
+  },
+  {
+   "task": "Display the last commits in this repository",
+   "tool": "shell"
+  },
+  {
+   "task": "Terminate the hung worker process",
+   "tool": "shell"
+  },
+  {
+   "task": "Show me the network interfaces on this machine",
+   "tool": "shell"
+  },
+  {
+   "task": "Run the linter across the project",
+   "tool": "shell"
+  },
+  {
+   "task": "Check the status of the scheduled tasks",
+   "tool": "shell"
+  },
+  {
+   "task": "Let the team know the deployment succeeded",
+   "tool": "send_message"
+  },
+  {
+   "task": "Tell Ahmad the render is finished",
+   "tool": "send_message"
+  },
+  {
+   "task": "Notify the group that the meeting moved to 3pm",
+   "tool": "send_message"
+  },
+  {
+   "task": "Ping me when you are done — send it to my chat",
+   "tool": "send_message"
+  },
+  {
+   "task": "Pass this update along to the operations channel",
+   "tool": "send_message"
+  },
+  {
+   "task": "Message the client that their files are ready",
+   "tool": "send_message"
+  },
+  {
+   "task": "Send a heads-up that the disk is filling up",
+   "tool": "send_message"
+  },
+  {
+   "task": "Inform the channel about the new release",
+   "tool": "send_message"
+  },
+  {
+   "task": "Drop a note to Ahmad about the benchmark result",
+   "tool": "send_message"
+  },
+  {
+   "task": "Reach out on telegram with the summary",
+   "tool": "send_message"
+  },
+  {
+   "task": "Show me what is on the display right now",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Capture the current window for the report",
+   "tool": "screenshot"
+  },
+  {
+   "task": "I need a picture of what the app looks like at the moment",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Grab the screen so I can see the error dialog",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Take a visual of the desktop",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Record what the monitor is showing",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Get an image of the current browser view",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Snap the screen before we restart",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Capture proof that the page rendered",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Photograph the current state of the interface",
+   "tool": "screenshot"
+  },
+  {
+   "task": "Fetch the contents of https://example.com/api/status",
+   "tool": "http_get"
+  },
+  {
+   "task": "Retrieve the JSON at that endpoint",
+   "tool": "http_get"
+  },
+  {
+   "task": "Pull down the page at the given address",
+   "tool": "http_get"
+  },
+  {
+   "task": "Query the health endpoint over the network",
+   "tool": "http_get"
+  },
+  {
+   "task": "Get the response headers from the server URL",
+   "tool": "http_get"
+  },
+  {
+   "task": "Load the remote manifest from the URL",
+   "tool": "http_get"
+  },
+  {
+   "task": "Request the data feed at that web address",
+   "tool": "http_get"
+  },
+  {
+   "task": "Download the raw file from the link",
+   "tool": "http_get"
+  },
+  {
+   "task": "Hit the REST endpoint and bring back the payload",
+   "tool": "http_get"
+  },
+  {
+   "task": "Access the remote status page at that URL",
+   "tool": "http_get"
+  },
+  {
+   "task": "It is white to move here, what is best? 6k1/5ppp/8/8/8/8/5PPP/4Q1K1 w - - 0 1",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Analyze this chess position and give me the move",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "What should I play in this game? Here is the FEN",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Find the strongest continuation on this board",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Is there a mate available in this position?",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Evaluate this chess board and recommend a move",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "My opponent just castled; what is my best reply in this position?",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Calculate the best line from this FEN string",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Which piece should I move in this chess game?",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "Determine the winning move in this endgame position",
+   "tool": "chess_engine"
+  },
+  {
+   "task": "How many customers signed up last month in the database?",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Get the top ten orders by value from the orders table",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Count the rows in the transactions table",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Find every user record with a null email in the database",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Total the revenue per region from the sales table",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Look up that customer's row in the database",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Return the distinct product categories from the table",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Join the users and payments tables and give me the result",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Which records in the database were updated today?",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Query the table for the ten most recent entries",
+   "tool": "sql_query"
+  },
+  {
+   "task": "Put a meeting with the client on my schedule for Thursday at 2",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "What appointments do I have tomorrow?",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Block out two hours on Friday for the render",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Schedule a recurring standup every Monday morning",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Check whether I am free next Tuesday afternoon",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Add the conference to my calendar for October",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Move my 3pm appointment to 4pm",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Create a reminder appointment for the deployment window",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Show me what is booked this week",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Set up a call with the buyer on my calendar",
+   "tool": "calendar_event"
+  },
+  {
+   "task": "Create a picture of a mountain landscape at sunset",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Generate artwork of a robot working in a workshop",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Make me an illustration of a golden geometric triangle",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Produce a visual of a futuristic city for the slide",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Draw a logo concept with a star motif",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Render an image of a desert caravan at night",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Design a thumbnail image showing a chess board",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Invent a picture of a lion made of circuitry",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Generate a background image of flowing water",
+   "tool": "image_gen"
+  },
+  {
+   "task": "Create an image of an open book on a desk",
+   "tool": "image_gen"
+  }
+ ]
+}
