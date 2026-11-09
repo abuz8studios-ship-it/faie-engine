@@ -4567,6 +4567,28 @@ int main(int argc, char** argv) {
         const SetInfoFn set_info = k32 ? reinterpret_cast<SetInfoFn>(GetProcAddress(k32, "SetProcessInformation")) : nullptr;
         if (set_info != nullptr) set_info(GetCurrentProcess(), 4, &off, (DWORD) sizeof off);
     }
+    // **THE ENGINE SETS ITS OWN PRIORITY CLASS; IT DOES NOT INHERIT ONE.**  A scheduled task (FAIE2-watchdog,
+    // FAIE2-glm) runs at Task Scheduler's default priority 7 = BELOW_NORMAL, and a child of a BELOW_NORMAL process
+    // inherits it, so every brain the watchdog revived ran below every ordinary app.  Measured on the live GLM
+    // (bench/priority_ab.py, 2026-11-08, 32 busy NORMAL processes, 200 tokens, two runs): BELOW_NORMAL decode median
+    // 14.9 / 15.0 tok/s, first token 27.9 / 5.5 s; HIGH 24.8 / 25.1 tok/s, 2.7 / 2.2 s, the same as an idle machine.
+    // Idle: no difference (24.7 / 24.3 vs 22.7 / 26.1).  HIGH needs no privilege; REALTIME is never asked for.
+    // MAYA_PRIORITY / STRATA_PRIORITY = high (default) | above | normal | inherit.
+    {
+        const char* want = std::getenv("STRATA_PRIORITY");
+        const std::string w = want != nullptr ? want : "high";
+        const DWORD cls = w == "inherit" ? 0u : w == "normal" ? NORMAL_PRIORITY_CLASS
+                        : w == "above" ? ABOVE_NORMAL_PRIORITY_CLASS : HIGH_PRIORITY_CLASS;
+        const DWORD before = GetPriorityClass(GetCurrentProcess());
+        const bool ok = cls == 0u || SetPriorityClass(GetCurrentProcess(), cls) != 0;
+        auto name = [](DWORD c) {
+            return c == HIGH_PRIORITY_CLASS ? "high" : c == ABOVE_NORMAL_PRIORITY_CLASS ? "above"
+                 : c == NORMAL_PRIORITY_CLASS ? "normal" : c == BELOW_NORMAL_PRIORITY_CLASS ? "below"
+                 : c == IDLE_PRIORITY_CLASS ? "idle" : c == REALTIME_PRIORITY_CLASS ? "realtime" : "?";
+        };
+        std::fprintf(stderr, "priority: %s -> %s%s\n", name(before), name(GetPriorityClass(GetCurrentProcess())),
+                     ok ? "" : " (SetPriorityClass refused)");
+    }
 #endif
     Options o;
     bool have_tokens = false;

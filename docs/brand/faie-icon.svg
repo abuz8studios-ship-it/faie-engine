@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FAIE">
+  <title>FAIE: the black-and-gold cube, in honour of the Kaaba; on each face an eight-pointed star holding a circle holding a living, glowing triangle core</title>
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#111113"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121214"/><stop offset="1" stop-color="#050506"/></linearGradient>
+    <linearGradient id="right" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1d21"/><stop offset="1" stop-color="#09090b"/></linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="0">
+      <stop offset="0" stop-color="#8a6a1f"/><stop offset="0.45" stop-color="#e8c766"/><stop offset="0.5" stop-color="#fff3c4"/>
+      <stop offset="0.55" stop-color="#e8c766"/><stop offset="1" stop-color="#8a6a1f"/>
+      <animate attributeName="x1" values="-512;512" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;1024" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <!-- the circle's field: deep emerald, lit from the core -->
+    <radialGradient id="field" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#7ff6ff" stop-opacity="0.55"><animate attributeName="stop-opacity" values="0.3;0.75;0.3" dur="2s" repeatCount="indefinite"/></stop>
+      <stop offset="0.55" stop-color="#0b6e4f" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#03231a" stop-opacity="0.95"/>
+    </radialGradient>
+    <!-- the core: white-hot at the centre, cyan, then deep blue at the edges -->
+    <radialGradient id="core" cx="0.5" cy="0.62" r="0.62">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#d8fdff"/>
+      <stop offset="0.55" stop-color="#5fe6ff"><animate attributeName="stop-color" values="#5fe6ff;#9ff4ff;#5fe6ff" dur="2s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#0a6f9e"/>
+    </radialGradient>
+    <filter id="bloom" primitiveUnits="objectBoundingBox" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="0.09" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.03" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- the emblem in a 2 x 2 square: star, circle inside it, living triangle inside the circle -->
+    <g id="emblem">
+      <g>
+        <rect x="-0.66" y="-0.66" width="1.32" height="1.32" fill="none" stroke="url(#gold)" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+        <rect x="-0.66" y="-0.66" width="1.32" height="1.32" fill="none" stroke="url(#gold)" stroke-width="4.5" vector-effect="non-scaling-stroke" transform="rotate(45)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      </g>
+      <circle r="0.6" fill="url(#field)" stroke="url(#gold)" stroke-width="4" vector-effect="non-scaling-stroke"/>
+      <!-- an energy ring turning inside the circle -->
+      <g>
+        <circle r="0.53" fill="none" stroke="#9ff4ff" stroke-opacity="0.75" stroke-width="2.5" pathLength="100" stroke-dasharray="6 4.2" vector-effect="non-scaling-stroke"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+      </g>
+      <!-- the core -->
+      <g filter="url(#bloom)">
+        <g>
+          <polygon points="0,-0.48 0.416,0.24 -0.416,0.24" fill="url(#core)" stroke="#e9feff" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <polyline points="0,-0.48 0,0 0.416,0.24 M0,0 -0.416,0.24" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <path d="M0,-0.48 L0,0 M0,0 L0.416,0.24 M0,0 L-0.416,0.24" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <polygon points="0,-0.17 0.147,0.085 -0.147,0.085" fill="#ffffff">
+            <animate attributeName="opacity" values="0.65;1;0.65" dur="1.2s" repeatCount="indefinite"/>
+          </polygon>
+          <animateTransform attributeName="transform" type="scale" values="1;1.05;1" dur="2s" repeatCount="indefinite"/>
+        </g>
+        <animate attributeName="opacity" values="0.85;1;0.85" dur="2s" repeatCount="indefinite"/>
+      </g>
+      <!-- sparks at the three corners, one after another -->
+      <circle cx="0" cy="-0.48" r="0.045" fill="#ffffff"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></circle>
+      <circle cx="0.416" cy="0.24" r="0.045" fill="#ffffff"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle>
+      <circle cx="-0.416" cy="0.24" r="0.045" fill="#ffffff"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle>
+    </g>
+  </defs>
+
+  <!-- the cube -->
+  <polygon points="256,40 452,153 256,266 60,153" fill="url(#top)"/>
+  <polygon points="60,153 256,266 256,492 60,379" fill="url(#left)"/>
+  <polygon points="452,153 256,266 256,492 452,379" fill="url(#right)"/>
+
+  <!-- the gold band (hizam) near the top of both side faces -->
+  <polygon transform="matrix(98,56.5,0,113,158,322.5)" points="-1,-0.86 1,-0.86 1,-0.74 -1,-0.74" fill="url(#gold)"/>
+  <polygon transform="matrix(98,-56.5,0,113,354,322.5)" points="-1,-0.86 1,-0.86 1,-0.74 -1,-0.74" fill="url(#gold)"/>
+
+  <!-- the emblem laid on each face of the cube (top, left, right) -->
+  <use href="#emblem" transform="matrix(98,-56.5,98,56.5,256,153) scale(0.8)"/>
+  <use href="#emblem" transform="matrix(98,56.5,0,113,158,334) scale(0.76)"/>
+  <use href="#emblem" transform="matrix(98,-56.5,0,113,354,334) scale(0.76)"/>
+
+  <!-- gold edges -->
+  <polyline points="60,153 256,266 452,153" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="256" y1="266" x2="256" y2="492" stroke="url(#gold)" stroke-width="5"/>
+  <polygon points="256,40 452,153 452,379 256,492 60,379 60,153" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+</svg>
