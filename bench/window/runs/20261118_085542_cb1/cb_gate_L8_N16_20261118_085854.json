@@ -1,0 +1,80 @@
+{
+ "dll": "E:\\ABU\\FAIE2\\engine\\faie2_q4mix_cb.dll",
+ "lanes": 8,
+ "nreq": 16,
+ "nmax": 512,
+ "runs": [
+  {
+   "mode": "static",
+   "rep": 0,
+   "tokens": 7270,
+   "wall_s": 18.533,
+   "e2e_tok_s": 392.3,
+   "steps": 391,
+   "busy_tok_s": null,
+   "gpu_ms_step_median": null,
+   "identical": true,
+   "diffs": {}
+  },
+  {
+   "mode": "static",
+   "rep": 1,
+   "tokens": 7270,
+   "wall_s": 18.539,
+   "e2e_tok_s": 392.1,
+   "steps": 391,
+   "busy_tok_s": null,
+   "gpu_ms_step_median": null,
+   "identical": true,
+   "diffs": {}
+  },
+  {
+   "mode": "static",
+   "rep": 2,
+   "tokens": 7270,
+   "wall_s": 18.579,
+   "e2e_tok_s": 391.3,
+   "steps": 391,
+   "busy_tok_s": null,
+   "gpu_ms_step_median": null,
+   "identical": true,
+   "diffs": {}
+  },
+  {
+   "mode": "cb",
+   "rep": 0,
+   "tokens": 7270,
+   "wall_s": 17.798,
+   "e2e_tok_s": 408.5,
+   "steps": 403,
+   "busy_tok_s": 398.9,
+   "gpu_ms_step_median": 52.12,
+   "identical": true,
+   "diffs": {}
+  },
+  {
+   "mode": "cb",
+   "rep": 1,
+   "tokens": 7270,
+   "wall_s": 17.769,
+   "e2e_tok_s": 409.1,
+   "steps": 403,
+   "busy_tok_s": 398.8,
+   "gpu_ms_step_median": 52.14,
+   "identical": true,
+   "diffs": {}
+  },
+  {
+   "mode": "cb",
+   "rep": 2,
+   "tokens": 7270,
+   "wall_s": 17.807,
+   "e2e_tok_s": 408.3,
+   "steps": 403,
+   "busy_tok_s": 398.0,
+   "gpu_ms_step_median": 52.25,
+   "identical": true,
+   "diffs": {}
+  }
+ ]
+}

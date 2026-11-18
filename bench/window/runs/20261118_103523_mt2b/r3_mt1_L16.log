@@ -1,0 +1,4 @@
+loaded: 0, 1290 MiB | 1, 27130 MiB
+run 1: 16 lanes  7270 tok in 12.45 s = 583.8 tok/s aggregate (all lanes live: 786.1 tok/s over 552 tok; fastest second 918 tok)  74.42 ms/step gpu, 62.89 wall  prefill 1321.0 tok/s  e2e 433.3  identical=True
+run 2: 16 lanes  7270 tok in 12.47 s = 583.1 tok/s aggregate (all lanes live: 784.8 tok/s over 552 tok; fastest second 918 tok)  74.44 ms/step gpu, 62.97 wall  prefill 1317.0 tok/s  e2e 432.6  identical=True
+saved E:\ABU\FAIE2\bench\runs\lanes_gate_q4mix_L16_20261118_103801.json | GATE PASS

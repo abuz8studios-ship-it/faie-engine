@@ -1,0 +1,35 @@
+ref run 1 code           512 tok   240.6 tok/s  4.06 tok/step
+ref run 1 math           512 tok   302.6 tok/s  5.12 tok/step
+ref run 1 logic          512 tok   263.2 tok/s  4.45 tok/step
+ref run 1 structured     287 tok   346.7 tok/s  5.86 tok/step
+ref run 1 arabic         512 tok   152.9 tok/s  2.59 tok/step
+ref run 1 debug          512 tok   217.6 tok/s  3.68 tok/step
+ref run 1 science        512 tok   189.5 tok/s  3.20 tok/step
+ref run 1 plan           512 tok   199.5 tok/s  3.37 tok/step
+ref run 1 b_code         512 tok   336.4 tok/s  5.69 tok/step
+ref run 1 b_structured   512 tok   397.6 tok/s  6.74 tok/step
+ref run 1 b_translation   40 tok   337.9 tok/s  5.71 tok/step
+ref run 1 b_prose        512 tok   156.9 tok/s  2.65 tok/step
+ref run 1 dup_code       512 tok   240.8 tok/s  4.06 tok/step
+ref run 1 dup_math       512 tok   303.3 tok/s  5.12 tok/step
+ref run 1 dup_logic      512 tok   263.4 tok/s  4.45 tok/step
+ref run 1 dup_structured 287 tok   347.1 tok/s  5.86 tok/step
+run 1: mean single-stream 268.5 tok/s, pooled 239.6
+ref run 2 code           512 tok   240.2 tok/s  4.06 tok/step
+ref run 2 math           512 tok   302.5 tok/s  5.12 tok/step
+ref run 2 logic          512 tok   263.5 tok/s  4.45 tok/step
+ref run 2 structured     287 tok   346.6 tok/s  5.86 tok/step
+ref run 2 arabic         512 tok   152.7 tok/s  2.59 tok/step
+ref run 2 debug          512 tok   217.7 tok/s  3.68 tok/step
+ref run 2 science        512 tok   188.9 tok/s  3.20 tok/step
+ref run 2 plan           512 tok   198.9 tok/s  3.37 tok/step
+ref run 2 b_code         512 tok   335.9 tok/s  5.69 tok/step
+ref run 2 b_structured   512 tok   399.0 tok/s  6.74 tok/step
+ref run 2 b_translation   40 tok   338.8 tok/s  5.71 tok/step
+ref run 2 b_prose        512 tok   156.8 tok/s  2.65 tok/step
+ref run 2 dup_code       512 tok   239.7 tok/s  4.06 tok/step
+ref run 2 dup_math       512 tok   302.9 tok/s  5.12 tok/step
+ref run 2 dup_logic      512 tok   263.5 tok/s  4.45 tok/step
+ref run 2 dup_structured 287 tok   346.7 tok/s  5.86 tok/step
+run 2: mean single-stream 268.4 tok/s, pooled 239.4
+run1 == run2 tokens: True

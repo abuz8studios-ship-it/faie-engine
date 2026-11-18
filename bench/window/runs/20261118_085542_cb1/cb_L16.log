@@ -1,0 +1,8 @@
+loaded: 0, 31844 MiB | 1, 27130 MiB dll E:\ABU\FAIE2\engine\faie2_q4mix_cb.dll
+static rep0: L=16 32 req 14540 tok in 33.65 s = 432.0 tok/s e2e (prefill incl.)  busy None  steps 396  gpu ms/step None  identical=True
+static rep1: L=16 32 req 14540 tok in 33.62 s = 432.4 tok/s e2e (prefill incl.)  busy None  steps 396  gpu ms/step None  identical=True
+static rep2: L=16 32 req 14540 tok in 33.65 s = 432.1 tok/s e2e (prefill incl.)  busy None  steps 396  gpu ms/step None  identical=True
+cb rep0: L=16 32 req 14540 tok in 33.26 s = 437.2 tok/s e2e (prefill incl.)  busy 421.3  steps 420  gpu ms/step 99.66  identical=True
+cb rep1: L=16 32 req 14540 tok in 33.19 s = 438.0 tok/s e2e (prefill incl.)  busy 421.2  steps 420  gpu ms/step 99.59  identical=True
+cb rep2: L=16 32 req 14540 tok in 33.18 s = 438.3 tok/s e2e (prefill incl.)  busy 421.2  steps 420  gpu ms/step 99.65  identical=True
+saved E:\ABU\FAIE2\bench\window\runs\20261118_085542_cb1\cb_gate_L16_N32_20261118_090223.json | GATE PASS

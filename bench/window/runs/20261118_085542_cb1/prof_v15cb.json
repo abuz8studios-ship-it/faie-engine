@@ -1,0 +1,74 @@
+{
+ "dll": "E:\\ABU\\FAIE2\\engine\\faie2_q4mix_cb.dll",
+ "gpu_loaded": "0, 18678 MiB | 1, 27130 MiB",
+ "hist": {
+  "1": 357,
+  "2": 308,
+  "3": 261,
+  "4": 172,
+  "5": 140,
+  "6": 103,
+  "7": 78,
+  "8": 376
+ },
+ "k_model": {
+  "1": 1.0,
+  "2": 1.801,
+  "3": 2.431,
+  "4": 2.915,
+  "5": 3.303,
+  "6": 3.613,
+  "7": 3.866,
+  "8": 4.076
+ },
+ "lanes": {
+  "1": {
+   "step_gpu_ms_median": 16.74,
+   "draft": 2.21,
+   "forward+logits": 16.46,
+   "forward": 15.73,
+   "lm_head": 0.64,
+   "inject": 0.19,
+   "argmax": 0.01,
+   "recur_seq": 1.7,
+   "attn_seq": 0.43,
+   "glue": 1.28
+  },
+  "8": {
+   "step_gpu_ms_median": 51.59,
+   "draft": 4.8,
+   "forward+logits": 47.2,
+   "forward": 46.07,
+   "lm_head": 1.51,
+   "inject": 0.4,
+   "argmax": 0.02,
+   "recur_seq": 2.85,
+   "attn_seq": 1.05,
+   "glue": 1.52
+  },
+  "12": {
+   "step_gpu_ms_median": 77.9,
+   "draft": 7.31,
+   "forward+logits": 71.31,
+   "forward": 68.84,
+   "lm_head": 2.53,
+   "inject": 0.52,
+   "argmax": 0.03,
+   "recur_seq": 3.28,
+   "attn_seq": 1.39,
+   "glue": 1.53
+  },
+  "16": {
+   "step_gpu_ms_median": 99.01,
+   "draft": 8.5,
+   "forward+logits": 89.52,
+   "forward": 86.46,
+   "lm_head": 3.02,
+   "inject": 0.58,
+   "argmax": 0.08,
+   "recur_seq": 3.98,
+   "attn_seq": 1.8,
+   "glue": 1.66
+  }
+ }
+}

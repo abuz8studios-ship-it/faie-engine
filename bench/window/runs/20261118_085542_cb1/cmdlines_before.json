@@ -1,0 +1,56 @@
+[
+    {
+        "ProcessId":  15928,
+        "ParentProcessId":  48084,
+        "Name":  "python.exe",
+        "CommandLine":  "\"C:\\Program Files\\Python311\\python.exe\" C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\serve\\faie_control_server.py --port 8340 --dist C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\studio\\dist --registry C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\registry\\gpu_profiles.json --memory-cli C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\tools\\faie_memory.py --memory-checkpoint C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\registry\\semantic_memory\\demo"
+    },
+    {
+        "ProcessId":  34236,
+        "ParentProcessId":  15928,
+        "Name":  "conhost.exe",
+        "CommandLine":  "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    },
+    {
+        "ProcessId":  38492,
+        "ParentProcessId":  15928,
+        "Name":  "python.exe",
+        "CommandLine":  "\"C:\\Program Files\\Python311\\python.exe\" E:\\ABU\\FAIE2\\serve\\faie_model_selector.py --config E:\\ABU\\FAIE2\\registry\\exclusive_models\\selector.json"
+    },
+    {
+        "ProcessId":  42284,
+        "ParentProcessId":  38492,
+        "Name":  "conhost.exe",
+        "CommandLine":  "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    },
+    {
+        "ProcessId":  42636,
+        "ParentProcessId":  38492,
+        "Name":  "python.exe",
+        "CommandLine":  "\"C:\\Program Files\\Python311\\python.exe\" E:\\ABU\\FAIE2\\engine\\core\\serve\\server.py --engine maya --config E:\\ABU\\FAIE2\\registry\\exclusive_models\\deepseek.json --port 8315"
+    },
+    {
+        "ProcessId":  45420,
+        "ParentProcessId":  42636,
+        "Name":  "conhost.exe",
+        "CommandLine":  "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    },
+    {
+        "ProcessId":  44080,
+        "ParentProcessId":  42636,
+        "Name":  "faie-ds4.exe",
+        "CommandLine":  "E:\\ABU\\FAIE2\\engine\\core\\build-faie\\faie-ds4.exe --serve --pack E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq\\maya-ds4 --gpus 0,1 --max-context 1048576 --reserve-mib 1200 --vram-experts 0.70 --cpu-threads 6 --mmap-experts on --vision off --ssd-cache off --prefill-chunk 128"
+    },
+    {
+        "ProcessId":  46444,
+        "ParentProcessId":  42636,
+        "Name":  "python.exe",
+        "CommandLine":  "\"C:\\Program Files\\Python311\\python.exe\" -I -u E:\\ABU\\FAIE2\\engine\\core\\serve\\telemetry.py --nvml-child"
+    },
+    {
+        "ProcessId":  45748,
+        "ParentProcessId":  46444,
+        "Name":  "conhost.exe",
+        "CommandLine":  "\\??\\C:\\WINDOWS\\system32\\conhost.exe 0x4"
+    }
+]
