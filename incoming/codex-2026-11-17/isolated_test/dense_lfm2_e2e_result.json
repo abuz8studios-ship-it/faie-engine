@@ -1,0 +1,29 @@
+[
+  {
+    "q": "What is 17 times 23? Answer with just the number.",
+    "expected": "391",
+    "answer_tail": "17 * 23\n17 * 20 = 340\n17 * 3 = 51\n340 + 51 = 391\nThe user requested \"Answer with just the number.\"\nThe result is 391.391",
+    "tokens": 66,
+    "finish": "stop",
+    "s": 9,
+    "pass": true
+  },
+  {
+    "q": "What is the capital of France? Answer with one word.",
+    "expected": "Paris",
+    "answer_tail": "swer with one word.\nThe capital of France is Paris.\n\"Paris\" is one word.\nTherefore, the response should be \"Paris\".Paris",
+    "tokens": 45,
+    "finish": "stop",
+    "s": 6,
+    "pass": true
+  },
+  {
+    "q": "What is 19 plus 27? Answer with just the number.",
+    "expected": "46",
+    "answer_tail": "19 and 27.\nCalculation: 19 + 27 = 46.\nThe user requested the answer with just the number.\nFinal output should be \"46\".46",
+    "tokens": 46,
+    "finish": "stop",
+    "s": 6,
+    "pass": true
+  }
+]

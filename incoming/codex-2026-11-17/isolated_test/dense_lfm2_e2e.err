@@ -1,0 +1,6 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+W1117 22:41:08.604000 34192 site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+127.0.0.1 - - [17/Nov/2026 22:41:34] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Nov/2026 22:41:44] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [17/Nov/2026 22:41:50] "POST /v1/chat/completions HTTP/1.1" 200 -
+127.0.0.1 - - [17/Nov/2026 22:41:56] "POST /v1/chat/completions HTTP/1.1" 200 -

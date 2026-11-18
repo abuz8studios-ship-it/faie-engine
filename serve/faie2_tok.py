@@ -15,6 +15,18 @@ import sys
 import types
 
 import jinja2
+from jinja2.ext import Extension
+
+
+class GenerationBlock(Extension):
+    """HF chat templates mark assistant spans; inference just renders their body."""
+    tags = {"generation"}
+
+    def parse(self, parser):
+        line = next(parser.stream).lineno
+        body = parser.parse_statements(("name:endgeneration",), drop_needle=True)
+        return jinja2.nodes.Scope(body).set_lineno(line)
+
 from jinja2.sandbox import ImmutableSandboxedEnvironment
 from tokenizers import AddedToken, Regex, Tokenizer, decoders, models, pre_tokenizers
 
@@ -50,14 +62,19 @@ class QwenTokenizer:
             if bytes(f["tokenizer.ggml.model"].parts[f["tokenizer.ggml.model"].data[0]]).decode() != "gpt2":
                 raise ValueError("expected a gpt2 (byte-level BPE) vocabulary")
             pre = bytes(f["tokenizer.ggml.pre"].parts[f["tokenizer.ggml.pre"].data[0]]).decode()
-            if pre != "qwen35":
-                raise ValueError(f"pre-tokenizer {pre!r} is not qwen35")
+            patterns = {
+                "qwen35": QWEN35_SPLIT,
+                "qwen2": r"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+",
+                "lfm2": r"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}{1,3}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+",
+            }
+            if pre not in patterns:
+                raise ValueError(f"Unsupported pre-tokenizer {pre!r}")
             tokens = _strings(f["tokenizer.ggml.tokens"])
             merges = [tuple(m.split(" ", 1)) for m in _strings(f["tokenizer.ggml.merges"])]
             types_ = [int(f["tokenizer.ggml.token_type"].parts[i][0]) for i in f["tokenizer.ggml.token_type"].data]
             tk = Tokenizer(models.BPE(vocab={t: i for i, t in enumerate(tokens)}, merges=merges, ignore_merges=False))
             tk.pre_tokenizer = pre_tokenizers.Sequence([
-                pre_tokenizers.Split(Regex(QWEN35_SPLIT), behavior="isolated", invert=False),
+                pre_tokenizers.Split(Regex(patterns[pre]), behavior="isolated", invert=False),
                 pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False)])
             tk.decoder = decoders.ByteLevel()
             specials = [tokens[i] for i, t in enumerate(types_) if t in (3, 4)]
@@ -66,13 +83,15 @@ class QwenTokenizer:
                 return int(f[k].parts[f[k].data[0]][0])
             meta = {"eos": num("tokenizer.ggml.eos_token_id"), "n_vocab": len(tokens),
                     "chat_template": bytes(f["tokenizer.chat_template"].parts[f["tokenizer.chat_template"].data[0]]).decode()}
+            if "tokenizer.ggml.bos_token_id" in f:
+                meta["bos_token"]=tokens[num("tokenizer.ggml.bos_token_id")]
             tk.save(tok_cache)
             json.dump(meta, open(meta_cache, "w", encoding="utf-8"), ensure_ascii=False)
             self.tk = tk
         self.eos = meta["eos"]
         self.n_vocab = meta["n_vocab"]
         self.template_src = meta["chat_template"]
-        env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.loopcontrols"])
+        env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.loopcontrols", GenerationBlock])
 
         def raise_exception(msg):
             raise jinja2.exceptions.TemplateError(msg)
@@ -80,6 +99,7 @@ class QwenTokenizer:
         env.filters["tojson"] = lambda x, indent=None, separators=None, sort_keys=False: json.dumps(
             x, ensure_ascii=False, indent=indent, separators=separators, sort_keys=sort_keys)
         env.globals["raise_exception"] = raise_exception
+        env.globals.update(bos_token=meta.get("bos_token",""), eos_token=self.tk.id_to_token(self.eos))
         self.template = env.from_string(self.template_src)
         self.im_end = self.tk.token_to_id("<|im_end|>")
 

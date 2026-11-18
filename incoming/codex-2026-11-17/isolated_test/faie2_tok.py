@@ -15,6 +15,18 @@ import sys
 import types
 
 import jinja2
+from jinja2.ext import Extension
+
+
+class GenerationBlock(Extension):
+    """HF chat templates mark assistant spans; inference just renders their body."""
+    tags = {"generation"}
+
+    def parse(self, parser):
+        line = next(parser.stream).lineno
+        body = parser.parse_statements(("name:endgeneration",), drop_needle=True)
+        return jinja2.nodes.Scope(body).set_lineno(line)
+
 from jinja2.sandbox import ImmutableSandboxedEnvironment
 from tokenizers import AddedToken, Regex, Tokenizer, decoders, models, pre_tokenizers
 
@@ -79,7 +91,7 @@ class QwenTokenizer:
         self.eos = meta["eos"]
         self.n_vocab = meta["n_vocab"]
         self.template_src = meta["chat_template"]
-        env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.loopcontrols"])
+        env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True, extensions=["jinja2.ext.loopcontrols", GenerationBlock])
 
         def raise_exception(msg):
             raise jinja2.exceptions.TemplateError(msg)

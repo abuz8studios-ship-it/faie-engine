@@ -8,9 +8,14 @@ class HybridQwen:
     def __init__(self, path, device):
         reader = _reader(path)
         from gguf.quants import dequantize
-        if reader.fields["general.architecture"].contents() != "qwen35":
-            raise ValueError("Expected dense qwen35")
-        self.meta = {k[7:]: v.contents() for k,v in reader.fields.items() if k.startswith("qwen35.")}
+        self.arch = reader.fields["general.architecture"].contents()
+        if self.arch not in ("qwen35", "qwen2", "qwen3", "lfm2"):
+            raise ValueError("Unsupported dense GGUF architecture")
+        prefix = self.arch + "."
+        self.meta = {k[len(prefix):]: v.contents() for k,v in reader.fields.items() if k.startswith(prefix)}
+        if any(k.startswith("rope.scaling.") and k.endswith("type") and self.meta[k] not in ("none","") for k in self.meta):
+            raise ValueError("Unsupported rotary scaling")
+        self.bos = reader.fields["tokenizer.ggml.bos_token_id"].contents() if "tokenizer.ggml.bos_token_id" in reader.fields else None
         self.config = dict(max_position_embeddings=self.meta["context_length"],
                            eos_token_id=reader.fields["tokenizer.ggml.eos_token_id"].contents())
         self.count = self.meta["block_count"] - self.meta.get("nextn_predict_layers",0)
@@ -31,7 +36,7 @@ class HybridQwen:
                 if layer >= self.count:
                     continue
                 dest = self.devices[layer]
-            elif parts[0] in ("output_norm","output"):
+            elif parts[0] in ("output_norm","token_embd_norm","output"):
                 dest = devices[-1]
             # Decode a bounded strip to avoid expanding a vocabulary matrix in host RAM.
             shape = tuple(reversed(tuple(map(int,t.shape))))
@@ -85,28 +90,62 @@ class HybridQwen:
 
     def attention(self,h,p,cache,offset):
         w,m = self.weights,self.meta
-        dim,rot = m["attention.key_length"],m["rope.dimension_count"]
-        qg = F.linear(h,w[p+"attn_q.weight"]).view(len(h),-1,2*dim)
-        q,gate = qg.chunk(2,-1)
-        k,v = [F.linear(h,w[p+"attn_"+s+".weight"]).view(len(h),-1,dim) for s in ("k","v")]
+        dim = m.get("attention.key_length",m["embedding_length"]//m["attention.head_count"])
+        rot = m.get("rope.dimension_count",dim)
+        def project(name):
+            key=p+"attn_"+name
+            bias=w.get(key+".bias")
+            return F.linear(h,w[key+".weight"],bias.to(h.dtype) if bias is not None else None)
+        gate=None
+        if self.arch=="qwen35":
+            q,gate=project("q").view(len(h),-1,2*dim).chunk(2,-1)
+        else:
+            q=project("q").view(len(h),-1,dim)
+        k,v = [project(s).view(len(h),-1,dim) for s in ("k","v")]
         freq = m["rope.freq_base"] ** (-torch.arange(0,rot,2,device=h.device).float()/rot)
         phase = torch.outer(torch.arange(offset,offset+len(h),device=h.device).float(),freq)[:,None,:]
         def rotate(x,name):
-            x = self.norm(x,w[p+"attn_"+name+"_norm.weight"])
+            norm=w.get(p+"attn_"+name+"_norm.weight")
+            if norm is not None:
+                x = self.norm(x,norm)
             a,b = x[...,:rot].chunk(2,-1)
             cs,sn = phase.cos(),phase.sin()
             return torch.cat((a*cs-b*sn,b*cs+a*sn,x[...,rot:]),-1).to(h.dtype)
         q,k = rotate(q,"q"),rotate(k,"k")
-        if offset:
-            oldk,oldv = cache[p]
-            k,v = torch.cat((oldk,k)),torch.cat((oldv,v))
-        cache[p] = k,v
+        end=offset+len(h)
+        old=cache.get(p)
+        if old is None or len(old[0])<end:
+            capacity=min(self.config["max_position_embeddings"],max(end,2*len(old[0]) if old else 128))
+            buffers=tuple(t.new_empty((capacity,*t.shape[1:])) for t in (k,v))
+            if old:
+                for dest,src in zip(buffers,old):
+                    dest[:offset].copy_(src[:offset])
+            cache[p]=buffers
+        kb,vb=cache[p]
+        kb[offset:end].copy_(k)
+        vb[offset:end].copy_(v)
+        k,v=kb[:end],vb[:end]
         mask = None
         if offset and len(h)>1:
             mask = torch.arange(len(k),device=h.device)[None,:] <= torch.arange(offset,offset+len(h),device=h.device)[:,None]
         out = F.scaled_dot_product_attention(q.transpose(0,1)[None],k.transpose(0,1)[None],v.transpose(0,1)[None],
                     attn_mask=mask,is_causal=not offset and len(h)>1,enable_gqa=True)[0].transpose(0,1)
-        return F.linear((out*gate.sigmoid()).flatten(1),w[p+"attn_output.weight"])
+        if gate is not None:
+            out=out*gate.sigmoid()
+        return F.linear(out.flatten(1),w[p+"attn_output.weight"])
+
+    def shortconv(self,h,p,cache):
+        w=self.weights
+        b,c,x=F.linear(h,w[p+"shortconv.in_proj.weight"]).chunk(3,-1)
+        kernel=w[p+"shortconv.conv.weight"]
+        width=kernel.shape[1]-1
+        history=cache.get(p)
+        if history is None:
+            history=x.new_zeros(width,x.shape[-1])
+        history=torch.cat((history,b*x))
+        cache[p]=history[-width:].clone()
+        out=(history.unfold(0,width+1,1)*kernel).sum(-1)*c
+        return F.linear(out.to(h.dtype),w[p+"shortconv.out_proj.weight"])
 
     @torch.inference_mode()
     def forward(self,ids,cache,offset):
@@ -121,8 +160,14 @@ class HybridQwen:
             p=f"blk.{i}."
             x=x.to(dev)
             h=self.norm(x,w[p+"attn_norm.weight"])
-            x=x+(self.attention(h,p,cache,offset) if p+"attn_q.weight" in w else self.recurrent(h,p,cache))
-            h=self.norm(x,w[p+"post_attention_norm.weight"])
+            if p+"attn_q.weight" in w:
+                x=x+self.attention(h,p,cache,offset)
+            elif self.arch=="lfm2":
+                x=x+self.shortconv(h,p,cache)
+            else:
+                x=x+self.recurrent(h,p,cache)
+            h=self.norm(x,w[p+("post_attention_norm.weight" if self.arch=="qwen35" else "ffn_norm.weight")])
             x=x+F.linear(F.silu(F.linear(h,w[p+"ffn_gate.weight"]))*F.linear(h,w[p+"ffn_up.weight"]),w[p+"ffn_down.weight"])
         head=w.get("output.weight",emb)
-        return F.linear(self.norm(x[-1],w["output_norm.weight"]).to(head.device),head).float()
+        norm=w["token_embd_norm.weight" if self.arch=="lfm2" else "output_norm.weight"]
+        return F.linear(self.norm(x[-1],norm).to(head.device),head).float()

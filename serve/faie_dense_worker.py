@@ -16,10 +16,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--directory", required=True)
     parser.add_argument("--alias", required=True)
+    parser.add_argument("--gguf", action="store_true",help="Read a GGUF, including a content-addressed local blob")
     parser.add_argument("--port", required=True, type=int)
     parser.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    gguf = Path(args.directory).suffix.lower() == ".gguf"
+    gguf = args.gguf or Path(args.directory).suffix.lower() == ".gguf"
     if gguf:
         from faie2_tok import QwenTokenizer
         from faie_qwen35_gguf import HybridQwen

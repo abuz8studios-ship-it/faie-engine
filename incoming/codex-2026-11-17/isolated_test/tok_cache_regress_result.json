@@ -1,0 +1,18 @@
+{
+ "Qwen3.8-27B-ABLITERATED-Q6_K": {
+  "render_equal": true,
+  "ids_equal": true
+ },
+ "Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00001-of-00002": {
+  "render_equal": true,
+  "ids_equal": true
+ },
+ "qwen3.8-27b-wsp-retention95-experimental": {
+  "render_equal": true,
+  "ids_equal": true
+ },
+ "selfwsp-8bbd726ed0": {
+  "render_equal": true,
+  "ids_equal": true
+ }
+}
