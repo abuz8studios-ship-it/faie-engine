@@ -5,7 +5,7 @@ function L($m) { "$(Get-Date -Format o) [restore:$Why] $m" | Tee-Object -Append 
 if (Test-Path "$RunDir\RESTORED") { L 'already restored'; exit 0 }
 New-Item -ItemType File -Force "$RunDir\STOP" | Out-Null
 # window-only processes: benchmark clients, temp front door :8319, temp selector (only if Studio is not running)
-Get-CimInstance Win32_Process | ? { $_.CommandLine -match 'lanes_gate_q4mix|real_path\.py|gsm_eval|phaseA_gpu' -and $_.ProcessId -ne $PID } | % { L "kill bench pid $($_.ProcessId)"; taskkill /PID $_.ProcessId /T /F | Out-Null }
+Get-CimInstance Win32_Process | ? { $_.CommandLine -match 'lanes_gate_q4mix|real_path\.py|gsm_eval|phaseA_gpu|cb_gate|prof_lanes|job_cb|q6hang' -and $_.ProcessId -ne $PID } | % { L "kill bench pid $($_.ProcessId)"; taskkill /PID $_.ProcessId /T /F | Out-Null }
 foreach ($port in 8319) { $c = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue; foreach ($p in ($c.OwningProcess | Sort -Unique)) { L "kill :$port pid $p"; taskkill /PID $p /T /F | Out-Null } }
 $studio = Get-NetTCPConnection -State Listen -LocalPort 8340 -ErrorAction SilentlyContinue
 if (-not $studio) {
