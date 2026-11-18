@@ -21,7 +21,8 @@
       "fallback": false,
       "base_url": "http://127.0.0.1:8350/v1",
       "models": {
-        "qwen3.8-27b-faie2": "qwen3.8-27b-faie2"
+        "qwen3.8-27b-faie2": "qwen3.8-27b-faie2",
+        "qwen3.8-27b-faie2-262k": "qwen3.8-27b-faie2-262k"
       },
       "timeout": 900,
       "managed_selector": true

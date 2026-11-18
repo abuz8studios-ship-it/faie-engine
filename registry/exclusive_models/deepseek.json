@@ -1,0 +1,54 @@
+{
+  "exe": "E:\\ABU\\FAIE2\\engine\\core\\build-faie\\faie-ds4.exe",
+  "args": [
+    "--pack",
+    "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq\\maya-ds4",
+    "--gpus",
+    "0,1",
+    "--max-context",
+    "1048576",
+    "--reserve-mib",
+    "1200",
+    "--vram-experts",
+    "0.70",
+    "--cpu-threads",
+    "6",
+    "--mmap-experts",
+    "on",
+    "--vision",
+    "off",
+    "--ssd-cache",
+    "off",
+    "--prefill-chunk",
+    "128"
+  ],
+  "cwd": "E:\\ABU\\FAIE2\\engine\\core",
+  "tokenizer": "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq\\maya-ds4\\tokenizer",
+  "model_name": "deepseek-v4.1-flash",
+  "gpu": [],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "reasoning_effort": "max",
+  "lib_dirs": [
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin\\x64"
+  ],
+  "port": 8315,
+  "log": "C:\\Users\\wirec\\Documents\\Codex\\2026-11-17\\files-pasted-by-the-user-faie\\outputs\\exclusive_models\\deepseek_engine.log",
+  "installer": {
+    "family": "deepseek",
+    "gguf_dir": "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq",
+    "quant": "GSQ-RCO-IQ2_XXS",
+    "written": "2026-11-09 03:40",
+    "note": "DeepSeek V4.1 Flash 1017 GSQ-RCO IQ2_XXS on FAIE's own DeepSeek engine (maya-ds4), vision tower from the BF16 mmproj (vision_pack.py --mmproj), no DSpark drafter (needs DeepSeek's checkpoint). 65536 = the engine docs' recommendation when VRAM + RAM do not hold every expert (125.6 GB RAM)."
+  },
+  "env": {
+    "DS4_COPY_GB": "16",
+    "DS4_LENT_RAM_GB": "0",
+    "DS4_COPY_ALL": "0",
+    "DS4_RING_MB": "64",
+    "MAYA_DS4_INPLACE_TRIM_GB": "4"
+  }
+}

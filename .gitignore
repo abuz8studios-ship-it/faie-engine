@@ -68,3 +68,9 @@ engine/core/build/
 tools/brainmap/
 !bench/regress_20261117/*.json
 !bench/regress_20261117/*.log
+!registry/runtime_profiles.json
+!registry/gpu_profiles.json
+!registry/exclusive_models/*.json
+!incoming/backups-20261117/*.before
+!incoming/backups-20261117/*.json.before
+!engine/q4k/*result*.json

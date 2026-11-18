@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "profiles": [
+    {
+      "model_id": "glm-5.3-flash",
+      "binary": "E:\\ABU\\FAIE2\\engine\\core\\build-faie\\faie.exe",
+      "config": "E:\\ABU\\FAIE2\\registry\\exclusive_models\\glm.json",
+      "health_url": "http://127.0.0.1:8312/health",
+      "source_directories": [
+        "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed"
+      ],
+      "declared_context_tokens": 1048576,
+      "configured_context_tokens": 1048576,
+      "longest_prompt_verified_tokens": null,
+      "native_output_capacity_verified_tokens": null,
+      "modalities_verified": [
+        "text"
+      ],
+      "generation_modalities": [
+        "text"
+      ],
+      "license": "MIT",
+      "provenance": "Imported Maya/Strata core, MIT, compiled/served within FAIE; not an independently authored core claim.",
+      "evidence_directories": [
+        "C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\faie-27b-concurrent-serving-an-opt\\outputs\\agent_long_input_1\\receipts",
+        "C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\faie-27b-concurrent-serving-an-opt\\outputs\\agent_long_input_2\\receipts"
+      ],
+      "notes": "Selected-model capacity1M; native runtime short-answer/admission checked. Historical long-context proofs are retained separately; full1M recall/output stability not verified. Inactive native ports are expected while another model is selected.",
+      "historical_longest_prompt_verified_tokens": 128000,
+      "availability_mode": "exclusive-on-demand"
+    },
+    {
+      "model_id": "deepseek-v4.1-flash",
+      "binary": "E:\\ABU\\FAIE2\\engine\\core\\build-faie\\faie-ds4.exe",
+      "config": "E:\\ABU\\FAIE2\\registry\\exclusive_models\\deepseek.json",
+      "health_url": "http://127.0.0.1:8315/health",
+      "source_directories": [
+        "E:\\ABU\\MODELS\\llm\\deepseek-v4.1-flash-1017-gsq"
+      ],
+      "declared_context_tokens": 1048576,
+      "configured_context_tokens": 1048576,
+      "longest_prompt_verified_tokens": null,
+      "native_output_capacity_verified_tokens": null,
+      "modalities_verified": [
+        "text"
+      ],
+      "generation_modalities": [
+        "text"
+      ],
+      "license": "MIT",
+      "provenance": "Imported Maya/Strata core, MIT, compiled/served within FAIE; not an independently authored core claim.",
+      "evidence_directories": [
+        "C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\faie-27b-concurrent-serving-an-opt\\outputs\\deepseek_capabilities.jsonl",
+        "C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\faie-27b-concurrent-serving-an-opt\\outputs\\model_comparison_deepseek_1\\receipts",
+        "C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\faie-27b-concurrent-serving-an-opt\\outputs\\model_comparison_deepseek_2\\receipts"
+      ],
+      "notes": "Selected-model capacity1M; native runtime short-answer/admission checked. Historical long-context proofs are retained separately; full1M recall/output stability not verified. Inactive native ports are expected while another model is selected.",
+      "historical_longest_prompt_verified_tokens": 36833,
+      "availability_mode": "exclusive-on-demand"
+    }
+  ]
+}

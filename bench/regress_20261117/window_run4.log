@@ -1,0 +1,66 @@
+21:35:01 before: {"active_model": "deepseek-v4.1-flash", "busy": true, "state": "ready"} 0, 24365 MiB, 40 % | 1, 22932 MiB, 53 %
+21:35:01 holder sent; waiting for selector to switch to qwen3-1.7b-base
+21:44:46 window open 0, 5823 MiB, 0 % | 1, 61 MiB, 0 %
+21:44:46 phase D2_stable_vram_65536 loading 0, 5853 MiB, 0 % | 1, 61 MiB, 0 %
+21:45:01  D2_stable_vram_65536 run 1
+21:45:03   js_terrain n=512 decode=294.2 e2e=253.3 match=True
+21:45:05   js_daycycle n=512 decode=291.9 e2e=257.6 match=True
+21:45:07   js_player  n=512 decode=267.3 e2e=238.2 match=True
+21:45:09   js_trees   n=512 decode=295.5 e2e=263.1 match=True
+21:45:11   py_lru     n=512 decode=308.2 e2e=270.8 match=True
+21:45:13   py_csv     n=512 decode=312.9 e2e=275.3 match=True
+21:45:15   ts_queue   n=512 decode=265.3 e2e=237.8 match=True
+21:45:17   c_ring     n=512 decode=343.6 e2e=297.7 match=True
+21:45:29   LONG prompt=16710 n=256 decode=266.5 prefill_ms=10596.7
+21:45:29  D2_stable_vram_65536 run 2
+21:45:31   js_terrain n=512 decode=291.4 e2e=257.8 match=True
+21:45:33   js_daycycle n=512 decode=293.1 e2e=258.6 match=True
+21:45:35   js_player  n=512 decode=267.7 e2e=238.8 match=True
+21:45:37   js_trees   n=512 decode=296.2 e2e=260.8 match=True
+21:45:39   py_lru     n=512 decode=309.2 e2e=271.2 match=True
+21:45:40   py_csv     n=512 decode=311.6 e2e=273.5 match=True
+21:45:43   ts_queue   n=512 decode=264.9 e2e=238.3 match=True
+21:45:44   c_ring     n=512 decode=343.7 e2e=299.5 match=True
+21:45:56   LONG prompt=16710 n=256 decode=273.3 prefill_ms=10578.6
+21:46:14 phase D1_hostkv_target_vramdraft_262k loading 0, 7035 MiB, 39 % | 1, 61 MiB, 0 %
+21:46:41  D1_hostkv_target_vramdraft_262k run 1
+21:46:44   js_terrain n=512 decode=197.3 e2e=172.4 match=True
+21:46:47   js_daycycle n=512 decode=198.6 e2e=174.4 match=True
+21:46:50   js_player  n=512 decode=180.2 e2e=159.9 match=True
+21:46:53   js_trees   n=512 decode=198.6 e2e=174.8 match=True
+21:46:56   py_lru     n=512 decode=207.9 e2e=181.1 match=True
+21:46:58   py_csv     n=512 decode=211.5 e2e=184.4 match=True
+21:47:02   ts_queue   n=512 decode=176.5 e2e=157.1 match=True
+21:47:04   c_ring     n=512 decode=231.7 e2e=199.8 match=True
+21:51:40   LONG prompt=16710 n=256 decode=21.1 prefill_ms=263319.0
+21:51:40  D1_hostkv_target_vramdraft_262k run 2
+21:51:43   js_terrain n=512 decode=197.0 e2e=173.0 match=True
+21:51:46   js_daycycle n=512 decode=198.1 e2e=174.7 match=True
+21:51:49   js_player  n=512 decode=180.2 e2e=160.3 match=True
+21:51:52   js_trees   n=512 decode=198.7 e2e=174.2 match=True
+21:51:55   py_lru     n=512 decode=206.4 e2e=180.1 match=True
+21:51:57   py_csv     n=512 decode=210.4 e2e=184.6 match=True
+21:52:01   ts_queue   n=512 decode=176.4 e2e=157.9 match=True
+21:52:03   c_ring     n=512 decode=230.5 e2e=198.6 match=True
+21:52:11 phase D3_stable_vram_81920 loading 0, 18145 MiB, 79 % | 1, 61 MiB, 0 %
+21:52:21  D3_stable_vram_81920 run 1
+21:52:23   js_terrain n=512 decode=290.5 e2e=253.5 match=True
+21:52:25   js_daycycle n=512 decode=289.8 e2e=255.3 match=True
+21:52:27   js_player  n=512 decode=266.6 e2e=237.8 match=True
+21:52:29   js_trees   n=512 decode=296.0 e2e=263.4 match=True
+21:52:31   py_lru     n=512 decode=309.5 e2e=272.0 match=True
+21:52:33   py_csv     n=512 decode=312.6 e2e=273.8 match=True
+21:52:35   ts_queue   n=512 decode=265.2 e2e=237.4 match=True
+21:52:37   c_ring     n=512 decode=343.6 e2e=297.9 match=True
+21:52:48   LONG prompt=16710 n=256 decode=273.1 prefill_ms=10581.4
+21:52:48  D3_stable_vram_81920 run 2
+21:52:50   js_terrain n=512 decode=295.5 e2e=261.4 match=True
+21:52:52   js_daycycle n=512 decode=289.9 e2e=256.9 match=True
+21:52:55   js_player  n=512 decode=265.3 e2e=239.0 match=True
+21:52:57   js_trees   n=512 decode=295.9 e2e=261.4 match=True
+21:52:58   py_lru     n=512 decode=309.0 e2e=271.9 match=True
+21:53:00   py_csv     n=512 decode=312.3 e2e=274.6 match=True
+21:53:02   ts_queue   n=512 decode=264.9 e2e=237.2 match=True
+21:53:04   c_ring     n=512 decode=343.4 e2e=297.1 match=True
+21:53:10 holder released: stopped our 1.7B worker pid 41820
+21:53:10 done; window 504 s

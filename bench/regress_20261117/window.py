@@ -76,7 +76,7 @@ def start_server(tag, argv, env_extra, port):
         except OSError: pass
         time.sleep(1)
     p.kill(); raise RuntimeError(f"{tag} load timeout")
-def http_run(port):
+def http_run(port, long_ok=True):
     cases = {}
     for name, ids in PROMPTS:
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=600)
@@ -87,7 +87,7 @@ def http_run(port):
         cases[name] = {"n": len(out), "decode_tok_s": t.get("predicted_per_second"), "e2e_tok_s": round(len(out) / wall, 1),
                        "match_ref": tokens_match(out, ref_for(name)), "timings": t}
         log(f"  {name:<10} n={len(out)} decode={t.get('predicted_per_second')} e2e={len(out)/wall:.1f} match={cases[name]['match_ref']}")
-    if os.environ.get("RW_LONG") == "1":
+    if os.environ.get("RW_LONG") == "1" and long_ok:
         long_ids = [t for _ in range(6) for _, ids in PROMPTS for t in ids]
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=900); t0 = time.perf_counter()
         c.request("POST", "/completion", json.dumps({"prompt": long_ids, "n_predict": 256, "return_tokens": True}), {"Content-Type": "application/json"})
@@ -106,7 +106,7 @@ def phase(tag, argv, env_extra, port):
     try:
         ph = {"argv": argv, "env": env_extra, "load_s": load_s, "gpu_after_load": smi(), "runs": []}
         for k in (1, 2):
-            log(f" {tag} run {k}"); ph["runs"].append(http_run(port)); RES["phases"][tag] = ph; save()
+            log(f" {tag} run {k}"); ph["runs"].append(http_run(port, long_ok=(k == 1 or os.environ.get("RW_LONG_BOTH") == "1"))); RES["phases"][tag] = ph; save()
     finally:
         p.terminate()
         try: p.wait(30)
@@ -145,6 +145,7 @@ try:
     if "C" in PHASES:
         phase("C_stable_4096_l1", base + ["--ctx", "4096", "--lanes", "1"], {"FAIE2_DLL": os.path.join(ROOT, "engine", "faie2.dll")}, 8392)
     for k, x in enumerate(json.loads(os.environ.get("RW_EXTRA", "[]"))):
+        os.environ["RW_LONG_BOTH"] = "1" if x.get("long_both") else "0"
         phase(x["tag"], base + ["--ctx", str(x["ctx"]), "--lanes", "1"], x["env"], 8393 + k)
 finally:
     RES["window_close"] = time.strftime("%H:%M:%S")

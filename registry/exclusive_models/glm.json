@@ -1,0 +1,61 @@
+{
+  "exe": "E:\\ABU\\FAIE2\\engine\\core\\build-faie\\faie.exe",
+  "args": [
+    "--glm-pack",
+    "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\pack",
+    "--max-context",
+    "1048576",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "128",
+    "--kv-streaming",
+    "on",
+    "--expert-profile",
+    "E:\\ABU\\FAIE2\\engine\\core\\data\\expert-profile-glm.bin",
+    "--kv-resident",
+    "20480",
+    "--layer-split",
+    "auto"
+  ],
+  "cwd": "E:\\ABU\\FAIE2\\engine\\core",
+  "tokenizer": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\pack\\tokenizer",
+  "model_name": "glm-5.3-flash",
+  "gpu": [],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "reasoning_effort": "max",
+  "lib_dirs": [
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.1\\bin\\x64"
+  ],
+  "port": 8312,
+  "log": "C:\\Users\\wirec\\Documents\\Codex\\2026-11-17\\files-pasted-by-the-user-faie\\outputs\\exclusive_models\\glm_engine.log",
+  "installer": {
+    "models_dir": "E:\\ABU\\FAIE2\\reference\\Maya-data\\models",
+    "quant": "Uncensored-Q3_K_M",
+    "gguf": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed\\GLM-5.3-Flash-Uncensored-Q3_K_M-00001-of-00004.gguf",
+    "gguf_dir": "E:\\ABU\\MODELS\\llm\\glm-5.3-flash-uncensored\\Q3_K_M_fixed",
+    "draft": "mtp",
+    "written": "2026-11-01 02:58",
+    "tuned_on": {
+      "driver": "610.88",
+      "pci": "00000000:01:00.0,00000000:03:00.0",
+      "p2p": {
+        "0-1": "GNS"
+      }
+    }
+  },
+  "env": {
+    "STRATA_GLM_RAM_GB": "16",
+    "MAYA_EXPERT_RAM_GB": "16"
+  },
+  "vision": {
+    "exe": "E:/ABU/FAIE2/engine/core/build-vision/bin/maya-vision.exe",
+    "mmproj": "E:/ABU/MODELS/llm/glm-5.3-flash-uncensored/mmproj-GLM-5.3-Flash-Uncensored-F16-ready.gguf",
+    "model": "E:/ABU/MODELS/llm/glm-5.3-flash-uncensored/vision/GLM-5.3-Flash-vocab-glmdsa.gguf",
+    "gpu": true
+  }
+}

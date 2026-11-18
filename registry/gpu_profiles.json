@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "faie27b-gpu0",
+      "label": "FAIE 27B \u00b7 GPU 0",
+      "enabled": false,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8331",
+        "--ctx",
+        "2048",
+        "--snapshots",
+        "0",
+        "--lanes",
+        "8",
+        "--park-gb",
+        "0",
+        "--journal=",
+        "--alias",
+        "faie-27b-gpu0",
+        "--model",
+        "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Qwen3.8-27B-ABLITERATED-Q6_K.gguf",
+        "--draft",
+        "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-dflash\\dflash-Qwen3.8-27B-Q8_0.gguf",
+        "--batch-wait-ms",
+        "50"
+      ],
+      "endpoint_port": 8331,
+      "model_id": "faie-27b-gpu0",
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "gpu_uuids": [
+        "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23"
+      ],
+      "reserve_mib": 30000,
+      "env": {
+        "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\faie2.dll"
+      },
+      "commissioning": {
+        "gates": [
+          "gpu_hardware_gate_3",
+          "gpu_hardware_gate_4"
+        ],
+        "measured_allocation_mib": 27327,
+        "context": 2048,
+        "lanes": 8,
+        "scope": "Short deterministic correctness and stop/reload isolation; not broad quality or performance"
+      },
+      "disabled_reason": "Alternative layout; exclusive model selection is the current owner configuration"
+    },
+    {
+      "id": "faie27b-gpu1",
+      "label": "FAIE 27B \u00b7 GPU 1",
+      "enabled": false,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8332",
+        "--ctx",
+        "2048",
+        "--snapshots",
+        "0",
+        "--lanes",
+        "8",
+        "--park-gb",
+        "0",
+        "--journal=",
+        "--alias",
+        "faie-27b-gpu1",
+        "--model",
+        "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Qwen3.8-27B-ABLITERATED-Q6_K.gguf",
+        "--draft",
+        "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-dflash\\dflash-Qwen3.8-27B-Q8_0.gguf",
+        "--batch-wait-ms",
+        "50"
+      ],
+      "endpoint_port": 8332,
+      "model_id": "faie-27b-gpu1",
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "gpu_uuids": [
+        "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      ],
+      "reserve_mib": 30000,
+      "env": {
+        "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\faie2.dll"
+      },
+      "commissioning": {
+        "gates": [
+          "gpu_hardware_gate_3",
+          "gpu_hardware_gate_4"
+        ],
+        "measured_allocation_mib": 27327,
+        "context": 2048,
+        "lanes": 8,
+        "scope": "Short deterministic correctness and stop/reload isolation; not broad quality or performance"
+      },
+      "disabled_reason": "Alternative layout; exclusive model selection is the current owner configuration"
+    },
+    {
+      "id": "faie-four-model-pool",
+      "label": "FAIE four-model pool",
+      "enabled": false,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie_model_pool.py",
+        "--config",
+        "E:\\ABU\\FAIE2\\registry\\four_model_pool\\pool.json"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "gpu_uuids": [
+        "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23",
+        "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      ],
+      "reserve_mib": 30000,
+      "endpoint_port": 8350,
+      "model_id": "deepseek-v4.1-flash",
+      "env": {},
+      "commissioning": {
+        "scope": "All four text models simultaneously resident; simple-answer smoke and real controller automatic startup verified",
+        "gates": [
+          "four_model_pool/functional_gate.json",
+          "four_model_pool/automatic_start_gate.json"
+        ],
+        "context_by_model": {
+          "qwen3.8-27b-faie2": 2048,
+          "qwen3.8-flash-next-faie2fn": 4096,
+          "glm-5.3-flash": 4096,
+          "deepseek-v4.1-flash": 65536
+        }
+      },
+      "disabled_reason": "Alternative layout; exclusive model selection is the current owner configuration"
+    },
+    {
+      "id": "faie-model-selector",
+      "label": "FAIE selected model \u2014 exclusive resources",
+      "enabled": true,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie_model_selector.py",
+        "--config",
+        "E:\\ABU\\FAIE2\\registry\\exclusive_models\\selector.json"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "gpu_uuids": [
+        "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23",
+        "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      ],
+      "reserve_mib": 30000,
+      "endpoint_port": 8350,
+      "model_id": "deepseek-v4.1-flash",
+      "env": {}
+    }
+  ],
+  "startup_profiles": [
+    "faie-model-selector"
+  ]
+}
