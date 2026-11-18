@@ -17,6 +17,21 @@ enum { T_Q8_0 = 8, T_Q3_K = 11, T_Q4_K = 12, T_Q5_K = 13, T_Q6_K = 14, T_IQ2_XS 
 #include "faie_qtables.h"
 __constant__ int8_t c_kv4[16] = {-127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113};
 __shared__ int8_t g_skv[16];
+// v15: IQ2/IQ3 grid + sign tables in shared memory (were global/L1: at nt 16 the L1 thrashed and IQ3_S fell 3.5x)
+__shared__ __align__(16) uint8_t s_iq3xxs[1024];
+__shared__ __align__(16) uint8_t s_iq3s[2048];
+__shared__ __align__(16) uint8_t s_iq2xs[4096];
+__shared__ __align__(16) uint8_t s_iq2s[8192];
+__shared__ __align__(16) uint8_t s_ksigns[128];
+__device__ __forceinline__ void qm_cpy_tab(uint8_t * d, const uint8_t * g, int n) {
+    for (int i = threadIdx.x; i < n / 16; i += blockDim.x) ((uint4 *) d)[i] = ((const uint4 *) g)[i];
+}
+template <int T> __device__ __forceinline__ void qm_tables_init() {   // call before a __syncthreads
+    if constexpr (T == 18) { qm_cpy_tab(s_iq3xxs, g_iq3xxs, 1024); qm_cpy_tab(s_ksigns, g_ksigns, 128); }
+    if constexpr (T == 21) qm_cpy_tab(s_iq3s, g_iq3s, 2048);
+    if constexpr (T == 17) { qm_cpy_tab(s_iq2xs, g_iq2xs, 4096); qm_cpy_tab(s_ksigns, g_ksigns, 128); }
+    if constexpr (T == 22) qm_cpy_tab(s_iq2s, g_iq2s, 8192);
+}
 
 __device__ __forceinline__ float h2f(const uint8_t * p) { return __half2float(*(const __half *) p); }
 
@@ -43,14 +58,15 @@ __device__ __forceinline__ void scale_min_k4(int j, const uint8_t * q, float & s
 }
 
 // Decode values j0..j0+7 (j0 % 8 == 0) of a block. For 32-value formats `b` already points at the right block, j0 < 32.
-template <int T> __device__ __forceinline__ void deq8(const uint8_t * b, int j0, float * v);
+// sm (compile-time after inlining): 1 = IQ2/IQ3 grid tables from shared memory (kernel instances with NG >= 2), 0 = global/L1
+template <int T> __device__ __forceinline__ void deq8(const uint8_t * b, int j0, float * v, int sm = 0);
 
-template <> __device__ __forceinline__ void deq8<T_Q8_0>(const uint8_t * b, int j0, float * v) {
+template <> __device__ __forceinline__ void deq8<T_Q8_0>(const uint8_t * b, int j0, float * v, int sm) {
     const float d = h2f(b); const int8_t * q = (const int8_t *) (b + 2) + j0;
     #pragma unroll
     for (int t = 0; t < 8; ++t) v[t] = d * q[t];
 }
-template <> __device__ __forceinline__ void deq8<T_IQ4_NL>(const uint8_t * b, int j0, float * v) {
+template <> __device__ __forceinline__ void deq8<T_IQ4_NL>(const uint8_t * b, int j0, float * v, int sm) {
     const float d = h2f(b); const uint8_t * qs = b + 2;
     #pragma unroll
     for (int h = 0; h < 2; ++h) {
@@ -61,7 +77,7 @@ template <> __device__ __forceinline__ void deq8<T_IQ4_NL>(const uint8_t * b, in
         for (int t = 0; t < 4; ++t) v[4 * h + t] = d * qm_kvf(r, t);
     }
 }
-template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qs[128]
+template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int j0, float * v, int sm) {  // d dmin sc[12] qs[128]
     const float d = h2f(b), dmin = h2f(b + 2);
     const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31;
     float sc, m; scale_min_k4(2 * c + hi, b + 4, sc, m);
@@ -71,7 +87,7 @@ template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int 
 #pragma unroll
     for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((lo >> (8 * t)) & 0xF) - dm; v[t + 4] = ds * (float) ((hi4 >> (8 * t)) & 0xF) - dm; }
 }
-template <> __device__ __forceinline__ void deq8<T_Q5_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qh[32] qs[128]
+template <> __device__ __forceinline__ void deq8<T_Q5_K>(const uint8_t * b, int j0, float * v, int sm) {  // d dmin sc[12] qh[32] qs[128]
     const float d = h2f(b), dmin = h2f(b + 2);
     const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31, k = 2 * c + hi;
     float sc, m; scale_min_k4(k, b + 4, sc, m);
@@ -83,7 +99,7 @@ template <> __device__ __forceinline__ void deq8<T_Q5_K>(const uint8_t * b, int 
 #pragma unroll
     for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((a0 >> (8 * t)) & 0x1F) - dm; v[t + 4] = ds * (float) ((a1 >> (8 * t)) & 0x1F) - dm; }
 }
-template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int j0, float * v) {  // ql[128] qh[64] sc[16] d
+template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int j0, float * v, int sm) {  // ql[128] qh[64] sc[16] d
     const float d = h2f(b + 208); const int8_t * sc = (const int8_t *) (b + 192);
     const int h = j0 >> 7, r = j0 & 127, g = r >> 5, l0 = r & 31;
     const float s = d * sc[8 * h + (l0 >> 4) + 2 * g];
@@ -91,7 +107,7 @@ template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int 
     #pragma unroll
     for (int t = 0; t < 8; ++t) v[t] = s * qm_u2f(((ql[t] >> (4 * (g >> 1))) & 0xF) | (((qh[t] >> (2 * g)) & 3) << 4), 8388640.0f);
 }
-template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int j0, float * v) {  // hmask[32] qs[64] sc[12] d
+template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int j0, float * v, int sm) {  // hmask[32] qs[64] sc[12] d
     const float d = h2f(b + 108); const uint8_t * hm = b, * qs = b + 32, * s = b + 96;
     const int j = j0 >> 4;  // 16-value scale group
     const int sc = (int) (((s[j & 7] >> (4 * (j >> 3))) & 0xF) | (((s[8 + (j & 3)] >> (2 * (j >> 2))) & 3) << 4)) - 32;
@@ -103,7 +119,7 @@ template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int 
         v[t] = d * sc * q;
     }
 }
-template <> __device__ __forceinline__ void deq8<T_IQ4_XS>(const uint8_t * b, int j0, float * v) {  // d sh(u16) sl[4] qs[128]
+template <> __device__ __forceinline__ void deq8<T_IQ4_XS>(const uint8_t * b, int j0, float * v, int sm) {  // d sh(u16) sl[4] qs[128]
     const float d = h2f(b); const uint16_t sh = *(const uint16_t *) (b + 2); const uint8_t * sl = b + 4;
     const int j = j0 >> 5, t0 = j0 & 31;
     const float dl = d * (float) ((int) (((sl[j >> 1] >> (4 * (j & 1))) & 0xF) | (((sh >> (2 * j)) & 3) << 4)) - 32);
@@ -112,39 +128,39 @@ template <> __device__ __forceinline__ void deq8<T_IQ4_XS>(const uint8_t * b, in
 #pragma unroll
     for (int t = 0; t < 4; ++t) { v[t] = dl * g_skv[(u.x >> (8 * t + sft)) & 0xF]; v[t + 4] = dl * g_skv[(u.y >> (8 * t + sft)) & 0xF]; }
 }
-template <> __device__ __forceinline__ void deq8<T_IQ3_XXS>(const uint8_t * b, int j0, float * v) {  // d qs[64] ss(u32)[8]
+template <> __device__ __forceinline__ void deq8<T_IQ3_XXS>(const uint8_t * b, int j0, float * v, int sm) {  // d qs[64] ss(u32)[8]
     const float d = h2f(b); const uint8_t * qs = b + 2; const uint8_t * ap = b + 66 + 4 * (j0 >> 5);  // 98-byte blocks: only 2-byte aligned, read bytewise
     const uint32_t aux = ap[0] | (ap[1] << 8) | (ap[2] << 16) | ((uint32_t) ap[3] << 24);
     const float db = d * (0.5f + (float) (aux >> 28)) * 0.5f;
-    const int g = (j0 & 31) >> 3; const uint8_t sg = g_ksigns[(aux >> (7 * g)) & 127];
-    const uint8_t * e0 = g_iq3xxs + 4 * qs[j0 >> 2], * e1 = g_iq3xxs + 4 * qs[(j0 >> 2) + 1];
+    const int g = (j0 & 31) >> 3; const uint8_t sg = (sm ? s_ksigns : g_ksigns)[(aux >> (7 * g)) & 127];
+    const uint32_t w0 = *(const uint32_t *) ((sm ? s_iq3xxs : g_iq3xxs) + 4 * qs[j0 >> 2]), w1 = *(const uint32_t *) ((sm ? s_iq3xxs : g_iq3xxs) + 4 * qs[(j0 >> 2) + 1]);
     #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = db * (float) (t < 4 ? e0[t] : e1[t - 4]) * ((sg >> t) & 1 ? -1.f : 1.f);
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (((t < 4 ? w0 : w1) >> (8 * (t & 3))) & 0xFF) * ((sg >> t) & 1 ? -1.f : 1.f);
 }
-template <> __device__ __forceinline__ void deq8<T_IQ3_S>(const uint8_t * b, int j0, float * v) {  // d qs[64] qh[8] signs[32] sc[4]
+template <> __device__ __forceinline__ void deq8<T_IQ3_S>(const uint8_t * b, int j0, float * v, int sm) {  // d qs[64] qh[8] signs[32] sc[4]
     const float d = h2f(b); const uint8_t * qs = b + 2, * qh = b + 66, * sgn = b + 74, * sc = b + 106;
     const int j = j0 >> 5; const float db = d * (float) (1 + 2 * ((sc[j >> 1] >> (4 * (j & 1))) & 0xF));
     const int k0 = j0 >> 2, k1 = k0 + 1;
-    const uint8_t * e0 = g_iq3s + 4 * (qs[k0] | (((qh[k0 >> 3] >> (k0 & 7)) & 1) << 8));
-    const uint8_t * e1 = g_iq3s + 4 * (qs[k1] | (((qh[k1 >> 3] >> (k1 & 7)) & 1) << 8));
+    const uint32_t w0 = *(const uint32_t *) ((sm ? s_iq3s : g_iq3s) + 4 * (qs[k0] | (((qh[k0 >> 3] >> (k0 & 7)) & 1) << 8)));
+    const uint32_t w1 = *(const uint32_t *) ((sm ? s_iq3s : g_iq3s) + 4 * (qs[k1] | (((qh[k1 >> 3] >> (k1 & 7)) & 1) << 8)));
     const uint8_t s8 = sgn[j0 >> 3];
     #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = db * (float) (t < 4 ? e0[t] : e1[t - 4]) * ((s8 >> t) & 1 ? -1.f : 1.f);
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (((t < 4 ? w0 : w1) >> (8 * (t & 3))) & 0xFF) * ((s8 >> t) & 1 ? -1.f : 1.f);
 }
-template <> __device__ __forceinline__ void deq8<T_IQ2_XS>(const uint8_t * b, int j0, float * v) {  // d qs(u16)[32] sc[8]
+template <> __device__ __forceinline__ void deq8<T_IQ2_XS>(const uint8_t * b, int j0, float * v, int sm) {  // d qs(u16)[32] sc[8]
     const float d = h2f(b); const uint16_t q = ((const uint16_t *) (b + 2))[j0 >> 3]; const uint8_t * sc = b + 66;
     const int j = j0 >> 4; const float db = d * (0.5f + (float) ((sc[j >> 1] >> (4 * (j & 1))) & 0xF)) * 0.25f;
-    const uint8_t * e = g_iq2xs + 8 * (q & 511); const uint8_t sg = g_ksigns[q >> 9];
+    const uint2 e = *(const uint2 *) ((sm ? s_iq2xs : g_iq2xs) + 8 * (q & 511)); const uint8_t sg = (sm ? s_ksigns : g_ksigns)[q >> 9];
     #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = db * (float) e[t] * ((sg >> t) & 1 ? -1.f : 1.f);
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (((t < 4 ? e.x : e.y) >> (8 * (t & 3))) & 0xFF) * ((sg >> t) & 1 ? -1.f : 1.f);
 }
-template <> __device__ __forceinline__ void deq8<T_IQ2_S>(const uint8_t * b, int j0, float * v) {  // d qs[32] signs[32] qh[8] sc[8]
+template <> __device__ __forceinline__ void deq8<T_IQ2_S>(const uint8_t * b, int j0, float * v, int sm) {  // d qs[32] signs[32] qh[8] sc[8]
     const float d = h2f(b); const uint8_t * qs = b + 2, * sgn = b + 34, * qh = b + 66, * sc = b + 74;
     const int e = j0 >> 3, j = j0 >> 4;
     const float db = d * (0.5f + (float) ((sc[j >> 1] >> (4 * (j & 1))) & 0xF)) * 0.25f;
-    const uint8_t * g = g_iq2s + 8 * (qs[e] | (((qh[e >> 2] >> (2 * (e & 3))) & 3) << 8)); const uint8_t sg = sgn[e];
+    const uint2 gw = *(const uint2 *) ((sm ? s_iq2s : g_iq2s) + 8 * (qs[e] | (((qh[e >> 2] >> (2 * (e & 3))) & 3) << 8))); const uint8_t sg = sgn[e];
     #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = db * (float) g[t] * ((sg >> t) & 1 ? -1.f : 1.f);
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (((t < 4 ? gw.x : gw.y) >> (8 * (t & 3))) & 0xFF) * ((sg >> t) & 1 ? -1.f : 1.f);
 }
 
 template <int T> struct Fmt;
@@ -188,10 +204,10 @@ __device__ __forceinline__ void qm_sm_k4(const uint4 & h, int j, float & sc, flo
 }
 __device__ __forceinline__ float qm_h2f(uint32_t bits16) { __half_raw r; r.x = (unsigned short) bits16; return __half2float(__half(r)); }
 
-template <int T> __device__ __forceinline__ void deqw(const uint8_t * b, const QHdr<T> & H, int w, int q, float * v) {
-    deq8<T>(b, w * 32 + 8 * q, v);
+template <int T> __device__ __forceinline__ void deqw(const uint8_t * b, const QHdr<T> & H, int w, int q, float * v, int sm = 0) {
+    deq8<T>(b, w * 32 + 8 * q, v, sm);
 }
-template <> __device__ __forceinline__ void deqw<T_Q4_K>(const uint8_t * b, const QHdr<T_Q4_K> & H, int w, int q, float * v) {
+template <> __device__ __forceinline__ void deqw<T_Q4_K>(const uint8_t * b, const QHdr<T_Q4_K> & H, int w, int q, float * v, int sm) {
     const float d = qm_h2f(H.h.x & 0xFFFF), dmin = qm_h2f(H.h.x >> 16);
     float sc, m; qm_sm_k4(H.h, w, sc, m);
     const int hi = w & 1;
@@ -201,7 +217,7 @@ template <> __device__ __forceinline__ void deqw<T_Q4_K>(const uint8_t * b, cons
 #pragma unroll
     for (int t = 0; t < 4; ++t) { v[t] = ds * qm_b2f(lo, t) - dm; v[t + 4] = ds * qm_b2f(hi4, t) - dm; }
 }
-template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, const QHdr<T_Q5_K> & H, int w, int q, float * v) {
+template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, const QHdr<T_Q5_K> & H, int w, int q, float * v, int sm) {
     const float d = qm_h2f(H.h.x & 0xFFFF), dmin = qm_h2f(H.h.x >> 16);
     float sc, m; qm_sm_k4(H.h, w, sc, m);
     const int hi = w & 1, k = w;
@@ -212,7 +228,7 @@ template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, cons
 #pragma unroll
     for (int t = 0; t < 4; ++t) { v[t] = ds * qm_b2f(a0, t) - dm; v[t + 4] = ds * qm_b2f(a1, t) - dm; }
 }
-template <> __device__ __forceinline__ void deqw<T_IQ4_XS>(const uint8_t * b, const QHdr<T_IQ4_XS> & H, int w, int q, float * v) {
+template <> __device__ __forceinline__ void deqw<T_IQ4_XS>(const uint8_t * b, const QHdr<T_IQ4_XS> & H, int w, int q, float * v, int sm) {
     const float d = qm_h2f(H.h.x & 0xFFFF);
     const uint32_t sh = H.h.x >> 16, slb = (H.h.y >> (8 * (w >> 1))) & 0xFF;
     const float dl = d * (float) ((int) (((slb >> (4 * (w & 1))) & 0xF) | (((sh >> (2 * w)) & 3) << 4)) - 32);
@@ -239,6 +255,11 @@ __device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const ui
 #define QM_NW_DEF 4
 #endif
 constexpr int QM_NW = QM_NW_DEF;    // warps per CTA (split the super-blocks: warp w takes w, w+NW, ...)
+#ifndef QM_NW_BIG
+#define QM_NW_BIG 4
+#endif
+// v14: warps per CTA per format (Q4_K/Q5_K/IQ4_XS may use QM_NW_BIG); fixed per format, so values never depend on nt
+template <int T> struct QNW { enum { v = (T == 12 || T == 13 || T == 23) ? QM_NW_BIG : QM_NW }; };
 
 // v3: no shared staging. K is permuted inside each 32-value window (applied to A and B alike, so the dot product
 // is unchanged): lane (g, q) decodes values 8q..8q+7 of rows g and g+8 with deq8; mma #1 takes 8q..8q+3, mma #2
@@ -262,24 +283,25 @@ template <int N> __device__ __forceinline__ void qm_wait() { asm volatile("cp.as
 // weight byte at MT 2). A row's accumulation order (its warp's super-blocks in order, then warps 0..NW-1) does not
 // depend on MT, NG or nt, so all launch shapes give bit-identical values.
 template <int T, int NG, int MT>
-__global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
+__global__ void __launch_bounds__(QNW<T>::v * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
                                                      const __half * __restrict__ x16, float * __restrict__ y,
                                                      int nt, int accumulate, int tm, int ks) {
-    constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
+    constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB, NW = QNW<T>::v;
     constexpr int S = QK == 256 ? BB : 8 * BB;           // bytes per row per 256 values
     constexpr bool STG = QStage<T>::on;
     constexpr int U = S % 16 == 0 ? 16 : 8;              // cp.async unit
     constexpr int RT = 16 * MT;                          // rows per CTA
     // v10: NS-stage cp.async ring per warp (NS - 1 super-blocks in flight), capped to the 48 KB static smem limit
-    constexpr int NSW = 49152 / (QM_NW * RT * S) < QM_NS_DEF ? 49152 / (QM_NW * RT * S) : QM_NS_DEF;
+    constexpr int NSW = 49152 / (NW * RT * S) < QM_NS_DEF ? 49152 / (NW * RT * S) : QM_NS_DEF;
     constexpr int NS = NSW < 2 ? 2 : NSW;
     constexpr int SB = STG ? NS * RT * S : 16;           // per-warp staging bytes (NS buffers)
-    constexpr int PB = QM_NW * MT * NG * 32 * 4 * 4, GB = QM_NW * SB;
+    constexpr int PB = NW * MT * NG * 32 * 4 * 4, GB = NW * SB;
     __shared__ __align__(16) uint8_t sm[PB > GB ? PB : GB];   // staging, then (after the loop) the warp partials
     uint8_t * stg = sm;
     float * part = (float *) sm;
     const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, g = lane >> 2, q = lane & 3;
     if (threadIdx.x < 16) g_skv[threadIdx.x] = c_kv4[threadIdx.x];
+    if constexpr (NG >= 2) qm_tables_init<T>();   // v15: shared grid tables only where L1 thrashed (nt > 8)
     __syncthreads();
     const size_t row_bytes = (size_t) (cols / QK) * BB;
     uint8_t * my = stg + warp * SB;
@@ -313,23 +335,23 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
     };
     if (STG) {
 #pragma unroll
-        for (int p = 0; p < NS - 1; ++p) { if (sb0 + warp + p * QM_NW < sb1) issue(sb0 + warp + p * QM_NW, p); qm_commit(); }
+        for (int p = 0; p < NS - 1; ++p) { if (sb0 + warp + p * NW < sb1) issue(sb0 + warp + p * NW, p); qm_commit(); }
     }
     int it = 0;
-    for (int sb = sb0 + warp; sb < sb1; sb += QM_NW, ++it) {
+    for (int sb = sb0 + warp; sb < sb1; sb += NW, ++it) {
         const uint8_t * bt;                              // row 0 of this super-block (stride rs between rows)
         size_t rs;
         if (STG) {
-            if (sb + (NS - 1) * QM_NW < sb1) issue(sb + (NS - 1) * QM_NW, (it + NS - 1) % NS);
+            if (sb + (NS - 1) * NW < sb1) issue(sb + (NS - 1) * NW, (it + NS - 1) % NS);
             qm_commit();                                 // (possibly empty) group, so the wait count is uniform
             qm_wait<NS - 1>();
             __syncwarp();
             bt = my + (it % NS) * RT * S; rs = S;
         } else {
-            if (sb + QM_NW < sb1) {                      // L2 prefetch of the next super-block of this warp's rows
+            if (sb + NW < sb1) {                      // L2 prefetch of the next super-block of this warp's rows
 #pragma unroll
                 for (int m = 0; m < MT; ++m) {
-                    const uint8_t * np = Wt + (size_t) (m * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + QM_NW) * S;
+                    const uint8_t * np = Wt + (size_t) (m * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + NW) * S;
                     asm volatile("prefetch.global.L2 [%0];" :: "l"(np + (lane & 1) * 128));
                     if (lane & 1) asm volatile("prefetch.global.L2 [%0];" :: "l"(np + S - 1));
                 }
@@ -352,8 +374,8 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #pragma unroll
                   for (int k = 0; k < 4; ++k) { v0[k] = __uint_as_float(r0.x + k); v0[k + 4] = __uint_as_float(r0.y + k); v1[k] = __uint_as_float(r1.x + k); v1[k + 4] = __uint_as_float(r1.y + k); } }
 #else
-                if (QK == 256) { deqw<T>(b0, H[m][0], w, q, v0); deqw<T>(b1, H[m][1], w, q, v1); }
-                else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
+                if (QK == 256) { deqw<T>(b0, H[m][0], w, q, v0, NG >= 2); deqw<T>(b1, H[m][1], w, q, v1, NG >= 2); }
+                else { deq8<T>(b0 + w * BB, 8 * q, v0, NG >= 2); deq8<T>(b1 + w * BB, 8 * q, v1, NG >= 2); }
 #endif
                 __half2 h0[4], h1[4];
 #pragma unroll
@@ -386,16 +408,16 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #pragma unroll
             for (int i = 0; i < 4; ++i) part[(((warp * MT + m) * NG + j) * 32 + lane) * 4 + i] = acc[m][j][i];
     __syncthreads();
-    constexpr int NV = MT * NG * 128, NI = (NV + QM_NW * 32 - 1) / (QM_NW * 32);
+    constexpr int NV = MT * NG * 128, NI = (NV + NW * 32 - 1) / (NW * 32);
     float sv[NI];
 #pragma unroll
     for (int ii = 0; ii < NI; ++ii) {
-        const int idx = threadIdx.x + ii * QM_NW * 32;
+        const int idx = threadIdx.x + ii * NW * 32;
         float s = 0.0f;
         if (idx < NV) {
             const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
 #pragma unroll
-            for (int w = 0; w < QM_NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
+            for (int w = 0; w < NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
         }
         sv[ii] = s;
     }
@@ -404,13 +426,13 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
         cg::cluster_group cl = cg::this_cluster();
         __syncthreads();                                 // everyone done reading the warp partials
 #pragma unroll
-        for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * QM_NW * 32; if (idx < NV) part[idx] = sv[ii]; }
+        for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * NW * 32; if (idx < NV) part[idx] = sv[ii]; }
         cl.sync();
         if (kp == 0) {
             for (int r = 1; r < ks; ++r) {
                 const float * rp = cl.map_shared_rank(part, r);
 #pragma unroll
-                for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * QM_NW * 32; if (idx < NV) sv[ii] += rp[idx]; }
+                for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * NW * 32; if (idx < NV) sv[ii] += rp[idx]; }
             }
         }
         cl.sync();                                       // peers keep their shared memory until rank 0 has read it
@@ -418,7 +440,7 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
     if (kp == 0) {
 #pragma unroll
         for (int ii = 0; ii < NI; ++ii) {
-            const int idx = threadIdx.x + ii * QM_NW * 32;
+            const int idx = threadIdx.x + ii * NW * 32;
             if (idx >= NV) continue;
             const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
             const int row = tile * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
@@ -462,13 +484,13 @@ static inline int qm_block_info(int type, int & qk, int & bb) {
 // R-1 tiles). Depends on the shape and the device only, never on nt-dependent values beyond the kernel's own occupancy.
 // Opt-in with QM_WAVE=1 (measured no gain on sm_120, 2026-11-18).
 #include <stdio.h>
-static inline int qm_occ(const void * fn, bool staged) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
+static inline int qm_occ(const void * fn, bool staged, int threads) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
     int occ = 0, dev = 0, nsm = 0;
     // v10: prefer the max shared-memory carveout (staging is smem-bound); QM_CARVE=0 leaves the driver default (A/B)
     static const int carve = [] { const char * e = getenv("QM_CARVE"); return e ? atoi(e) : 1; }();
     // v13: only cp.async-staged formats; the direct-read formats (Q6_K, Q3_K, IQ2/IQ3) need the L1 (v11 carveout-for-all cost them 1.4-3.5x)
     if (carve == 2 || (carve == 1 && staged)) cudaFuncSetAttribute(fn, cudaFuncAttributePreferredSharedMemoryCarveout, (int) cudaSharedmemCarveoutMaxShared);
-    if (cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, fn, QM_NW * 32, 0) != cudaSuccess || occ < 1) occ = 1;
+    if (cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, fn, threads, 0) != cudaSuccess || occ < 1) occ = 1;
     cudaGetDevice(&dev); cudaDeviceGetAttribute(&nsm, cudaDevAttrMultiProcessorCount, dev);
     if (getenv("QM_DEBUG")) { cudaFuncAttributes a; cudaFuncGetAttributes(&a, fn); fprintf(stderr, "qm_occ fn=%p regs=%d smem=%zu occ/SM=%d SMs=%d carve=%d\n", fn, a.numRegs, a.sharedSizeBytes, occ, nsm, carve); }
     return occ * (nsm > 0 ? nsm : 1);
@@ -491,10 +513,10 @@ static inline int qm_ks(int ntiles, int nsb) {
     while (ks > 1 && ks > nsb) ks >>= 1;
     return ks;
 }
-template <typename K> static void qm_launch_ks(K kern, int ntiles, int ks, cudaStream_t s, const uint8_t * W, int rows, int cols,
+template <typename K> static void qm_launch_ks(K kern, int threads, int ntiles, int ks, cudaStream_t s, const uint8_t * W, int rows, int cols,
                                                const __half * x16, float * y, int nt, int acc, int tm) {
     cudaLaunchConfig_t cfg = {}; cudaLaunchAttribute at[1];
-    cfg.gridDim = dim3(ntiles * ks); cfg.blockDim = dim3(QM_NW * 32); cfg.dynamicSmemBytes = 0; cfg.stream = s;
+    cfg.gridDim = dim3(ntiles * ks); cfg.blockDim = dim3(threads); cfg.dynamicSmemBytes = 0; cfg.stream = s;
     at[0].id = cudaLaunchAttributeClusterDimension; at[0].val.clusterDim.x = ks; at[0].val.clusterDim.y = 1; at[0].val.clusterDim.z = 1;
     cfg.attrs = at; cfg.numAttrs = 1;
     cudaLaunchKernelEx(&cfg, kern, W, rows, cols, x16, y, nt, acc, tm, ks);
@@ -503,9 +525,9 @@ template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, i
                                                   int nt, int acc, cudaStream_t s, int tm) {
     const int ntiles = rows / (16 * MT), ks = qm_ks(rows / 16, cols >> 8);   // from 16-row tiles: MT 1 and 2 split K alike
     switch ((nt + 7) / 8) {
-#define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>, QStage<T>::on); \
-        if (ks == 1) k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm, 1); \
-        else qm_launch_ks(k_qmma<T, N, MT>, ntiles, ks, s, W, rows, cols, x16, y, nt, acc, tm); } break;
+#define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>, QStage<T>::on, QNW<T>::v * 32); \
+        if (ks == 1) k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QNW<T>::v * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm, 1); \
+        else qm_launch_ks(k_qmma<T, N, MT>, QNW<T>::v * 32, ntiles, ks, s, W, rows, cols, x16, y, nt, acc, tm); } break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
 #undef QM_G
     }
@@ -520,7 +542,7 @@ template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, 
                                          int acc, cudaStream_t s, int tm) {
     constexpr int S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB;
     if (!QStage<T>::on) tm = 0;                          // unstaged formats are never repacked
-    if constexpr (!QStage<T>::on || 4 * QM_NW * 16 * S <= 49152) {
+    if constexpr (!QStage<T>::on || 4 * QNW<T>::v * 16 * S <= 49152) {
         if (!tm && qm_mt<T>(rows, cols) == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s, 0); return; }
     }
     qm_launch_mt<T, 1>(W, rows, cols, x16, y, nt, acc, s, tm);   // tile-major layout is built for 16-row tiles (MT 1)

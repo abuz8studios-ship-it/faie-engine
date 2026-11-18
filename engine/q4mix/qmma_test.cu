@@ -114,3 +114,21 @@ API int faie_read_test(size_t bytes, int iters, int blocks, float * ms) {
     cudaFree(d); cudaFree(o);
     return cudaGetLastError() ? -4 : 0;
 }
+
+// v14: pure DRAM read of `bytes` (grid-stride 16 B loads), per-launch event timing like faie_qmma_time; per[i] ms
+API int faie_read_time(size_t bytes, int iters, int blocks, float * per) {
+    int copies = (int) ((256ull << 20) / bytes) + 1; if (copies > 64) copies = 64;
+    uint8_t * d; uint32_t * o;
+    if (cudaMalloc(&d, bytes * copies) || cudaMalloc(&o, 4)) return -2;
+    cudaMemset(d, 1, bytes * copies);
+    cudaEvent_t * ev = (cudaEvent_t *) malloc(sizeof(cudaEvent_t) * (iters + 1));
+    for (int i = 0; i <= iters; ++i) cudaEventCreate(&ev[i]);
+    k_read<<<blocks, 256>>>((const uint4 *) d, bytes / 16, o);
+    cudaEventRecord(ev[0]);
+    for (int i = 0; i < iters; ++i) { k_read<<<blocks, 256>>>((const uint4 *) (d + (size_t) (i % copies) * bytes), bytes / 16, o); cudaEventRecord(ev[i + 1]); }
+    cudaEventSynchronize(ev[iters]);
+    for (int i = 0; i < iters; ++i) cudaEventElapsedTime(&per[i], ev[i], ev[i + 1]);
+    for (int i = 0; i <= iters; ++i) cudaEventDestroy(ev[i]);
+    free(ev); cudaFree(d); cudaFree(o);
+    return cudaGetLastError() ? -4 : 0;
+}
