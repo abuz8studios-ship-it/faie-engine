@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "port": 8350,
+ "default_model": "qwen3.8-27b-faie2",
+ "workers": [
+  {
+   "id": "qwen",
+   "port": 8300,
+   "model": "qwen3.8-27b-faie2",
+   "argv": [
+    "C:\\Program Files\\Python311\\python.exe",
+    "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8300",
+    "--ctx",
+    "81920",
+    "--snapshots",
+    "0",
+    "--lanes",
+    "1",
+    "--park-gb",
+    "0",
+    "--journal=",
+    "--alias",
+    "qwen3.8-27b-faie2"
+   ],
+   "cwd": "E:\\ABU\\FAIE2\\serve",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0",
+    "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\faie2.dll"
+   },
+   "context": 81920,
+   "startup_timeout": 600,
+   "_doc": "2026-11-17 Grok Bot (Ahmad approved GPU work): KV cache in VRAM on GPU1 with the stable faie2.dll. Measured single reply 296.7/297.0 tok/s decode vs 186-188 with host-RAM KV; 16.7K-token prompt 273 tok/s vs 20.6, prefill 10.6 s vs 263 s; identical tokens. 81,920 context fits GPU1 (31,226 of 32,607 MiB). The 262K host-KV profile is kept as qwen3.8-27b-faie2-262k. Backup: incoming/backups-20261117/selector.json.before"
+  },
+  {
+   "id": "qwen3.8-27b-faie2-q4v13",
+   "port": 8300,
+   "model": "qwen3.8-27b-faie2-q4v13",
+   "argv": [
+    "C:\\Program Files\\Python311\\python.exe",
+    "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8300",
+    "--ctx",
+    "81920",
+    "--snapshots",
+    "0",
+    "--lanes",
+    "1",
+    "--park-gb",
+    "0",
+    "--journal=",
+    "--alias",
+    "qwen3.8-27b-faie2-q4v13",
+    "--model",
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_S.gguf"
+   ],
+   "cwd": "E:\\ABU\\FAIE2\\serve",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0",
+    "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\q4mix\\faie2_q4mix_v13build.dll"
+   },
+   "context": 81920,
+   "startup_timeout": 600,
+   "_doc": "window-only Q4 profile (same as qwen, Huihui Q4_K_S, q4mix DLL)"
+  },
+  {
+   "id": "qwen3.8-27b-faie2-q4v15",
+   "port": 8300,
+   "model": "qwen3.8-27b-faie2-q4v15",
+   "argv": [
+    "C:\\Program Files\\Python311\\python.exe",
+    "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8300",
+    "--ctx",
+    "81920",
+    "--snapshots",
+    "0",
+    "--lanes",
+    "1",
+    "--park-gb",
+    "0",
+    "--journal=",
+    "--alias",
+    "qwen3.8-27b-faie2-q4v15",
+    "--model",
+    "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_S.gguf"
+   ],
+   "cwd": "E:\\ABU\\FAIE2\\serve",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0",
+    "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\faie2_q4mix.dll"
+   },
+   "context": 81920,
+   "startup_timeout": 600,
+   "_doc": "window-only Q4 profile (same as qwen, Huihui Q4_K_S, q4mix DLL)"
+  }
+ ],
+ "log_dir": "E:\\ABU\\FAIE2\\bench\\window\\selector_logs"
+}

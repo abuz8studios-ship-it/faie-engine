@@ -1,0 +1,201 @@
+{
+ "tag": "win_20261118_080646_qwen3.8-27b-faie2-q4v15",
+ "model": "qwen3.8-27b-faie2-q4v15",
+ "date": "2026-11-18 08:14:11 Eastern Standard Time",
+ "path": "client -> :8319 fn_server (live fn_backends.brains.json) -> :8350 live selector (live selector.json) -> owned worker",
+ "mode": "single reply (1 stream decoding at a time; selector serialises), greedy, max_tokens 512, 8 code prompts, 3 queued client requests",
+ "health_before": {
+  "active_model": "qwen3.8-27b-faie2-q4v13",
+  "state": "ready",
+  "busy": false,
+  "model_pid": 42416
+ },
+ "warmup": {
+  "wall_s": 8.7,
+  "health": {
+   "active_model": "qwen3.8-27b-faie2-q4v15",
+   "state": "ready",
+   "busy": false,
+   "model_pid": 34568
+  }
+ },
+ "runs": [
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 339.8,
+     "e2e_tok_s": 287.7,
+     "prompt_ms": 272.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 1.78,
+     "match_ref": false
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 288.2,
+     "e2e_tok_s": 249.1,
+     "prompt_ms": 278.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.69,
+     "match_ref": false
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 326.0,
+     "e2e_tok_s": 277.4,
+     "prompt_ms": 275.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 3.63,
+     "match_ref": false
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 305.5,
+     "e2e_tok_s": 261.8,
+     "prompt_ms": 279.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.86,
+     "match_ref": false
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 336.6,
+     "e2e_tok_s": 285.1,
+     "prompt_ms": 274.3,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.83,
+     "match_ref": false
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 329.4,
+     "e2e_tok_s": 278.8,
+     "prompt_ms": 281.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.62,
+     "match_ref": false
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 270.4,
+     "e2e_tok_s": 236.1,
+     "prompt_ms": 275.3,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.85,
+     "match_ref": false
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 361.3,
+     "e2e_tok_s": 302.8,
+     "prompt_ms": 273.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.73,
+     "match_ref": false
+    }
+   },
+   "mean_decode_tok_s": 319.7,
+   "mean_e2e_tok_s": 272.3,
+   "all_match": false,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2-q4v15",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 34568
+   }
+  },
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 338.1,
+     "e2e_tok_s": 286.0,
+     "prompt_ms": 275.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 3.85,
+     "match_ref": false
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 288.1,
+     "e2e_tok_s": 249.6,
+     "prompt_ms": 274.3,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 2.06,
+     "match_ref": false
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 324.8,
+     "e2e_tok_s": 276.4,
+     "prompt_ms": 276.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.7,
+     "match_ref": false
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 305.9,
+     "e2e_tok_s": 262.8,
+     "prompt_ms": 274.2,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.61,
+     "match_ref": false
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 336.7,
+     "e2e_tok_s": 285.0,
+     "prompt_ms": 275.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.62,
+     "match_ref": false
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 328.9,
+     "e2e_tok_s": 279.7,
+     "prompt_ms": 273.8,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.62,
+     "match_ref": false
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 269.3,
+     "e2e_tok_s": 235.7,
+     "prompt_ms": 271.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.85,
+     "match_ref": false
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 360.2,
+     "e2e_tok_s": 302.0,
+     "prompt_ms": 273.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.77,
+     "match_ref": false
+    }
+   },
+   "mean_decode_tok_s": 319.0,
+   "mean_e2e_tok_s": 272.1,
+   "all_match": false,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2-q4v15",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 34568
+   }
+  }
+ ],
+ "long": [],
+ "health_end": {
+  "active_model": "qwen3.8-27b-faie2-q4v15",
+  "state": "ready",
+  "busy": false,
+  "model_pid": 34568
+ }
+}

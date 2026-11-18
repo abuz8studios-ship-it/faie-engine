@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "mode": "exclusive-on-demand",
+  "state": "ready",
+  "busy": false,
+  "active_model": "qwen3.8-27b-faie2-q4v15",
+  "model_pid": 34568,
+  "models": [
+    {
+      "id": "qwen3.8-27b-faie2",
+      "context_capacity": 81920,
+      "loaded": false,
+      "availability": "on-demand"
+    },
+    {
+      "id": "qwen3.8-27b-faie2-q4v13",
+      "context_capacity": 81920,
+      "loaded": false,
+      "availability": "on-demand"
+    },
+    {
+      "id": "qwen3.8-27b-faie2-q4v15",
+      "context_capacity": 81920,
+      "loaded": true,
+      "availability": "on-demand"
+    }
+  ],
+  "error": null
+}

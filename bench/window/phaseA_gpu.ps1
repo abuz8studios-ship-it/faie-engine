@@ -4,7 +4,7 @@ $py = 'C:\Program Files\Python311\python.exe'; $h = 'E:\ABU\FAIE2\engine\q4mix\l
 $env:CUDA_VISIBLE_DEVICES = $Gpu; $env:CUDA_DEVICE_ORDER = 'PCI_BUS_ID'; $env:LANES_MODEL = $Model
 function P($m) { "$(Get-Date -Format o) [$Tag] $m" | Out-File -Append "$RunDir\window.log" }
 function Run($argList, $log) {
-  $p = Start-Process $py -ArgumentList $argList -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+  $p = Start-Process $py -ArgumentList $argList -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"; $null = $p.Handle
   if (-not $p.WaitForExit($CapSec * 1000)) { taskkill /PID $p.Id /T /F | Out-Null; return 'TIMEOUT' }; return $p.ExitCode }
 Set-Location $RunDir
 $env:FAIE2_DLL = $Dll; $rc = Run @("`"$h`"", 'ref', "`"$RunDir\${Tag}_ref.json`"") "$RunDir\${Tag}_ref.log"; P "ref rc=$rc"

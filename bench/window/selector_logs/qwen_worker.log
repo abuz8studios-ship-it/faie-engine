@@ -1,0 +1,24 @@
+FAIE2 server ready on http://127.0.0.1:8300  ctx=81920 snapshots=0 load 7.9 s  GPU=GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0  pictures=off
+[08:12:49] "GET /health HTTP/1.1" 200 -
+[08:12:52] "POST /v1/completions HTTP/1.1" 200 -
+[08:12:55] "POST /v1/completions HTTP/1.1" 200 -
+[08:12:55] "GET /v1/models HTTP/1.1" 200 -
+[08:12:57] "POST /v1/completions HTTP/1.1" 200 -
+[08:12:59] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:01] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:01] "GET /v1/models HTTP/1.1" 200 -
+[08:13:03] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:04] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:07] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:07] "GET /v1/models HTTP/1.1" 200 -
+[08:13:08] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:10] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:12] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:13] "GET /v1/models HTTP/1.1" 200 -
+[08:13:14] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:16] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:18] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:19] "GET /v1/models HTTP/1.1" 200 -
+[08:13:20] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:22] "POST /v1/completions HTTP/1.1" 200 -
+[08:13:24] "POST /v1/completions HTTP/1.1" 200 -

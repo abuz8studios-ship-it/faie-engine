@@ -1,0 +1,78 @@
+{
+ "dll": "E:\\ABU\\FAIE2\\engine\\faie2_lanes16_experiment.dll",
+ "model": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Qwen3.8-27B-ABLITERATED-Q6_K.gguf",
+ "lanes": 8,
+ "ctx": 4096,
+ "gpu": "0, 30853 MiB | 1, 23272 MiB",
+ "nmax": 512,
+ "runs": [
+  {
+   "tokens": 3954,
+   "decode_s": 6.518,
+   "agg_tok_s": 606.6,
+   "steps": 196,
+   "gpu_ms_step": 36.73,
+   "wall_ms_step": 33.25,
+   "full_tok_s": 729.9,
+   "full_tokens": 2674,
+   "peak_1s_tokens": 898,
+   "prefill_tok_s": 1740.3,
+   "e2e_tok_s": 481.5,
+   "identical_to_single": true,
+   "first_diff": {
+    "code": null,
+    "math": null,
+    "logic": null,
+    "structured": null,
+    "arabic": null,
+    "debug": null,
+    "science": null,
+    "plan": null
+   },
+   "per_lane_tokens": {
+    "code": 512,
+    "math": 512,
+    "logic": 512,
+    "structured": 370,
+    "arabic": 512,
+    "debug": 512,
+    "science": 512,
+    "plan": 512
+   }
+  },
+  {
+   "tokens": 3954,
+   "decode_s": 6.519,
+   "agg_tok_s": 606.5,
+   "steps": 196,
+   "gpu_ms_step": 36.77,
+   "wall_ms_step": 33.26,
+   "full_tok_s": 729.1,
+   "full_tokens": 2674,
+   "peak_1s_tokens": 898,
+   "prefill_tok_s": 1736.5,
+   "e2e_tok_s": 481.2,
+   "identical_to_single": true,
+   "first_diff": {
+    "code": null,
+    "math": null,
+    "logic": null,
+    "structured": null,
+    "arabic": null,
+    "debug": null,
+    "science": null,
+    "plan": null
+   },
+   "per_lane_tokens": {
+    "code": 512,
+    "math": 512,
+    "logic": 512,
+    "structured": 370,
+    "arabic": 512,
+    "debug": 512,
+    "science": 512,
+    "plan": 512
+   }
+  }
+ ]
+}

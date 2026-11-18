@@ -1,0 +1,95 @@
+{
+ "run_dir": "bench\\window\\runs\\20261118_080646",
+ "q4v15_single": [
+  {
+   "mean_tok_s": 269.4,
+   "pooled_tok_s": 240.4,
+   "tokens": 7270,
+   "mean_tok_per_step": 4.05
+  },
+  {
+   "mean_tok_s": 268.7,
+   "pooled_tok_s": 239.7,
+   "tokens": 7270,
+   "mean_tok_per_step": 4.05
+  }
+ ],
+ "q4v15_run2_identical": true,
+ "q4v15_L8": [
+  "run 1: 8 lanes  3871 tok in 7.74 s = 500.0 tok/s aggregate (all lanes live: 646.2 tok/s over 1661 tok; fastest second 744 tok)  47.72 ms/step gpu, 39.1 wall  prefill 1301.4 tok/s  e2e 386.8  identical=True",
+  "run 2: 8 lanes  3871 tok in 7.75 s = 499.6 tok/s aggregate (all lanes live: 645.6 tok/s over 1661 tok; fastest second 744 tok)  47.79 ms/step gpu, 39.13 wall  prefill 1299.0 tok/s  e2e 386.4  identical=True",
+  "saved E:\\ABU\\FAIE2\\bench\\runs\\lanes_gate_q4mix_L8_20261118_080854.json | GATE PASS"
+ ],
+ "q4v15_L12": [
+  "run 1: 12 lanes  5447 tok in 10.22 s = 533.0 tok/s aggregate (all lanes live: 746.1 tok/s over 412 tok; fastest second 814 tok)  52.29 ms/step gpu, 51.61 wall  prefill 1251.6 tok/s  e2e 400.8  identical=True",
+  "run 2: 12 lanes  5447 tok in 10.20 s = 533.8 tok/s aggregate (all lanes live: 746.1 tok/s over 412 tok; fastest second 814 tok)  52.4 ms/step gpu, 51.54 wall  prefill 1247.3 tok/s  e2e 400.8  identical=True",
+  "saved E:\\ABU\\FAIE2\\bench\\runs\\lanes_gate_q4mix_L12_20261118_080943.json | GATE PASS"
+ ],
+ "q4v15_L16": [
+  "run 1: 16 lanes  7270 tok in 12.47 s = 583.1 tok/s aggregate (all lanes live: 787.4 tok/s over 552 tok; fastest second 918 tok)  74.57 ms/step gpu, 62.96 wall  prefill 1324.3 tok/s  e2e 433.2  identical=True",
+  "run 2: 16 lanes  7270 tok in 12.49 s = 582.2 tok/s aggregate (all lanes live: 786.9 tok/s over 552 tok; fastest second 918 tok)  74.61 ms/step gpu, 63.06 wall  prefill 1321.3 tok/s  e2e 432.4  identical=True",
+  "saved E:\\ABU\\FAIE2\\bench\\runs\\lanes_gate_q4mix_L16_20261118_081043.json | GATE PASS"
+ ],
+ "q6k_single": [
+  {
+   "mean_tok_s": 228.4,
+   "pooled_tok_s": 204.9,
+   "tokens": 7436,
+   "mean_tok_per_step": 3.76
+  },
+  {
+   "mean_tok_s": 228.1,
+   "pooled_tok_s": 204.6,
+   "tokens": 7436,
+   "mean_tok_per_step": 3.76
+  }
+ ],
+ "q6k_run2_identical": true,
+ "q6k_L8": [
+  "run 1: 8 lanes  3954 tok in 6.52 s = 606.6 tok/s aggregate (all lanes live: 729.9 tok/s over 2674 tok; fastest second 898 tok)  36.73 ms/step gpu, 33.25 wall  prefill 1740.3 tok/s  e2e 481.5  identical=True",
+  "run 2: 8 lanes  3954 tok in 6.52 s = 606.5 tok/s aggregate (all lanes live: 729.1 tok/s over 2674 tok; fastest second 898 tok)  36.77 ms/step gpu, 33.26 wall  prefill 1736.5 tok/s  e2e 481.2  identical=True",
+  "saved E:\\ABU\\FAIE2\\bench\\runs\\lanes_gate_q4mix_L8_20261118_080905.json | GATE PASS"
+ ],
+ "q6k_L12": [],
+ "q6k_L16": [
+  "run 1: 16 lanes  7436 tok in 13.29 s = 559.6 tok/s aggregate (all lanes live: 788.2 tok/s over 488 tok; fastest second 929 tok)  80.85 ms/step gpu, 67.8 wall  prefill 1709.3 tok/s  e2e 447.1  identical=True",
+  "run 2: 16 lanes  7436 tok in 13.29 s = 559.7 tok/s aggregate (all lanes live: 788.4 tok/s over 488 tok; fastest second 929 tok)  80.82 ms/step gpu, 67.79 wall  prefill 1707.6 tok/s  e2e 447.1  identical=True",
+  "saved E:\\ABU\\FAIE2\\bench\\runs\\lanes_gate_q4mix_L16_20261118_081237.json | GATE PASS"
+ ],
+ "real_qwen3.8-27b-faie2-q4v13.json": [
+  {
+   "mean_decode_tok_s": 315.2,
+   "mean_e2e_tok_s": 266.2,
+   "all_match": false
+  },
+  {
+   "mean_decode_tok_s": 315.0,
+   "mean_e2e_tok_s": 266.3,
+   "all_match": false
+  }
+ ],
+ "real_qwen3.8-27b-faie2-q4v15.json": [
+  {
+   "mean_decode_tok_s": 319.7,
+   "mean_e2e_tok_s": 272.3,
+   "all_match": false
+  },
+  {
+   "mean_decode_tok_s": 319.0,
+   "mean_e2e_tok_s": 272.1,
+   "all_match": false
+  }
+ ],
+ "real_qwen3.8-27b-faie2.json": [
+  {
+   "mean_decode_tok_s": 295.5,
+   "mean_e2e_tok_s": 263.3,
+   "all_match": true
+  },
+  {
+   "mean_decode_tok_s": 295.7,
+   "mean_e2e_tok_s": 263.8,
+   "all_match": true
+  }
+ ]
+}
