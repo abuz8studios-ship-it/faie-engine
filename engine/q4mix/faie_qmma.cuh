@@ -1,0 +1,268 @@
+// FAIE mixed-GGUF-quant tensor-core GEMM for the faie2 engine (side-by-side Q4_K_S build). 2026-11-17, Grok Bot.
+// Decode (deq8<T>) is the per-format code already gated against gguf-py in faie_quant_gemv.cu (all 11 formats).
+// y[t][row] (+)= sum_k W[row][k] * x16[t][k] for t < nt; W raw GGUF rows (row-major blocks), x16 fp16 [>=8*NG][cols].
+// One CTA = 16 output rows, 4 warps split the 256-value super-blocks (warp w: w, w+4, ...); see k_qmma (v3) for
+// the fragment mapping. m16n8k16 mma per NG 8-token column group. Warp partials are added 0 + p0 + p1 + p2 + p3 in that order. Every
+// column's math is independent of nt and NG, so 1 stream, verify blocks and lanes see bit-identical results.
+#pragma once
+#include <cuda_runtime.h>
+#include <cuda_fp16.h>
+#include <stdint.h>
+
+enum { T_Q8_0 = 8, T_Q3_K = 11, T_Q4_K = 12, T_Q5_K = 13, T_Q6_K = 14, T_IQ2_XS = 17, T_IQ3_XXS = 18,
+       T_IQ4_NL = 20, T_IQ3_S = 21, T_IQ2_S = 22, T_IQ4_XS = 23 };
+
+#include "faie_qtables.h"
+__constant__ int8_t c_kv4[16] = {-127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113};
+__shared__ int8_t g_skv[16];
+
+__device__ __forceinline__ float h2f(const uint8_t * p) { return __half2float(*(const __half *) p); }
+
+__device__ __forceinline__ void scale_min_k4(int j, const uint8_t * q, float & sc, float & m) {
+    if (j < 4) { sc = q[j] & 63; m = q[j + 4] & 63; }
+    else { sc = (q[j + 4] & 0xF) | ((q[j - 4] >> 6) << 4); m = (q[j + 4] >> 4) | ((q[j] >> 6) << 4); }
+}
+
+// Decode values j0..j0+7 (j0 % 8 == 0) of a block. For 32-value formats `b` already points at the right block, j0 < 32.
+template <int T> __device__ __forceinline__ void deq8(const uint8_t * b, int j0, float * v);
+
+template <> __device__ __forceinline__ void deq8<T_Q8_0>(const uint8_t * b, int j0, float * v) {
+    const float d = h2f(b); const int8_t * q = (const int8_t *) (b + 2) + j0;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = d * q[t];
+}
+template <> __device__ __forceinline__ void deq8<T_IQ4_NL>(const uint8_t * b, int j0, float * v) {
+    const float d = h2f(b); const uint8_t * qs = b + 2;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) { const int i = j0 + t; v[t] = d * g_skv[(qs[i & 15] >> (4 * (i >> 4))) & 0xF]; }
+}
+template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qs[128]
+    const float d = h2f(b), dmin = h2f(b + 2);
+    const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31;
+    float sc, m; scale_min_k4(2 * c + hi, b + 4, sc, m);
+    const uint8_t * qs = b + 16 + c * 32 + l0;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = d * sc * ((qs[t] >> (4 * hi)) & 0xF) - dmin * m;
+}
+template <> __device__ __forceinline__ void deq8<T_Q5_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qh[32] qs[128]
+    const float d = h2f(b), dmin = h2f(b + 2);
+    const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31, k = 2 * c + hi;
+    float sc, m; scale_min_k4(k, b + 4, sc, m);
+    const uint8_t * qh = b + 16 + l0, * qs = b + 48 + c * 32 + l0;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = d * sc * (((qs[t] >> (4 * hi)) & 0xF) | (((qh[t] >> k) & 1) << 4)) - dmin * m;
+}
+template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int j0, float * v) {  // ql[128] qh[64] sc[16] d
+    const float d = h2f(b + 208); const int8_t * sc = (const int8_t *) (b + 192);
+    const int h = j0 >> 7, r = j0 & 127, g = r >> 5, l0 = r & 31;
+    const float s = d * sc[8 * h + (l0 >> 4) + 2 * g];
+    const uint8_t * ql = b + 64 * h + l0 + (g & 1) * 32, * qh = b + 128 + 32 * h + l0;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = s * ((int) (((ql[t] >> (4 * (g >> 1))) & 0xF) | (((qh[t] >> (2 * g)) & 3) << 4)) - 32);
+}
+template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int j0, float * v) {  // hmask[32] qs[64] sc[12] d
+    const float d = h2f(b + 108); const uint8_t * hm = b, * qs = b + 32, * s = b + 96;
+    const int j = j0 >> 4;  // 16-value scale group
+    const int sc = (int) (((s[j & 7] >> (4 * (j >> 3))) & 0xF) | (((s[8 + (j & 3)] >> (2 * (j >> 2))) & 3) << 4)) - 32;
+    const int hh = j0 >> 7, sg = (j0 & 127) >> 5, k = j0 >> 5, l0 = j0 & 31;
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) {
+        const int l = l0 + t;
+        const int q = (int) ((qs[hh * 32 + l] >> (2 * sg)) & 3) - ((((hm[l] >> k) & 1) ^ 1) << 2);
+        v[t] = d * sc * q;
+    }
+}
+template <> __device__ __forceinline__ void deq8<T_IQ4_XS>(const uint8_t * b, int j0, float * v) {  // d sh(u16) sl[4] qs[128]
+    const float d = h2f(b); const uint16_t sh = *(const uint16_t *) (b + 2); const uint8_t * sl = b + 4, * qs = b + 8;
+    const int j = j0 >> 5, t0 = j0 & 31;
+    const float dl = d * (float) ((int) (((sl[j >> 1] >> (4 * (j & 1))) & 0xF) | (((sh >> (2 * j)) & 3) << 4)) - 32);
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) { const int u = t0 + t; v[t] = dl * g_skv[(qs[j * 16 + (u & 15)] >> (4 * (u >> 4))) & 0xF]; }
+}
+template <> __device__ __forceinline__ void deq8<T_IQ3_XXS>(const uint8_t * b, int j0, float * v) {  // d qs[64] ss(u32)[8]
+    const float d = h2f(b); const uint8_t * qs = b + 2; const uint8_t * ap = b + 66 + 4 * (j0 >> 5);  // 98-byte blocks: only 2-byte aligned, read bytewise
+    const uint32_t aux = ap[0] | (ap[1] << 8) | (ap[2] << 16) | ((uint32_t) ap[3] << 24);
+    const float db = d * (0.5f + (float) (aux >> 28)) * 0.5f;
+    const int g = (j0 & 31) >> 3; const uint8_t sg = g_ksigns[(aux >> (7 * g)) & 127];
+    const uint8_t * e0 = g_iq3xxs + 4 * qs[j0 >> 2], * e1 = g_iq3xxs + 4 * qs[(j0 >> 2) + 1];
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (t < 4 ? e0[t] : e1[t - 4]) * ((sg >> t) & 1 ? -1.f : 1.f);
+}
+template <> __device__ __forceinline__ void deq8<T_IQ3_S>(const uint8_t * b, int j0, float * v) {  // d qs[64] qh[8] signs[32] sc[4]
+    const float d = h2f(b); const uint8_t * qs = b + 2, * qh = b + 66, * sgn = b + 74, * sc = b + 106;
+    const int j = j0 >> 5; const float db = d * (float) (1 + 2 * ((sc[j >> 1] >> (4 * (j & 1))) & 0xF));
+    const int k0 = j0 >> 2, k1 = k0 + 1;
+    const uint8_t * e0 = g_iq3s + 4 * (qs[k0] | (((qh[k0 >> 3] >> (k0 & 7)) & 1) << 8));
+    const uint8_t * e1 = g_iq3s + 4 * (qs[k1] | (((qh[k1 >> 3] >> (k1 & 7)) & 1) << 8));
+    const uint8_t s8 = sgn[j0 >> 3];
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) (t < 4 ? e0[t] : e1[t - 4]) * ((s8 >> t) & 1 ? -1.f : 1.f);
+}
+template <> __device__ __forceinline__ void deq8<T_IQ2_XS>(const uint8_t * b, int j0, float * v) {  // d qs(u16)[32] sc[8]
+    const float d = h2f(b); const uint16_t q = ((const uint16_t *) (b + 2))[j0 >> 3]; const uint8_t * sc = b + 66;
+    const int j = j0 >> 4; const float db = d * (0.5f + (float) ((sc[j >> 1] >> (4 * (j & 1))) & 0xF)) * 0.25f;
+    const uint8_t * e = g_iq2xs + 8 * (q & 511); const uint8_t sg = g_ksigns[q >> 9];
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) e[t] * ((sg >> t) & 1 ? -1.f : 1.f);
+}
+template <> __device__ __forceinline__ void deq8<T_IQ2_S>(const uint8_t * b, int j0, float * v) {  // d qs[32] signs[32] qh[8] sc[8]
+    const float d = h2f(b); const uint8_t * qs = b + 2, * sgn = b + 34, * qh = b + 66, * sc = b + 74;
+    const int e = j0 >> 3, j = j0 >> 4;
+    const float db = d * (0.5f + (float) ((sc[j >> 1] >> (4 * (j & 1))) & 0xF)) * 0.25f;
+    const uint8_t * g = g_iq2s + 8 * (qs[e] | (((qh[e >> 2] >> (2 * (e & 3))) & 3) << 8)); const uint8_t sg = sgn[e];
+    #pragma unroll
+    for (int t = 0; t < 8; ++t) v[t] = db * (float) g[t] * ((sg >> t) & 1 ? -1.f : 1.f);
+}
+
+template <int T> struct Fmt;
+template <> struct Fmt<T_Q8_0>    { enum { QK = 32,  BB = 34 }; };
+template <> struct Fmt<T_IQ4_NL>  { enum { QK = 32,  BB = 18 }; };
+template <> struct Fmt<T_Q4_K>    { enum { QK = 256, BB = 144 }; };
+template <> struct Fmt<T_Q5_K>    { enum { QK = 256, BB = 176 }; };
+template <> struct Fmt<T_Q6_K>    { enum { QK = 256, BB = 210 }; };
+template <> struct Fmt<T_Q3_K>    { enum { QK = 256, BB = 110 }; };
+template <> struct Fmt<T_IQ4_XS>  { enum { QK = 256, BB = 136 }; };
+template <> struct Fmt<T_IQ3_XXS> { enum { QK = 256, BB = 98 }; };
+template <> struct Fmt<T_IQ3_S>   { enum { QK = 256, BB = 110 }; };
+template <> struct Fmt<T_IQ2_XS>  { enum { QK = 256, BB = 74 }; };
+template <> struct Fmt<T_IQ2_S>   { enum { QK = 256, BB = 82 }; };
+
+__device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const uint32_t b[2]) {
+    asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 {%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, "
+                 "{%0,%1,%2,%3};\n"
+                 : "+f"(d[0]), "+f"(d[1]), "+f"(d[2]), "+f"(d[3])
+                 : "r"(a[0]), "r"(a[1]), "r"(a[2]), "r"(a[3]), "r"(b[0]), "r"(b[1]));
+}
+
+constexpr int QM_NW = 4;            // warps per CTA (split the super-blocks: warp w takes w, w+4, ...)
+
+// v3: no shared staging. K is permuted inside each 32-value window (applied to A and B alike, so the dot product
+// is unchanged): lane (g, q) decodes values 8q..8q+7 of rows g and g+8 with deq8; mma #1 takes 8q..8q+3, mma #2
+// 8q+4..8q+7, and the matching B halves are one 16-byte load of x16[token][8q..8q+7].
+template <int T, int NG>
+__global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
+                                                     const __half * __restrict__ x16, float * __restrict__ y,
+                                                     int nt, int accumulate) {
+    constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
+    constexpr int S = QK == 256 ? BB : 8 * BB;           // bytes per row per 256 values
+    __shared__ __align__(16) float part[QM_NW * NG * 32 * 4];
+    const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, g = lane >> 2, q = lane & 3;
+    if (threadIdx.x < 16) g_skv[threadIdx.x] = c_kv4[threadIdx.x];
+    __syncthreads();
+    const size_t row_bytes = (size_t) (cols / QK) * BB;
+    const uint8_t * R0 = W + ((size_t) blockIdx.x * 16 + g) * row_bytes;
+    const uint8_t * R1 = R0 + 8 * row_bytes;
+    float acc[NG][4];
+#pragma unroll
+    for (int j = 0; j < NG; ++j) acc[j][0] = acc[j][1] = acc[j][2] = acc[j][3] = 0.0f;
+    const int nsb = cols >> 8;
+    for (int sb = warp; sb < nsb; sb += QM_NW) {
+        if (sb + QM_NW < nsb) {                          // L2 prefetch of the next super-block of this warp's 16 rows
+            const uint8_t * np = W + ((size_t) blockIdx.x * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + QM_NW) * S;
+            asm volatile("prefetch.global.L2 [%0];" :: "l"(np + (lane & 1) * 128));
+            if (lane & 1) asm volatile("prefetch.global.L2 [%0];" :: "l"(np + S - 1));
+        }
+        const uint8_t * b0 = R0 + (size_t) sb * S, * b1 = R1 + (size_t) sb * S;
+        const __half * xb = x16 + (size_t) sb * 256 + 8 * q;
+#pragma unroll 4
+        for (int w = 0; w < 8; ++w) {
+            const int j0 = w * 32 + 8 * q;
+            float v0[8], v1[8];
+            if (QK == 256) { deq8<T>(b0, j0, v0); deq8<T>(b1, j0, v1); }
+            else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
+            __half2 h0[4], h1[4];
+#pragma unroll
+            for (int k = 0; k < 4; ++k) { h0[k] = __floats2half2_rn(v0[2 * k], v0[2 * k + 1]); h1[k] = __floats2half2_rn(v1[2 * k], v1[2 * k + 1]); }
+            const uint32_t * u0 = (const uint32_t *) h0, * u1 = (const uint32_t *) h1;
+            const uint32_t aA[4] = {u0[0], u1[0], u0[1], u1[1]}, aB[4] = {u0[2], u1[2], u0[3], u1[3]};
+#pragma unroll
+            for (int j = 0; j < NG; ++j) {
+                const uint4 xv = __ldg((const uint4 *) (xb + (size_t) (j * 8 + g) * cols + w * 32));
+                const uint32_t bA[2] = {xv.x, xv.y}, bB[2] = {xv.z, xv.w};
+                qm_mma(acc[j], aA, bA);
+                qm_mma(acc[j], aB, bB);
+            }
+        }
+    }
+#pragma unroll
+    for (int j = 0; j < NG; ++j)
+#pragma unroll
+        for (int i = 0; i < 4; ++i) part[((warp * NG + j) * 32 + lane) * 4 + i] = acc[j][i];
+    __syncthreads();
+    for (int idx = threadIdx.x; idx < NG * 128; idx += QM_NW * 32) {
+        const int j = idx >> 7, ln = (idx >> 2) & 31, i = idx & 3;
+        float s = 0.0f;
+#pragma unroll
+        for (int w = 0; w < QM_NW; ++w) s += part[((w * NG + j) * 32 + ln) * 4 + i];
+        const int row = blockIdx.x * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
+        if (t < nt) {
+            float * dst = y + (size_t) t * rows + row;
+            *dst = accumulate ? *dst + s : s;
+        }
+    }
+}
+
+// x[t][0..n) = dequantized row ids[t] of a raw GGUF matrix (token embedding).  grid nt, 256 threads
+template <int T>
+__global__ void k_embed_q(const int * __restrict__ ids, const uint8_t * __restrict__ tok, float * __restrict__ x, int n) {
+    constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
+    if (threadIdx.x < 16) g_skv[threadIdx.x] = c_kv4[threadIdx.x];
+    __syncthreads();
+    const uint8_t * row = tok + (size_t) ids[blockIdx.x] * (n / QK) * BB;
+    for (int e8 = threadIdx.x; e8 < n / 8; e8 += blockDim.x) {
+        const int base = e8 * 8;
+        float v[8];
+        deq8<T>(row + (size_t) (base / QK) * BB, base % QK, v);
+#pragma unroll
+        for (int k = 0; k < 8; ++k) x[(size_t) blockIdx.x * n + base + k] = v[k];
+    }
+}
+
+static inline int qm_block_info(int type, int & qk, int & bb) {
+    switch (type) {
+#define QM_F(T) case T: qk = Fmt<T>::QK; bb = Fmt<T>::BB; return 0;
+        QM_F(T_Q8_0) QM_F(T_IQ4_NL) QM_F(T_Q4_K) QM_F(T_Q5_K) QM_F(T_Q6_K) QM_F(T_Q3_K) QM_F(T_IQ4_XS)
+        QM_F(T_IQ3_XXS) QM_F(T_IQ3_S) QM_F(T_IQ2_XS) QM_F(T_IQ2_S)
+#undef QM_F
+        default: return -1;
+    }
+}
+
+template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
+                                         int acc, cudaStream_t s) {
+    const dim3 grid(rows / 16), blk(QM_NW * 32);
+    switch ((nt + 7) / 8) {
+#define QM_G(N) case N: k_qmma<T, N><<<grid, blk, 0, s>>>(W, rows, cols, x16, y, nt, acc); break;
+        QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
+#undef QM_G
+    }
+}
+
+// nt > 64 runs as 64-token launches (same per-column math, so the split does not change any value)
+static inline int qm_gemm(int type, const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
+                          int acc, cudaStream_t s) {
+    if (rows % 16 || cols % 256 || nt < 1) return -1;
+    for (int t0 = 0; t0 < nt; t0 += 64) {
+        const int n = nt - t0 < 64 ? nt - t0 : 64;
+        const __half * xp = x16 + (size_t) t0 * cols;
+        float * yp = y + (size_t) t0 * rows;
+        switch (type) {
+#define QM_L(T) case T: qm_launch_t<T>(W, rows, cols, xp, yp, n, acc, s); break;
+            QM_L(T_Q8_0) QM_L(T_IQ4_NL) QM_L(T_Q4_K) QM_L(T_Q5_K) QM_L(T_Q6_K) QM_L(T_Q3_K) QM_L(T_IQ4_XS)
+            QM_L(T_IQ3_XXS) QM_L(T_IQ3_S) QM_L(T_IQ2_XS) QM_L(T_IQ2_S)
+#undef QM_L
+            default: return -1;
+        }
+    }
+    return 0;
+}
+
+static inline int qm_embed(int type, const int * ids, const uint8_t * tok, float * x, int n, int nt, cudaStream_t s) {
+    switch (type) {
+#define QM_E(T) case T: k_embed_q<T><<<nt, 256, 0, s>>>(ids, tok, x, n); return 0;
+        QM_E(T_Q8_0) QM_E(T_IQ4_NL) QM_E(T_Q4_K) QM_E(T_Q5_K) QM_E(T_Q6_K) QM_E(T_Q3_K) QM_E(T_IQ4_XS)
+        QM_E(T_IQ3_XXS) QM_E(T_IQ3_S) QM_E(T_IQ2_XS) QM_E(T_IQ2_S)
+#undef QM_E
+        default: return -1;
+    }
+}
