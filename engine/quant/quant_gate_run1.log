@@ -1,0 +1,31 @@
+IQ4_XS {"name": "blk.0.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 47.35, "rc": 0, "rel_err": 4.599492883879217e-07, "us": 189.2, "DRAM_GBps": 250.3, "pass": true}
+IQ4_XS {"name": "blk.1.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 47.35, "rc": 0, "rel_err": 3.899837049065353e-07, "us": 273.4, "DRAM_GBps": 173.2, "pass": true}
+IQ4_XS {"name": "blk.2.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 47.35, "rc": 0, "rel_err": 1.7543275475533492e-07, "us": 247.2, "DRAM_GBps": 191.6, "pass": true}
+Q5_K {"name": "blk.53.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 61.28, "rc": 0, "rel_err": 1.809768951796763e-07, "us": 92.0, "DRAM_GBps": 665.9, "pass": true}
+Q5_K {"name": "blk.54.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 61.28, "rc": 0, "rel_err": 2.130219106662268e-07, "us": 117.6, "DRAM_GBps": 520.9, "pass": true}
+Q5_K {"name": "blk.55.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 61.28, "rc": 0, "rel_err": 1.7860981541654987e-07, "us": 84.5, "DRAM_GBps": 724.9, "pass": true}
+Q3_K {"name": "blk.1.ffn_up.weight", "rows": 17408, "cols": 5120, "MB": 38.3, "rc": 0, "rel_err": 1.2673245393587466e-07, "us": 48.7, "DRAM_GBps": 786.7, "pass": true}
+Q3_K {"name": "blk.12.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 38.3, "rc": 0, "rel_err": 1.2630834772637023e-07, "us": 62.5, "DRAM_GBps": 613.1, "pass": true}
+Q3_K {"name": "blk.13.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 38.3, "rc": 0, "rel_err": 2.1594301949193194e-07, "us": 104.1, "DRAM_GBps": 367.9, "pass": true}
+IQ3_S {"name": "blk.1.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 38.3, "rc": 0, "rel_err": 1.5495812034461503e-07, "us": 62.8, "DRAM_GBps": 610.3, "pass": true}
+IQ3_S {"name": "blk.4.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 38.3, "rc": 0, "rel_err": 1.2664708881205344e-07, "us": 83.2, "DRAM_GBps": 460.3, "pass": true}
+IQ3_S {"name": "blk.5.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 38.3, "rc": 0, "rel_err": 1.2124862660559557e-07, "us": 49.2, "DRAM_GBps": 778.1, "pass": true}
+IQ3_XXS {"name": "blk.10.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 34.12, "rc": 0, "rel_err": 1.2590502166658016e-07, "us": 90.7, "DRAM_GBps": 376.1, "pass": true}
+IQ3_XXS {"name": "blk.14.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 34.12, "rc": 0, "rel_err": 1.885169592167575e-07, "us": 70.6, "DRAM_GBps": 482.9, "pass": true}
+IQ3_XXS {"name": "blk.15.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 34.12, "rc": 0, "rel_err": 1.0426726733092789e-07, "us": 67.8, "DRAM_GBps": 503.2, "pass": true}
+Q4_K {"name": "blk.3.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 50.14, "rc": 0, "rel_err": 1.2387539065170167e-07, "us": 40.6, "DRAM_GBps": 1234.0, "pass": true}
+Q4_K {"name": "blk.3.ffn_up.weight", "rows": 17408, "cols": 5120, "MB": 50.14, "rc": 0, "rel_err": 1.1116776347445663e-07, "us": 40.7, "DRAM_GBps": 1232.9, "pass": true}
+Q4_K {"name": "blk.4.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 50.14, "rc": 0, "rel_err": 2.096544815210552e-07, "us": 51.6, "DRAM_GBps": 971.1, "pass": true}
+Q6_K {"name": "blk.22.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 73.11, "rc": 0, "rel_err": 1.537037781476505e-07, "us": 62.7, "DRAM_GBps": 1165.5, "pass": true}
+Q6_K {"name": "blk.25.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 73.11, "rc": 0, "rel_err": 2.3531521098088507e-07, "us": 69.8, "DRAM_GBps": 1048.1, "pass": true}
+Q6_K {"name": "blk.28.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 73.11, "rc": 0, "rel_err": 1.8733118288842395e-07, "us": 70.8, "DRAM_GBps": 1033.2, "pass": true}
+IQ4_NL {"name": "blk.3.ffn_down.weight", "rows": 5120, "cols": 17408, "MB": 50.14, "rc": 0, "rel_err": 1.3444215351365198e-07, "us": 186.3, "DRAM_GBps": 269.2, "pass": true}
+IQ4_NL {"name": "blk.27.ffn_up.weight", "rows": 17408, "cols": 5120, "MB": 50.14, "rc": 0, "rel_err": 1.2769444464162232e-07, "us": 156.1, "DRAM_GBps": 321.2, "pass": true}
+IQ4_NL {"name": "blk.3.attn_q.weight", "rows": 12288, "cols": 5120, "MB": 35.39, "rc": 0, "rel_err": 1.2595218091033916e-07, "us": 137.8, "DRAM_GBps": 256.9, "pass": true}
+Q8_0 {"name": "blk.51.attn_v.weight", "rows": 1024, "cols": 5120, "MB": 5.57, "rc": 0, "rel_err": 1.2614410498107366e-07, "us": 12.8, "DRAM_GBps": 436.1, "pass": true}
+Q8_0 {"name": "blk.64.attn_k.weight", "rows": 1024, "cols": 5120, "MB": 5.57, "rc": 0, "rel_err": 1.3497845553439943e-07, "us": 61.7, "DRAM_GBps": 90.3, "pass": true}
+Q8_0 {"name": "blk.64.attn_v.weight", "rows": 1024, "cols": 5120, "MB": 5.57, "rc": 0, "rel_err": 1.1691005342409067e-07, "us": 18.3, "DRAM_GBps": 305.1, "pass": true}
+IQ2_XS {"name": "blk.0.ffn_gate.weight", "rows": 17408, "cols": 5120, "MB": 25.76, "rc": 0, "rel_err": 9.054323462722211e-08, "us": 55.0, "DRAM_GBps": 468.0, "pass": true}
+IQ2_S {"name": "blk.0.ffn_up.weight", "rows": 17408, "cols": 5120, "MB": 28.55, "rc": 0, "rel_err": 1.5114022570162697e-07, "us": 64.3, "DRAM_GBps": 444.2, "pass": true}
+{'IQ4_XS': True, 'Q5_K': True, 'Q3_K': True, 'IQ3_S': True, 'IQ3_XXS': True, 'Q4_K': True, 'Q6_K': True, 'IQ4_NL': True, 'Q8_0': True, 'IQ2_XS': True, 'IQ2_S': True}
+ALL PASS

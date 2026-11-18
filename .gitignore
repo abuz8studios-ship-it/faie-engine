@@ -74,3 +74,6 @@ tools/brainmap/
 !incoming/backups-20261117/*.before
 !incoming/backups-20261117/*.json.before
 !engine/q4k/*result*.json
+*.exp
+engine/quant/*.v1
+incoming/codex-2026-11-17/isolated_test/tok_cache/
