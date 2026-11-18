@@ -230,7 +230,7 @@ def suite_speed(base, model, cfg, args):
     res["single_decode_tps"] = round(sum(x["decode_tps"] or 0 for x in s) / len(s), 2)
     res["ttft_short_s"] = round(sum(x["ttft_s"] or 0 for x in s) / len(s), 3)
     long_prompt = ("Summarize the following log in one sentence.\n" + "\n".join(
-        f"2026-11-18 03:{i % 60:02d}:{(i * 7) % 60:02d} worker[{i % 9}] step={i} loss={1 / (i + 1):.5f} ok" for i in range(110)))
+        f"2026-11-18 03:{i % 60:02d}:{(i * 7) % 60:02d} worker[{i % 9}] step={i} loss={1 / (i + 1):.5f} ok" for i in range(args.prefill_lines)))
     p = stream_once(base, model, long_prompt, 16)
     res["prefill"] = p
     res["prefill_tps"] = round(p["prompt_tokens"] / p["ttft_s"], 1) if p["prompt_tokens"] and p["ttft_s"] else None
@@ -306,6 +306,8 @@ def elo_table(c, k=16):
 # ------------------------------------------------------------------------------------------------ commands
 def cmd_run(args):
     base = args.base_url; route = guard(base, args.model, args.allow_switch)
+    if args.route:
+        route = f"{args.route} ({route})"
     label = args.label or args.model
     stamp = time.strftime("%Y%m%d_%H%M%S")
     outdir = RUNS / f"{stamp}_{re.sub(r'[^A-Za-z0-9._-]+', '_', label)}"; outdir.mkdir(parents=True, exist_ok=True)
@@ -411,7 +413,8 @@ def main():
     r = sp.add_parser("run"); r.add_argument("--model", required=True); r.add_argument("--base-url", default=DOOR)
     r.add_argument("--suites", default="gsm8k,mmlu_pro,humaneval,mbpp,ifeval,aime,speed"); r.add_argument("--n", type=int)
     r.add_argument("--label"); r.add_argument("--workers", type=int, default=1); r.add_argument("--max-tokens", type=int)
-    r.add_argument("--lanes", default="1,4,8"); r.add_argument("--allow-switch", action="store_true")
+    r.add_argument("--lanes", default="1,4,8"); r.add_argument("--route", help="engine label stored with the row, e.g. 'FAIE dense worker CPU'"); r.add_argument("--allow-switch", action="store_true")
+    r.add_argument("--prefill-lines", type=int, default=50, help="~30 tokens each; 50 = ~1.5k-token prompt (fits a 2k slot), 500 = ~15k")
     e = sp.add_parser("elo"); e.add_argument("--models", required=True); e.add_argument("--judge", required=True)
     e.add_argument("--base-url", default=DOOR); e.add_argument("--judge-url"); e.add_argument("--prompts", type=int, default=12)
     e.add_argument("--max-tokens", type=int, default=400); e.add_argument("--allow-switch", action="store_true")

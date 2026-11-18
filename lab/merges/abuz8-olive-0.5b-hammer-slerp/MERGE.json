@@ -1,0 +1,29 @@
+{
+ "name": "abuz8-olive-0.5b-hammer-slerp",
+ "recipe": "slerp_instruct_hammer_qwen05.yml",
+ "recipe_sha256": "90a75f12fe79611ae1f441e8275707f3a7fc9e6995a672a2de197dabf25751e8",
+ "recipe_text": "# SLERP (proof merge): Qwen2.5-0.5B-Instruct x Hammer2.0-0.5b (MadeAgents function-calling fine-tune of the same\n# Instruct model; license cc-by-nc-4.0, local lab use). Same lineage, so the blend stays coherent. t=0.5 everywhere.\n# Hammer's vocab is 151665 vs 151936: the merged model takes the base (Instruct) tokenizer and embedding size.\nmerge_method: slerp\nbase_model: models/Qwen__Qwen2.5-0.5B-Instruct\nslices:\n  - sources:\n      - model: models/Qwen__Qwen2.5-0.5B-Instruct\n        layer_range: [0, 24]\n      - model: models/MadeAgents__Hammer2.0-0.5b\n        layer_range: [0, 24]\nparameters:\n  t: 0.5\ntokenizer_source: base\ndtype: bfloat16\n",
+ "sources": [
+  {
+   "path": "models/MadeAgents__Hammer2.0-0.5b",
+   "revision": "4d7b6c16eab30fbff0627242224d17b09e2bda19"
+  },
+  {
+   "path": "models/Qwen__Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  }
+ ],
+ "mergekit": "0.1.5",
+ "wall_s": 37.0,
+ "made": "2026-11-18 05:34:52",
+ "device": "cpu",
+ "files": {
+  "chat_template.jinja": 2561,
+  "config.json": 1341,
+  "mergekit_config.yml": 661,
+  "model.safetensors": 987612192,
+  "README.md": 1276,
+  "tokenizer.json": 11421892,
+  "tokenizer_config.json": 723
+ }
+}

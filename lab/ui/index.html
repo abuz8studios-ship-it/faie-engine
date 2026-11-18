@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAIE Lab</title>
+<style>
+:root{--bg:#0f1410;--card:#172019;--line:#2a3a2c;--ink:#e9efe4;--mute:#9fb09a;--olive:#9bbf5a;--gold:#d8b45a;--bad:#e07a5f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:22px}h1 b{color:var(--olive)}header span{color:var(--mute)}
+nav{display:flex;gap:6px;padding:10px 22px;flex-wrap:wrap}nav button{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--olive);color:#10160d;border-color:var(--olive);font-weight:600}
+main{padding:8px 22px 40px;max-width:1200px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.k{color:var(--mute);font-size:13px}.ok{color:var(--olive)}.warn{color:var(--gold)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;cursor:help}
+button.go{background:var(--olive);color:#10160d;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+button.go:disabled{opacity:.5}select,input{background:#0c110d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+label.chk{display:inline-flex;gap:6px;align-items:center;margin:4px 12px 4px 0}pre{white-space:pre-wrap;background:#0b0f0b;border-radius:8px;padding:10px;font-size:12px;max-height:280px;overflow:auto}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mute);margin-right:4px}
+</style></head><body>
+<header><h1><b>FAIE</b> Lab</h1><span>Test your models, mix new ones, and keep score. Every number here was measured on this PC.</span></header>
+<nav id="tabs"><button data-t="board" class="on">Scoreboard</button><button data-t="models">Models</button><button data-t="run">Test a model</button><button data-t="merge">Mix models</button><button data-t="hf">Find on Hugging Face</button><button data-t="jobs">Jobs</button></nav>
+<main>
+<section id="board" class="on">
+ <div class="card"><b>Scoreboard</b> <span class="k">Higher is better. "/50" means 50 questions were asked. The small grey range is how sure we can be with that many questions.</span><div id="boardT">Loading...</div></div>
+ <div class="card"><b>Head-to-head rating (Elo)</b> <span class="k">Two models answer the same request; a judge model picks the better one, asked twice with the answers swapped. Starts at 1000.</span><div id="eloT"></div></div>
+</section>
+<section id="models"><div id="modelsC">Loading...</div></section>
+<section id="run"><div class="card">
+ <p><b>1. Pick a model</b><br><select id="runTarget"></select> <span class="k">Only models that are already running. The Lab never swaps out the brain your agents are using.</span></p>
+ <p><b>2. Pick the tests</b><br><span id="suiteBox"></span></p>
+ <p><b>3. How many questions?</b><br><select id="runN"><option value="10">Quick (10)</option><option value="50" selected>Normal (50)</option><option value="200">Big (200)</option></select></p>
+ <button class="go" id="runGo">Start the test</button> <span id="runMsg" class="k"></span></div>
+ <div class="card"><b>Head-to-head (Elo)</b><br><span class="k">Pick two or more Lab models and one judge.</span><div id="eloPick"></div>
+ Judge: <select id="eloJudge"></select> <button class="go" id="eloGo">Start head-to-head</button> <span id="eloMsg" class="k"></span></div>
+</section>
+<section id="merge"><div class="card"><b>Mix two models into a new one</b><br><span class="k">Both models must have the same design (same family and size). Runs on the processor, no graphics memory used. Then press "Make GGUF" and "Run it" on the Models page, and test it.</span></div><div id="recipesC" class="grid"></div></section>
+<section id="hf"><div class="card"><b>Search Hugging Face</b> <span class="k">Free. Downloads go to lab\models.</span><br>
+ <input id="hfQ" placeholder="e.g. qwen2.5 0.5b instruct" size="40"> <button class="go" id="hfGo">Search</button><div id="hfR"></div></div></section>
+<section id="jobs"><div id="jobsC">No jobs yet.</div></section>
+</main>
+<script>
+const TOKEN="__LAB_TOKEN__";
+const NAMES={gsm8k:["Math word problems","GSM8K"],mmlu_pro:["Hard general knowledge","MMLU-Pro"],humaneval:["Write code (functions)","HumanEval"],mbpp:["Write code (small tasks)","MBPP"],ifeval:["Follow instructions exactly","IFEval"],aime:["Competition math","AIME"],speed:["Speed","tokens per second"]};
+const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json","X-Lab-Token":TOKEN},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button,section").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on");load(b.dataset.t)});
+async function board(){const d=await api("/api/lab/board");const cols=["gsm8k","mmlu_pro","humaneval","mbpp","ifeval","aime"];
+ let h="<table><tr><th>Model</th>"+cols.map(c=>`<th title="${NAMES[c][1]}">${NAMES[c][0]}</th>`).join("")+"<th title='one reply, tokens per second'>Speed</th><th>Elo</th></tr>";
+ for(const r of d.board){h+=`<tr><td>${esc(r.label)}<br><span class="k">${esc(r.route||"")}</span></td>`+cols.map(c=>r[c]?`<td><b>${(r[c].score*100).toFixed(0)}%</b><span class="k">/${r[c].n}</span><br><span class="k">${(r[c].ci[0]*100).toFixed(0)}-${(r[c].ci[1]*100).toFixed(0)}</span></td>`:"<td class='k'>-</td>").join("")+`<td>${r.speed?r.speed.single_decode_tps:"-"}</td><td>${r.elo?r.elo.rating:"-"}</td></tr>`}
+ $("#boardT").innerHTML=h+"</table><p class='k'>Updated "+esc(d.generated)+". Click a test name for what it is: "+Object.entries(d.suites).map(([k,v])=>`<span class='pill' title="${esc(v)}">${esc(NAMES[k][1])}</span>`).join("")+"</p>";
+ $("#eloT").innerHTML=d.elo.length?"<table><tr><th>Model</th><th>Rating</th><th>Games</th></tr>"+d.elo.map(e=>`<tr><td>${esc(e.label)}</td><td>${e.rating}</td><td>${e.games}</td></tr>`).join("")+"</table>":"<span class='k'>No head-to-heads yet.</span>"}
+let M=null;async function models(){M=await api("/api/lab/models");let h="<div class='card'><b>Brains behind the front door (:8310)</b><br>";
+ h+=M.door.error?`<span class="bad">${esc(M.door.error)}</span>`:M.door.models.map(m=>`<span class="pill" style="${m.loaded?'color:#9bbf5a;border-color:#9bbf5a':''}">${esc(m.id)}${m.loaded?" - running":""}</span>`).join(" ");
+ h+="</div><div class='card'><b>Lab test servers (processor only)</b><br>"+(Object.entries(M.endpoints).map(([k,e])=>`<span class="pill">${e.live?"<span class=ok>&#9679;</span>":"<span class=bad>&#9679;</span>"} ${esc(k)} (${esc(e.engine)})</span>`).join(" ")||"<span class=k>none</span>")+"</div><div class='grid'>";
+ for(const m of M.local){h+=`<div class="card"><b>${esc(m.name)}</b><br><span class="k">${m.kind==="merge"?"made here: "+esc(m.merge?.recipe||""):"downloaded"}</span><br><span class="k">GGUF: ${esc(m.gguf.join(", ")||"not yet")}</span><br>
+ ${m.gguf.length?"":`<button class="go" onclick="act('/api/lab/gguf',{name:'${esc(m.name)}'})">Make GGUF</button>`} ${m.gguf.length?`<button class="go" onclick="serve('${esc(m.name)}')">Run it</button>`:""}</div>`}
+ $("#modelsC").innerHTML=h+"</div>";return M}
+async function serve(name){const used=Object.values(M?.endpoints||{}).map(e=>+e.base_url.split(":")[2].split("/")[0]);let p=8390;while(used.includes(p)&&p<8399)p++;await act("/api/lab/serve",{name,port:p})}
+async function act(p,b){try{const j=await api(p,b);alert("Started. Follow it on the Jobs page.");return j}catch(e){alert(e.message)}}
+async function runPage(){const m=M||await models();const opts=[...m.door.models.filter(x=>x.loaded).map(x=>[x.id,x.id+" (front door)"]),...Object.entries(m.endpoints).filter(([k,e])=>e.live).map(([k])=>[k,k+" (Lab, processor)"])];
+ $("#runTarget").innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("");
+ $("#suiteBox").innerHTML=Object.entries(NAMES).map(([k,v])=>`<label class="chk"><input type="checkbox" value="${k}" ${k==="gsm8k"||k==="speed"?"checked":""}>${v[0]} <span class="k">(${v[1]})</span></label>`).join("");
+ const labs=Object.entries(m.endpoints).filter(([k,e])=>e.live).map(([k])=>k);$("#eloPick").innerHTML=labs.map(k=>`<label class="chk"><input type="checkbox" value="${esc(k)}">${esc(k)}</label>`).join("")||"<span class=k>Start two Lab servers first.</span>";$("#eloJudge").innerHTML=labs.map(k=>`<option>${esc(k)}</option>`).join("")}
+$("#runGo").onclick=async()=>{const suites=[...document.querySelectorAll("#suiteBox input:checked")].map(x=>x.value);try{const j=await api("/api/lab/run",{target:$("#runTarget").value,suites,n:+$("#runN").value});$("#runMsg").textContent="Started job "+j.job+". See Jobs."}catch(e){$("#runMsg").textContent=e.message}};
+$("#eloGo").onclick=async()=>{const ms=[...document.querySelectorAll("#eloPick input:checked")].map(x=>x.value);try{const j=await api("/api/lab/elo",{models:ms,judge:$("#eloJudge").value});$("#eloMsg").textContent="Started job "+j.job}catch(e){$("#eloMsg").textContent=e.message}};
+async function recipes(){const r=await api("/api/lab/recipes");const plain={slerp:"Blend: a smooth 50/50-style mix of two models.",ties:"Keep the best changes: keeps each model's biggest improvements over the shared base.",dare_ties:"Thin and keep: drops most small changes at random, keeps the important ones.",passthrough:"Stack (Frankenmerge): puts layers of one model on top of another to make a deeper model."};
+ $("#recipesC").innerHTML=r.map(x=>`<div class="card"><b>${esc(x.name)}</b> <span class="pill">${esc(x.method)}</span><br>${esc(plain[x.method]||"")}<br><span class="k">${esc(x.about)}</span><br><br>New name: <input id="nm_${esc(x.name)}" value="${esc(x.name)}-${Date.now()%10000}" size="22"> <button class="go" onclick="act('/api/lab/merge',{recipe:'${esc(x.name)}',name:document.getElementById('nm_${esc(x.name)}').value})">Make this mix</button><details><summary class="k">Recipe</summary><pre>${esc(x.text)}</pre></details></div>`).join("")}
+$("#hfGo").onclick=async()=>{$("#hfR").textContent="Searching...";try{const r=await api("/api/lab/hf/search?q="+encodeURIComponent($("#hfQ").value));$("#hfR").innerHTML="<table><tr><th>Model</th><th>Downloads</th><th>Likes</th><th></th></tr>"+r.map(m=>`<tr><td><a style="color:#9bbf5a" target="_blank" href="https://huggingface.co/${esc(m.id)}">${esc(m.id)}</a> <span class=k>${esc(m.task||"")}</span></td><td>${m.downloads??""}</td><td>${m.likes??""}</td><td><button class="go" onclick="act('/api/lab/hf/download',{repo:'${esc(m.id)}'})">Download</button></td></tr>`).join("")+"</table>"}catch(e){$("#hfR").textContent=e.message}};
+async function jobs(){const js=await api("/api/lab/jobs");if(!js.length){$("#jobsC").innerHTML="<div class=card>No jobs started from this page yet. Command-line runs still show up on the Scoreboard.</div>";return}
+ const full=await Promise.all(js.slice(0,8).map(j=>api("/api/lab/jobs/"+j.id)));$("#jobsC").innerHTML=full.map(j=>`<div class="card"><b>${esc(j.label)}</b> <span class="${j.state==="running"?"warn":j.state==="done"?"ok":"bad"}">${esc(j.state)}</span> <span class=k>started ${esc(j.started)}</span><pre>${esc(j.tail)}</pre></div>`).join("")}
+function load(t){({board,models,run:runPage,merge:recipes,hf:()=>{},jobs})[t]().catch(e=>console.error(e))}
+board();setInterval(()=>{const t=document.querySelector("#tabs .on").dataset.t;if(t==="board"||t==="jobs")load(t)},10000);
+</script></body></html>

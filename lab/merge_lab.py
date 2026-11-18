@@ -106,7 +106,7 @@ def cmd_serve(a):
     d = HERE / "merges" / a.name if (HERE / "merges" / a.name).exists() else HERE / "models" / a.name
     gg = sorted(d.glob("*.gguf"))
     log = open(HERE / "logs" / f"serve_{a.name}_{a.port}.log", "ab")
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "", "OMP_NUM_THREADS": str(a.threads), "MKL_NUM_THREADS": str(a.threads)}
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": "-1", "OMP_NUM_THREADS": str(a.threads), "MKL_NUM_THREADS": str(a.threads)}
     if a.engine == "faie":
         src = str(gg[0]) if (a.gguf and gg) else str(d)
         cmd = [SYS_PY, str(FAIE_SERVE / "faie_dense_worker.py"), "--directory", src, "--alias", a.name, "--port", str(a.port), "--device", "cpu"]
@@ -123,7 +123,7 @@ def cmd_serve(a):
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT,
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0))
     eps = HERE / "endpoints.json"; cur = json.loads(eps.read_text()) if eps.exists() else {}
-    cur[a.name] = dict(base_url=f"http://127.0.0.1:{a.port}/v1", model=a.name, engine=a.engine, pid=p.pid, started=time.strftime("%Y-%m-%d %H:%M:%S"))
+    cur[f"{a.name}@{a.port}"] = dict(base_url=f"http://127.0.0.1:{a.port}/v1", model=a.name, engine=a.engine, pid=p.pid, started=time.strftime("%Y-%m-%d %H:%M:%S"))
     eps.write_text(json.dumps(cur, indent=1))
     print(f"pid {p.pid}  http://127.0.0.1:{a.port}/v1  model={a.name}  (registered in lab\\endpoints.json)")
 
