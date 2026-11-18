@@ -1,0 +1,73 @@
+{
+ "date": "2026-11-17 21:55:11",
+ "file": "E:/ABU/MODELS/llm/qwen3.8-27b-abliterated/Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_S.gguf",
+ "tensors": [
+  {
+   "name": "blk.3.ffn_gate.weight",
+   "rows": 17408,
+   "cols": 5120,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 1.9184602626697758e-07,
+   "us": 43.7,
+   "GBps": 1148.2,
+   "pass": true
+  },
+  {
+   "name": "blk.3.ffn_up.weight",
+   "rows": 17408,
+   "cols": 5120,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 2.1023502335396097e-07,
+   "us": 49.1,
+   "GBps": 1020.8,
+   "pass": true
+  },
+  {
+   "name": "blk.4.ffn_down.weight",
+   "rows": 5120,
+   "cols": 17408,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 2.3376543552501092e-07,
+   "us": 49.7,
+   "GBps": 1008.1,
+   "pass": true
+  },
+  {
+   "name": "blk.4.ffn_up.weight",
+   "rows": 17408,
+   "cols": 5120,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 1.7060313361729153e-07,
+   "us": 52.1,
+   "GBps": 962.8,
+   "pass": true
+  },
+  {
+   "name": "blk.5.ffn_down.weight",
+   "rows": 5120,
+   "cols": 17408,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 3.1882155535853684e-07,
+   "us": 50.3,
+   "GBps": 996.3,
+   "pass": true
+  },
+  {
+   "name": "blk.6.ffn_down.weight",
+   "rows": 5120,
+   "cols": 17408,
+   "bytes": 50135040,
+   "rc": 0,
+   "rel_err": 2.3845818477033656e-07,
+   "us": 52.2,
+   "GBps": 960.6,
+   "pass": true
+  }
+ ],
+ "all_pass": true
+}
