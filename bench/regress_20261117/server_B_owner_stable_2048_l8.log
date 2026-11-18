@@ -1,0 +1,18 @@
+FAIE2 server ready on http://127.0.0.1:8391  ctx=2048 snapshots=0 load 7.6 s  GPU=GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0  pictures=off
+[21:09:50] "GET /health HTTP/1.1" 200 -
+[21:09:53] "POST /completion HTTP/1.1" 200 -
+[21:09:55] "POST /completion HTTP/1.1" 200 -
+[21:09:58] "POST /completion HTTP/1.1" 200 -
+[21:10:01] "POST /completion HTTP/1.1" 200 -
+[21:10:03] "POST /completion HTTP/1.1" 200 -
+[21:10:06] "POST /completion HTTP/1.1" 200 -
+[21:10:09] "POST /completion HTTP/1.1" 200 -
+[21:10:11] "POST /completion HTTP/1.1" 200 -
+[21:10:14] "POST /completion HTTP/1.1" 200 -
+[21:10:16] "POST /completion HTTP/1.1" 200 -
+[21:10:19] "POST /completion HTTP/1.1" 200 -
+[21:10:22] "POST /completion HTTP/1.1" 200 -
+[21:10:24] "POST /completion HTTP/1.1" 200 -
+[21:10:27] "POST /completion HTTP/1.1" 200 -
+[21:10:30] "POST /completion HTTP/1.1" 200 -
+[21:10:32] "POST /completion HTTP/1.1" 200 -

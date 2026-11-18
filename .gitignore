@@ -66,3 +66,5 @@ engine/core/build/
 **/*credential*
 
 tools/brainmap/
+!bench/regress_20261117/*.json
+!bench/regress_20261117/*.log

@@ -1,0 +1,2 @@
+20:52:29 before: {"active_model": "deepseek-v4.1-flash", "busy": true, "state": "ready"} 0, 24367 MiB, 34 % | 1, 22934 MiB, 37 %
+20:52:29 holder sent; waiting for selector to switch to qwen3-1.7b-base

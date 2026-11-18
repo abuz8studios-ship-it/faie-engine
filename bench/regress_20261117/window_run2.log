@@ -1,0 +1,84 @@
+21:01:16 before: {"active_model": "deepseek-v4.1-flash", "busy": true, "state": "ready"} 0, 24363 MiB, 66 % | 1, 22932 MiB, 100 %
+21:01:16 holder sent; waiting for selector to switch to qwen3-1.7b-base
+21:06:40 window open 0, 5853 MiB, 0 % | 1, 61 MiB, 0 %
+21:07:13 bench run 1 rc=0 (33s)
+ref js_terrain     512 tok   293.8 tok/s  5.45 tok/step
+ref js_daycycle    512 tok   290.7 tok/s  5.39 tok/step
+ref js_player      512 tok   265.5 tok/s  4.92 tok/step
+ref js_trees       512 tok   293.9 tok/s  5.45 tok/step
+ref py_lru         512 tok   306.8 tok/s  5.69 tok/step
+ref py_csv         512 tok   310.3 tok/s  5.75 tok/step
+ref ts_queue       512 tok   262.9 tok/s  4.88 tok/step
+ref c_ring         512 tok   340.6 tok/s  6.32 tok/step
+mean single-stream tok/s: 295.6
+
+21:07:55 bench run 2 rc=0 (41s)
+ref js_terrain     512 tok   288.2 tok/s  5.45 tok/step
+ref js_daycycle    512 tok   285.9 tok/s  5.39 tok/step
+ref js_player      512 tok   261.0 tok/s  4.92 tok/step
+ref js_trees       512 tok   286.6 tok/s  5.45 tok/step
+ref py_lru         512 tok   300.3 tok/s  5.69 tok/step
+ref py_csv         512 tok   304.4 tok/s  5.75 tok/step
+ref ts_queue       512 tok   257.1 tok/s  4.88 tok/step
+ref c_ring         512 tok   332.2 tok/s  6.32 tok/step
+mean single-stream tok/s: 289.5
+
+21:07:55 phase A_selector_hostkv_262k_l1 loading 0, 6837 MiB, 21 % | 1, 61 MiB, 0 %
+21:08:41  A_selector_hostkv_262k_l1 run 1
+21:08:45   js_terrain n=512 decode=182.6 e2e=148.7 match=True
+21:08:48   js_daycycle n=512 decode=184.7 e2e=163.0 match=True
+21:08:51   js_player  n=512 decode=167.2 e2e=149.9 match=True
+21:08:55   js_trees   n=512 decode=184.1 e2e=161.6 match=True
+21:08:58   py_lru     n=512 decode=193.3 e2e=170.3 match=True
+21:09:01   py_csv     n=512 decode=196.4 e2e=171.6 match=True
+21:09:04   ts_queue   n=512 decode=165.1 e2e=147.7 match=True
+21:09:07   c_ring     n=512 decode=217.9 e2e=189.5 match=True
+21:09:07  A_selector_hostkv_262k_l1 run 2
+21:09:10   js_terrain n=512 decode=185.0 e2e=163.7 match=True
+21:09:13   js_daycycle n=512 decode=186.4 e2e=164.9 match=True
+21:09:16   js_player  n=512 decode=168.8 e2e=151.1 match=True
+21:09:19   js_trees   n=512 decode=185.9 e2e=165.4 match=True
+21:09:22   py_lru     n=512 decode=194.3 e2e=171.3 match=True
+21:09:25   py_csv     n=512 decode=198.2 e2e=174.3 match=True
+21:09:29   ts_queue   n=512 decode=165.2 e2e=148.2 match=True
+21:09:32   c_ring     n=512 decode=215.8 e2e=187.3 match=True
+21:09:40 phase B_owner_stable_2048_l8 loading 0, 9593 MiB, 71 % | 1, 61 MiB, 0 %
+21:09:50  B_owner_stable_2048_l8 run 1
+21:09:53   js_terrain n=512 decode=292.7 e2e=193.3 match=True
+21:09:55   js_daycycle n=512 decode=288.5 e2e=192.2 match=True
+21:09:58   js_player  n=512 decode=261.5 e2e=178.5 match=True
+21:10:01   js_trees   n=512 decode=289.9 e2e=193.4 match=True
+21:10:03   py_lru     n=512 decode=303.8 e2e=199.3 match=True
+21:10:06   py_csv     n=512 decode=308.0 e2e=200.3 match=True
+21:10:09   ts_queue   n=512 decode=263.2 e2e=181.7 match=True
+21:10:11   c_ring     n=512 decode=342.3 e2e=216.4 match=True
+21:10:11  B_owner_stable_2048_l8 run 2
+21:10:14   js_terrain n=512 decode=294.6 e2e=195.9 match=True
+21:10:16   js_daycycle n=512 decode=288.6 e2e=193.8 match=True
+21:10:19   js_player  n=512 decode=264.4 e2e=180.8 match=True
+21:10:22   js_trees   n=512 decode=294.7 e2e=194.7 match=True
+21:10:24   py_lru     n=512 decode=308.0 e2e=201.7 match=True
+21:10:27   py_csv     n=512 decode=311.2 e2e=201.7 match=True
+21:10:30   ts_queue   n=512 decode=263.2 e2e=182.5 match=True
+21:10:32   c_ring     n=512 decode=339.9 e2e=213.3 match=True
+21:10:42 phase C_stable_4096_l1 loading 0, 11345 MiB, 73 % | 1, 61 MiB, 0 %
+21:11:00  C_stable_4096_l1 run 1
+21:11:02   js_terrain n=512 decode=292.3 e2e=240.6 match=True
+21:11:04   js_daycycle n=512 decode=290.6 e2e=259.2 match=True
+21:11:06   js_player  n=512 decode=265.6 e2e=236.9 match=True
+21:11:08   js_trees   n=512 decode=293.7 e2e=258.7 match=True
+21:11:10   py_lru     n=512 decode=304.0 e2e=267.1 match=True
+21:11:12   py_csv     n=512 decode=307.4 e2e=271.4 match=True
+21:11:14   ts_queue   n=512 decode=262.4 e2e=235.2 match=True
+21:11:16   c_ring     n=512 decode=340.2 e2e=295.0 match=True
+21:11:16  C_stable_4096_l1 run 2
+21:11:18   js_terrain n=512 decode=292.4 e2e=259.1 match=True
+21:11:20   js_daycycle n=512 decode=290.0 e2e=256.5 match=True
+21:11:22   js_player  n=512 decode=265.2 e2e=237.0 match=True
+21:11:24   js_trees   n=512 decode=293.7 e2e=260.5 match=True
+21:11:26   py_lru     n=512 decode=306.7 e2e=269.4 match=True
+21:11:28   py_csv     n=512 decode=310.2 e2e=272.2 match=True
+21:11:30   ts_queue   n=512 decode=263.0 e2e=235.5 match=True
+21:11:31   c_ring     n=512 decode=341.0 e2e=299.1 match=True
+21:11:38 holder released: stopped our 1.7B worker pid 8544
+21:11:38 done; window 298 s

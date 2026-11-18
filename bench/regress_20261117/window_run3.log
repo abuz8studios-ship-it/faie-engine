@@ -1,0 +1,28 @@
+21:15:21 before: {"active_model": "deepseek-v4.1-flash", "busy": true, "state": "ready"} 0, 24363 MiB, 38 % | 1, 22936 MiB, 52 %
+21:15:21 holder sent; waiting for selector to switch to qwen3-1.7b-base
+21:22:28 window open 0, 5955 MiB, 35 % | 1, 61 MiB, 0 %
+21:22:28 phase A2_hostkv_both_262k loading 0, 5955 MiB, 35 % | 1, 61 MiB, 0 %
+21:22:55  A2_hostkv_both_262k run 1
+21:22:58   js_terrain n=512 decode=184.9 e2e=160.8 match=True
+21:23:02   js_daycycle n=512 decode=186.4 e2e=164.7 match=True
+21:23:05   js_player  n=512 decode=168.9 e2e=150.9 match=True
+21:23:08   js_trees   n=512 decode=186.2 e2e=164.6 match=True
+21:23:11   py_lru     n=512 decode=194.9 e2e=171.5 match=True
+21:23:14   py_csv     n=512 decode=198.6 e2e=174.3 match=True
+21:23:17   ts_queue   n=512 decode=166.5 e2e=149.4 match=True
+21:23:20   c_ring     n=512 decode=212.4 e2e=184.1 match=True
+21:27:56   LONG prompt=16710 n=256 decode=20.6 prefill_ms=263374.9
+21:27:56  A2_hostkv_both_262k run 2
+21:27:59   js_terrain n=512 decode=185.4 e2e=164.0 match=True
+21:28:02   js_daycycle n=512 decode=186.4 e2e=165.6 match=True
+21:28:06   js_player  n=512 decode=168.9 e2e=151.6 match=True
+21:28:09   js_trees   n=512 decode=184.8 e2e=163.5 match=True
+21:28:12   py_lru     n=512 decode=194.4 e2e=171.5 match=True
+21:28:15   py_csv     n=512 decode=198.4 e2e=174.5 match=True
+21:28:18   ts_queue   n=512 decode=166.3 e2e=149.5 match=True
+21:28:21   c_ring     n=512 decode=217.4 e2e=189.3 match=True
+21:32:56   LONG prompt=16710 n=256 decode=20.6 prefill_ms=263311.4
+21:33:04 skip D1_hostkv_target_vramdraft_262k: budget
+21:33:04 skip D2_stable_vram_65536: budget
+21:33:05 holder released: stopped our 1.7B worker pid 13212
+21:33:05 done; window 637 s
