@@ -19,6 +19,23 @@ __shared__ int8_t g_skv[16];
 
 __device__ __forceinline__ float h2f(const uint8_t * p) { return __half2float(*(const __half *) p); }
 
+// v8: exact int->float without I2F (quarter-rate on sm_120). 0x4B000000 | u is the float 2^23 + u for u < 2^23, so
+// subtracting 2^23 (+ a bias) gives exactly (float) u; the decode products/FMAs are unchanged, so values are bit-identical.
+__device__ __forceinline__ float qm_b2f(uint32_t word, int t) {   // (float) byte t of word
+    return __int_as_float(__byte_perm(word, 0x4B000000u, 0x7440 | t)) - 8388608.0f;
+}
+__device__ __forceinline__ float qm_u2f(uint32_t u, float bias) { return __int_as_float(0x4B000000u | u) - bias; }
+// IQ4 non-linear table biased by +128 (kv + 128, all in 1..241) as 4 words, looked up 4 nibbles at a time with PRMT
+__device__ __forceinline__ uint32_t qm_kv4_lut(uint32_t nib) {   // nib: 4 bytes, each a 4-bit index; returns kv+128 bytes
+    const uint32_t x = nib | (nib >> 12);                         // index nibbles in order b0, b2, b1, b3 (bits 0..15)
+    const uint32_t lo = __byte_perm(0x3F2D1801u, 0x766A5D4Fu, x & 0x7777), hi = __byte_perm(0xA6998D81u, 0xF1D9C5B5u, x & 0x7777);
+    const uint32_t r = __byte_perm(lo, hi, 0x3210 | ((x & 0x8888) >> 1));   // bytes: kv[b0], kv[b2], kv[b1], kv[b3]
+    return __byte_perm(r, 0, 0x3120);                             // back to b0, b1, b2, b3
+}
+__device__ __forceinline__ float qm_kvf(uint32_t r, int t) {      // (float) kv of byte t of a qm_kv4_lut result
+    return __int_as_float(__byte_perm(r, 0x4B000000u, 0x7440 | t)) - 8388736.0f;
+}
+
 __device__ __forceinline__ void scale_min_k4(int j, const uint8_t * q, float & sc, float & m) {
     if (j < 4) { sc = q[j] & 63; m = q[j + 4] & 63; }
     else { sc = (q[j + 4] & 0xF) | ((q[j - 4] >> 6) << 4); m = (q[j + 4] >> 4) | ((q[j] >> 6) << 4); }
@@ -35,7 +52,13 @@ template <> __device__ __forceinline__ void deq8<T_Q8_0>(const uint8_t * b, int 
 template <> __device__ __forceinline__ void deq8<T_IQ4_NL>(const uint8_t * b, int j0, float * v) {
     const float d = h2f(b); const uint8_t * qs = b + 2;
     #pragma unroll
-    for (int t = 0; t < 8; ++t) { const int i = j0 + t; v[t] = d * g_skv[(qs[i & 15] >> (4 * (i >> 4))) & 0xF]; }
+    for (int h = 0; h < 2; ++h) {
+        const int i = j0 + 4 * h, sft = 4 * (i >> 4); const uint8_t * p = qs + (i & 15);
+        const uint32_t w4 = (uint32_t) p[0] | ((uint32_t) p[1] << 8) | ((uint32_t) p[2] << 16) | ((uint32_t) p[3] << 24);
+        const uint32_t r = qm_kv4_lut((w4 >> sft) & 0x0F0F0F0Fu);
+#pragma unroll
+        for (int t = 0; t < 4; ++t) v[4 * h + t] = d * qm_kvf(r, t);
+    }
 }
 template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qs[128]
     const float d = h2f(b), dmin = h2f(b + 2);
@@ -65,7 +88,7 @@ template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int 
     const float s = d * sc[8 * h + (l0 >> 4) + 2 * g];
     const uint8_t * ql = b + 64 * h + l0 + (g & 1) * 32, * qh = b + 128 + 32 * h + l0;
     #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = s * ((int) (((ql[t] >> (4 * (g >> 1))) & 0xF) | (((qh[t] >> (2 * g)) & 3) << 4)) - 32);
+    for (int t = 0; t < 8; ++t) v[t] = s * qm_u2f(((ql[t] >> (4 * (g >> 1))) & 0xF) | (((qh[t] >> (2 * g)) & 3) << 4), 8388640.0f);
 }
 template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int j0, float * v) {  // hmask[32] qs[64] sc[12] d
     const float d = h2f(b + 108); const uint8_t * hm = b, * qs = b + 32, * s = b + 96;
@@ -175,7 +198,7 @@ template <> __device__ __forceinline__ void deqw<T_Q4_K>(const uint8_t * b, cons
     const float ds = d * sc, dm = dmin * m;
     const uint32_t lo = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, hi4 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
 #pragma unroll
-    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((lo >> (8 * t)) & 0xF) - dm; v[t + 4] = ds * (float) ((hi4 >> (8 * t)) & 0xF) - dm; }
+    for (int t = 0; t < 4; ++t) { v[t] = ds * qm_b2f(lo, t) - dm; v[t + 4] = ds * qm_b2f(hi4, t) - dm; }
 }
 template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, const QHdr<T_Q5_K> & H, int w, int q, float * v) {
     const float d = qm_h2f(H.h.x & 0xFFFF), dmin = qm_h2f(H.h.x >> 16);
@@ -186,7 +209,7 @@ template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, cons
     const uint32_t q0 = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, q1 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
     const uint32_t a0 = q0 | (((H.qh.x >> k) & 0x01010101u) << 4), a1 = q1 | (((H.qh.y >> k) & 0x01010101u) << 4);
 #pragma unroll
-    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((a0 >> (8 * t)) & 0x1F) - dm; v[t + 4] = ds * (float) ((a1 >> (8 * t)) & 0x1F) - dm; }
+    for (int t = 0; t < 4; ++t) { v[t] = ds * qm_b2f(a0, t) - dm; v[t + 4] = ds * qm_b2f(a1, t) - dm; }
 }
 template <> __device__ __forceinline__ void deqw<T_IQ4_XS>(const uint8_t * b, const QHdr<T_IQ4_XS> & H, int w, int q, float * v) {
     const float d = qm_h2f(H.h.x & 0xFFFF);
@@ -196,7 +219,9 @@ template <> __device__ __forceinline__ void deqw<T_IQ4_XS>(const uint8_t * b, co
     const uint2 u = *(const uint2 *) (b + 8 + w * 16 + (t0 & 15));
     const int sft = 4 * (t0 >> 4);
 #pragma unroll
-    for (int t = 0; t < 4; ++t) { v[t] = dl * g_skv[(u.x >> (8 * t + sft)) & 0xF]; v[t + 4] = dl * g_skv[(u.y >> (8 * t + sft)) & 0xF]; }
+    const uint32_t r0 = qm_kv4_lut((u.x >> sft) & 0x0F0F0F0Fu), r1 = qm_kv4_lut((u.y >> sft) & 0x0F0F0F0Fu);
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = dl * qm_kvf(r0, t); v[t + 4] = dl * qm_kvf(r1, t); }
 }
 
 __device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const uint32_t b[2]) {
