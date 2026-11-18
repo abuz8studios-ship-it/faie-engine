@@ -16,7 +16,7 @@ import urllib.parse
 import yaml
 
 MODELS = {
-    'glm-5.3-flash': ('GLM-5.3-Flash on FAIE', 262144, True),
+    'glm-5.3-flash': ('GLM-5.3-Flash on FAIE', 1048576, True),
     # Operational contexts = what the exclusive selector serves (registry/exclusive_models/selector.json), 2026-11-17.
     'deepseek-v4.1-flash': ('DeepSeek V4.1 Flash on FAIE', 1048576, True),
     'qwen3.8-27b-faie2': ('Qwen3.8 27B on FAIE', 81920, True),
