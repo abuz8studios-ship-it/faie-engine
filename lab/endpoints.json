@@ -1,0 +1,52 @@
+{
+  "abuz8-olive-0.5b-slerp": {
+    "base_url": "http://127.0.0.1:8392/v1",
+    "model": "abuz8-olive-0.5b-slerp",
+    "engine": "llama",
+    "pid": 47376,
+    "started": "2026-11-18 05:30:16"
+  },
+  "abuz8-olive-0.5b-hammer-slerp@8394": {
+    "base_url": "http://127.0.0.1:8394/v1",
+    "model": "abuz8-olive-0.5b-hammer-slerp",
+    "engine": "llama",
+    "pid": 16016,
+    "started": "2026-11-18 05:36:56"
+  },
+  "Qwen__Qwen2.5-0.5B-Instruct@8395": {
+    "base_url": "http://127.0.0.1:8395/v1",
+    "model": "Qwen__Qwen2.5-0.5B-Instruct",
+    "engine": "llama",
+    "pid": 48788,
+    "started": "2026-11-18 05:36:56"
+  },
+  "MadeAgents__Hammer2.0-0.5b@8396": {
+    "base_url": "http://127.0.0.1:8396/v1",
+    "model": "MadeAgents__Hammer2.0-0.5b",
+    "engine": "llama",
+    "pid": 20368,
+    "started": "2026-11-18 05:36:56"
+  },
+  "abuz8-olive-0.63b-frankenmerge-v2@8397": {
+    "base_url": "http://127.0.0.1:8397/v1",
+    "model": "abuz8-olive-0.63b-frankenmerge-v2",
+    "engine": "llama",
+    "pid": 17168,
+    "started": "2026-11-18 05:47:30"
+  },
+  "abuz8-olive-0.5b-hammer-slerp@8393": {
+    "base_url": "http://127.0.0.1:8393/v1",
+    "model": "abuz8-olive-0.5b-hammer-slerp",
+    "engine": "faie",
+    "pid": 4588,
+    "started": "2026-11-18 05:48:11"
+  },
+  "judge-qwen3.5-4b@8398": {
+    "base_url": "http://127.0.0.1:8398/v1",
+    "engine": "llama",
+    "model": "judge-qwen3.5-4b",
+    "started": "2026-11-18 05:48:23",
+    "note": "Qwen3.5-4B Q4_K_M from E:\\ABU\\MODELS\\llm, CPU, judge for Elo",
+    "pid": 46760
+  }
+}

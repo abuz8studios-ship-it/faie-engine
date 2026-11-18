@@ -217,8 +217,14 @@ def stream_once(base, model, content, max_tokens):
     n = int(usage.get("completion_tokens") or chunks)
     ptok = int(usage.get("prompt_tokens") or 0)
     ttft = (first - t0) if first else None
-    dec = (n - 1) / (last - first) if first and last and last > first and n > 1 else None
-    return dict(ttft_s=ttft, decode_tps=dec, completion_tokens=n, prompt_tokens=ptok, wall_s=time.perf_counter() - t0,
+    wall = time.perf_counter() - t0
+    streamed = chunks > 2 and first and last and last > first
+    dec = (n - 1) / (last - first) if streamed and n > 1 else None
+    if not streamed:  # server sent the whole reply at once: no real TTFT, report end-to-end rate instead
+        ttft = None
+        dec = n / wall if wall > 0 else None
+    return dict(ttft_s=ttft, decode_tps=dec, completion_tokens=n, prompt_tokens=ptok, wall_s=wall, streamed=bool(streamed),
+                rate_kind="decode" if streamed else "end-to-end (server does not stream)",
                 token_count_source="usage" if usage.get("completion_tokens") else "stream chunks")
 
 
@@ -228,12 +234,14 @@ def suite_speed(base, model, cfg, args):
     s = [stream_once(base, model, "Write a Python function that parses an ISO-8601 date and explain it.", cfg["max_tokens"]) for _ in range(2)]
     res["single"] = s
     res["single_decode_tps"] = round(sum(x["decode_tps"] or 0 for x in s) / len(s), 2)
-    res["ttft_short_s"] = round(sum(x["ttft_s"] or 0 for x in s) / len(s), 3)
+    tt = [x["ttft_s"] for x in s if x["ttft_s"] is not None]
+    res["ttft_short_s"] = round(sum(tt) / len(tt), 3) if tt else None
+    res["rate_kind"] = s[0]["rate_kind"]
     long_prompt = ("Summarize the following log in one sentence.\n" + "\n".join(
         f"2026-11-18 03:{i % 60:02d}:{(i * 7) % 60:02d} worker[{i % 9}] step={i} loss={1 / (i + 1):.5f} ok" for i in range(args.prefill_lines)))
     p = stream_once(base, model, long_prompt, 16)
     res["prefill"] = p
-    res["prefill_tps"] = round(p["prompt_tokens"] / p["ttft_s"], 1) if p["prompt_tokens"] and p["ttft_s"] else None
+    res["prefill_tps"] = round(p["prompt_tokens"] / p["ttft_s"], 1) if p["prompt_tokens"] and p["ttft_s"] else None  # None when not streamed
     lanes = {}
     for k in [int(x) for x in args.lanes.split(",") if x]:
         t0 = time.perf_counter()

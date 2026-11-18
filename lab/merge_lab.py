@@ -57,7 +57,7 @@ def cmd_merge(a):
     if out.exists() and any(out.iterdir()):
         sys.exit(f"{out} already exists; pick another --name (nothing is overwritten)")
     out.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [str(VENV_PY), "-m", "mergekit.scripts.run_yaml", str(recipe), str(out), "--copy-tokenizer", "--lazy-unpickle",
+    cmd = [str(VENV_PY), str(HERE / "mk_run.py"), str(recipe), str(out), "--copy-tokenizer", "--lazy-unpickle",
            "--allow-crimes", "--out-shard-size", "5B"]
     t0 = time.time(); print(" ".join(cmd), flush=True)
     rc = subprocess.call(cmd, cwd=str(HERE))  # mergekit default is --no-cuda; hiding GPUs breaks torch's triton probe
