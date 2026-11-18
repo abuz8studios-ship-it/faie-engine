@@ -462,11 +462,12 @@ static inline int qm_block_info(int type, int & qk, int & bb) {
 // R-1 tiles). Depends on the shape and the device only, never on nt-dependent values beyond the kernel's own occupancy.
 // Opt-in with QM_WAVE=1 (measured no gain on sm_120, 2026-11-18).
 #include <stdio.h>
-static inline int qm_occ(const void * fn) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
+static inline int qm_occ(const void * fn, bool staged) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
     int occ = 0, dev = 0, nsm = 0;
     // v10: prefer the max shared-memory carveout (staging is smem-bound); QM_CARVE=0 leaves the driver default (A/B)
     static const int carve = [] { const char * e = getenv("QM_CARVE"); return e ? atoi(e) : 1; }();
-    if (carve) cudaFuncSetAttribute(fn, cudaFuncAttributePreferredSharedMemoryCarveout, (int) cudaSharedmemCarveoutMaxShared);
+    // v13: only cp.async-staged formats; the direct-read formats (Q6_K, Q3_K, IQ2/IQ3) need the L1 (v11 carveout-for-all cost them 1.4-3.5x)
+    if (carve == 2 || (carve == 1 && staged)) cudaFuncSetAttribute(fn, cudaFuncAttributePreferredSharedMemoryCarveout, (int) cudaSharedmemCarveoutMaxShared);
     if (cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, fn, QM_NW * 32, 0) != cudaSuccess || occ < 1) occ = 1;
     cudaGetDevice(&dev); cudaDeviceGetAttribute(&nsm, cudaDevAttrMultiProcessorCount, dev);
     if (getenv("QM_DEBUG")) { cudaFuncAttributes a; cudaFuncGetAttributes(&a, fn); fprintf(stderr, "qm_occ fn=%p regs=%d smem=%zu occ/SM=%d SMs=%d carve=%d\n", fn, a.numRegs, a.sharedSizeBytes, occ, nsm, carve); }
@@ -478,15 +479,15 @@ static inline int qm_grid(int ntiles, int slots) {
     const int R = (ntiles + slots - 1) / slots;
     return (ntiles + R - 1) / R;
 }
-// v12 split-K factor from the shape and SM count only (never nt): double ks while the grid is under QM_KSF (default 3)
-// CTAs per SM and each CTA keeps >= 2 super-blocks; max 8 (portable cluster size). QM_KS=1/2/4/8 forces (A/B, tests).
+// v12 split-K factor from the shape and SM count only (never nt): double ks while 4 x grid is under QM_KSF (default 1) x SMs,
+// i.e. only tiny tensors (48-row Q8_0: ks 8). Each CTA and each CTA keeps >= 2 super-blocks; max 8 (portable cluster size). QM_KS=1/2/4/8 forces (A/B, tests).
 static inline int qm_nsm() { static const int n = [] { int d = 0, v = 0; cudaGetDevice(&d); cudaDeviceGetAttribute(&v, cudaDevAttrMultiProcessorCount, d); return v > 0 ? v : 1; }(); return n; }
 static inline int qm_ks(int ntiles, int nsb) {
     static const int force = [] { const char * e = getenv("QM_KS"); return e ? atoi(e) : 0; }();
-    static const int f = [] { const char * e = getenv("QM_KSF"); return e ? atoi(e) : 3; }();
+    static const int f = [] { const char * e = getenv("QM_KSF"); return e ? atoi(e) : 1; }();
     int ks = 1;
     if (force == 1 || force == 2 || force == 4 || force == 8) ks = force;
-    else while (ks < 8 && ntiles * ks < f * qm_nsm() && nsb >= 4 * ks) ks *= 2;
+    else while (ks < 8 && 4 * ntiles * ks < f * qm_nsm() && nsb >= 4 * ks) ks *= 2;   // v13: tiny tensors only (A/B: ks 2 on 320-640 tiles cost 5-20%)
     while (ks > 1 && ks > nsb) ks >>= 1;
     return ks;
 }
@@ -502,7 +503,7 @@ template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, i
                                                   int nt, int acc, cudaStream_t s, int tm) {
     const int ntiles = rows / (16 * MT), ks = qm_ks(rows / 16, cols >> 8);   // from 16-row tiles: MT 1 and 2 split K alike
     switch ((nt + 7) / 8) {
-#define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>); \
+#define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>, QStage<T>::on); \
         if (ks == 1) k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm, 1); \
         else qm_launch_ks(k_qmma<T, N, MT>, ntiles, ks, s, W, rows, cols, x16, y, nt, acc, tm); } break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)

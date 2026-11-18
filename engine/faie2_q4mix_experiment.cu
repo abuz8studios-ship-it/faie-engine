@@ -2668,7 +2668,7 @@ __global__ void k_fa_combine(const float * __restrict__ part_o, const float * __
 
 #include "q4mix/faie_qmma.cuh"
 
-struct QMixPart { const uint8_t * w = nullptr; int rows = 0, type = 0; };
+struct QMixPart { const uint8_t * w = nullptr; int rows = 0, type = 0, tm = 0; };   // tm 1: tile-major (qm_repack_tm)
 struct Q6 {
     const uint8_t * w = nullptr;
     int rows = 0, cols = 0;
@@ -2893,8 +2893,23 @@ static int load_q6_group(Engine & e, const std::vector<std::string> & names, int
             t.nbytes != (size_t) rows[i] * (cols / qk) * bb) FAIL(names[i] + ": shape/bytes mismatch");
         uint8_t * d = nullptr;
         if (dalloc(e, &d, t.nbytes)) return -1;
-        CK(cudaMemcpy(d, t.host, t.nbytes, cudaMemcpyHostToDevice));
-        q.parts[i].w = d; q.parts[i].rows = rows[i]; q.parts[i].type = t.type;
+        // 2026-11-18 (v13): staged formats are repacked tile-major at load (same bytes; each warp's 16 x S chunk is
+        // contiguous). FAIE2_QM_TILE=0 keeps the raw GGUF layout. Values are identical either way (gate v11/v13).
+        static const int qm_tile = [] { const char * v = getenv("FAIE2_QM_TILE"); return v ? atoi(v) : 1; }();
+        int tm = 0;
+        if (qm_tile) {
+            if (t.nbytes > e.stage_bytes) {
+                if (e.stage) cudaFree(e.stage);
+                CK(cudaMalloc(&e.stage, t.nbytes));
+                e.stage_bytes = t.nbytes;
+            }
+            CK(cudaMemcpy(e.stage, t.host, t.nbytes, cudaMemcpyHostToDevice));
+            tm = qm_repack_tm(t.type, e.stage, d, rows[i], cols, 0);
+            if (tm < 0) FAIL(names[i] + ": tile repack failed");
+            if (tm == 0) CK(cudaMemcpy(d, e.stage, t.nbytes, cudaMemcpyDeviceToDevice));
+            CK(cudaDeviceSynchronize());
+        } else CK(cudaMemcpy(d, t.host, t.nbytes, cudaMemcpyHostToDevice));
+        q.parts[i].w = d; q.parts[i].rows = rows[i]; q.parts[i].type = t.type; q.parts[i].tm = tm;
         q.rows += rows[i];
     }
     return 0;
@@ -3162,7 +3177,7 @@ static void gemv_seg(const Engine & e, const Q6 & q, std::initializer_list<std::
     if ((int)parts.size() != q.nparts) { fprintf(stderr, "qmix segment mismatch\n"); abort(); }
     for (int i = 0; i < q.nparts; ++i, ++it) {
         const QMixPart & p = q.parts[i];
-        if (it->first != p.rows || qm_gemm(p.type, p.w, p.rows, q.cols, e.x16, it->second, nt, accumulate ? 1 : 0, s)) {
+        if (it->first != p.rows || qm_gemm(p.type, p.w, p.rows, q.cols, e.x16, it->second, nt, accumulate ? 1 : 0, s, p.tm)) {
             fprintf(stderr, "qmix launch mismatch\n"); abort();
         }
     }
