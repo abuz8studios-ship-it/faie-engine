@@ -1,0 +1,55 @@
+[
+ {
+  "prompt": "The capital of France is",
+  "steps": 32,
+  "argmax_agree": 30,
+  "disagreements": [
+   {
+    "step": 2,
+    "llama": 440,
+    "mine": 3103,
+    "llama_top1_minus_top2_logprob": 0.077,
+    "mine_lp_of_llama_tok": -2.564,
+    "mine_lp_of_mine": -2.501
+   },
+   {
+    "step": 15,
+    "llama": 5205,
+    "mine": 5264,
+    "llama_top1_minus_top2_logprob": 0.072,
+    "mine_lp_of_llama_tok": -1.818,
+    "mine_lp_of_mine": -1.693
+   }
+  ]
+ },
+ {
+  "prompt": "def fibonacci(n):\n",
+  "steps": 32,
+  "argmax_agree": 31,
+  "disagreements": [
+   {
+    "step": 1,
+    "llama": 2178,
+    "mine": 15834,
+    "llama_top1_minus_top2_logprob": 0.077,
+    "mine_lp_of_llama_tok": -1.163,
+    "mine_lp_of_mine": -1.038
+   }
+  ]
+ },
+ {
+  "prompt": "Water boils at a temperature of",
+  "steps": 32,
+  "argmax_agree": 31,
+  "disagreements": [
+   {
+    "step": 8,
+    "llama": 4308,
+    "mine": 20,
+    "llama_top1_minus_top2_logprob": 0.201,
+    "mine_lp_of_llama_tok": -1.179,
+    "mine_lp_of_mine": -1.179
+   }
+  ]
+ }
+]
