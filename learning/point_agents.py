@@ -17,8 +17,10 @@ import yaml
 
 MODELS = {
     'glm-5.3-flash': ('GLM-5.3-Flash on FAIE', 262144, True),
-    'deepseek-v4.1-flash': ('DeepSeek V4.1 Flash on FAIE', 65536, True),
-    'qwen3.8-27b-faie2': ('Qwen3.8 27B on FAIE', 65536, True),
+    # Operational contexts = what the exclusive selector serves (registry/exclusive_models/selector.json), 2026-11-17.
+    'deepseek-v4.1-flash': ('DeepSeek V4.1 Flash on FAIE', 1048576, True),
+    'qwen3.8-27b-faie2': ('Qwen3.8 27B on FAIE', 81920, True),
+    'qwen3.8-27b-faie2-262k': ('Qwen3.8 27B on FAIE (262K, host-RAM KV, slower)', 262144, True),
     'qwen3.8-flash-next-faie2fn': ('Qwen3.8 Flash-Next on FAIE', 262144, False),
 }
 HERMES = Path(r'E:\ABU\HERMES\home\config.yaml')
@@ -57,7 +59,7 @@ def transform(hermes, claw, model, context, make_default=False):
     local_url(cp['baseUrl'])
     old = cp.get('models') or [{}]
     entry = copy.deepcopy(next((m for m in old if m.get('id') == model), old[0]))
-    entry.update(id=model, name=label, contextWindow=context, maxTokens=min(8192, context//2),
+    entry.update(id=model, name=label, contextWindow=context, maxTokens=context // 2,
                  reasoning=True, input=['text', 'image'] if vision else ['text'])
     cp['models'] = [entry]
     c['agents']['defaults']['model'] = {'primary': 'faie-local/' + model, 'fallbacks': []}
