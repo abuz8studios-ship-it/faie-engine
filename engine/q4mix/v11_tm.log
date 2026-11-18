@@ -1,0 +1,6 @@
+{"tensor": "blk.3.ffn_gate.weight", "fmt": "Q4_K", "rows": 17408, "cols": 5120, "MB": 50.14, "us": [42.7, 44.7, 41.4], "GBps": [1173.4, 1121.2, 1209.6]}
+{"tensor": "blk.2.ffn_gate.weight", "fmt": "IQ4_XS", "rows": 17408, "cols": 5120, "MB": 47.35, "us": [42.1, 41.4, 39.0], "GBps": [1125.4, 1142.7, 1213.0]}
+{"tensor": "blk.56.ffn_up.weight", "fmt": "Q5_K", "rows": 17408, "cols": 5120, "MB": 61.28, "us": [44.9, 48.1, 44.6], "GBps": [1364.8, 1273.9, 1373.1]}
+{"tensor": "blk.0.attn_qkv.weight", "fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "MB": 27.85, "us": [29.9, 26.3, 25.2], "GBps": [930.9, 1057.1, 1105.7]}
+{"tensor": "blk.4.ffn_down.weight", "fmt": "Q4_K", "rows": 5120, "cols": 17408, "MB": 50.14, "us": [42.5, 39.9, 37.1], "GBps": [1179.0, 1257.7, 1351.5]}
+{"tensor": "blk.1.attn_gate.weight", "fmt": "Q4_K", "rows": 6144, "cols": 5120, "MB": 17.69, "us": [20.5, 19.8, 19.0], "GBps": [863.5, 895.5, 929.1]}

@@ -1,6 +1,20 @@
 // Test DLL for faie_qmma.cuh (the kernels the q4mix engine build includes). 2026-11-17, Grok Bot.
 #include "faie_qmma.cuh"
 #define API extern "C" __declspec(dllexport)
+#ifndef QM_TILE_DEFAULT
+#define QM_TILE_DEFAULT 0
+#endif
+// v11: QM_TILE=1 (env, or build default) repacks W tile-major on the device after upload and calls qm_gemm with tm 1
+static int qt_tile() { static const int v = [] { const char * e = getenv("QM_TILE"); return e ? atoi(e) : QM_TILE_DEFAULT; }(); return v; }
+static int qt_upload(int type, uint8_t * dW, const uint8_t * W, size_t wbytes, int rows, int cols) {   // returns tm
+    if (!qt_tile()) { cudaMemcpy(dW, W, wbytes, cudaMemcpyHostToDevice); return 0; }
+    uint8_t * tmp = nullptr; if (cudaMalloc(&tmp, wbytes)) return -1;
+    cudaMemcpy(tmp, W, wbytes, cudaMemcpyHostToDevice);
+    int tm = qm_repack_tm(type, tmp, dW, rows, cols, 0);
+    if (tm == 0) cudaMemcpy(dW, tmp, wbytes, cudaMemcpyDeviceToDevice);
+    cudaDeviceSynchronize(); cudaFree(tmp);
+    return tm < 0 ? -1 : tm;
+}
 
 // y[nt][rows] = W x16[nt] (accumulate=0), x16 host fp16 [8*ceil(nt/8)][cols] (pad rows zero). iters > 0: also time
 // launches rotating over > 256 MiB of W copies (DRAM, not L2); *ms = mean.
@@ -10,16 +24,17 @@ API int faie_qmma_test(int type, const uint8_t * W, int rows, int cols, const vo
     int copies = iters ? (int) ((256ull << 20) / wbytes) + 1 : 1; if (copies > 64) copies = 64;
     uint8_t * dW = nullptr; __half * dx = nullptr; float * dy = nullptr;
     if (cudaMalloc(&dW, wbytes * copies) || cudaMalloc(&dx, xrows * cols * 2) || cudaMalloc(&dy, (size_t) nt * rows * 4)) return -2;
-    for (int c = 0; c < copies; ++c) cudaMemcpy(dW + c * wbytes, W, wbytes, cudaMemcpyHostToDevice);
+    int tm = 0;
+    for (int c = 0; c < copies; ++c) { tm = qt_upload(type, dW + c * wbytes, W, wbytes, rows, cols); if (tm < 0) return -6; }
     cudaMemcpy(dx, x16, xrows * cols * 2, cudaMemcpyHostToDevice);
     cudaMemset(dy, 0, (size_t) nt * rows * 4);
-    int rc = qm_gemm(type, dW, rows, cols, dx, dy, nt, 0, 0);
+    int rc = qm_gemm(type, dW, rows, cols, dx, dy, nt, 0, 0, tm);
     if (rc || cudaDeviceSynchronize()) { cudaFree(dW); cudaFree(dx); cudaFree(dy); return rc ? -5 : -3; }
     cudaMemcpy(y, dy, (size_t) nt * rows * 4, cudaMemcpyDeviceToHost);
     if (iters) {
         cudaEvent_t a, e; cudaEventCreate(&a); cudaEventCreate(&e);
         cudaEventRecord(a);
-        for (int i = 0; i < iters; ++i) qm_gemm(type, dW + (size_t) (i % copies) * wbytes, rows, cols, dx, dy, nt, 0, 0);
+        for (int i = 0; i < iters; ++i) qm_gemm(type, dW + (size_t) (i % copies) * wbytes, rows, cols, dx, dy, nt, 0, 0, tm);
         cudaEventRecord(e); cudaEventSynchronize(e);
         float t = 0; cudaEventElapsedTime(&t, a, e); *ms = t / iters;
         cudaEventDestroy(a); cudaEventDestroy(e);
@@ -34,9 +49,10 @@ API int faie_qmma_acc_test(int type, const uint8_t * W, int rows, int cols, cons
     const size_t wbytes = (size_t) rows * (cols / qk) * bb, xrows = (size_t) (nt + 7) / 8 * 8;
     uint8_t * dW; __half * dx; float * dy;
     if (cudaMalloc(&dW, wbytes) || cudaMalloc(&dx, xrows * cols * 2) || cudaMalloc(&dy, (size_t) nt * rows * 4)) return -2;
-    cudaMemcpy(dW, W, wbytes, cudaMemcpyHostToDevice); cudaMemcpy(dx, x16, xrows * cols * 2, cudaMemcpyHostToDevice);
+    const int tm = qt_upload(type, dW, W, wbytes, rows, cols); if (tm < 0) return -6;
+    cudaMemcpy(dx, x16, xrows * cols * 2, cudaMemcpyHostToDevice);
     cudaMemcpy(dy, y, (size_t) nt * rows * 4, cudaMemcpyHostToDevice);
-    int rc = qm_gemm(type, dW, rows, cols, dx, dy, nt, 1, 0);
+    int rc = qm_gemm(type, dW, rows, cols, dx, dy, nt, 1, 0, tm);
     cudaDeviceSynchronize(); cudaMemcpy(y, dy, (size_t) nt * rows * 4, cudaMemcpyDeviceToHost);
     cudaFree(dW); cudaFree(dx); cudaFree(dy);
     return rc ? -5 : (cudaGetLastError() ? -4 : 0);

@@ -231,6 +231,9 @@ __device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const ui
                  : "r"(a[0]), "r"(a[1]), "r"(a[2]), "r"(a[3]), "r"(b[0]), "r"(b[1]));
 }
 
+#ifndef QM_NS_DEF
+#define QM_NS_DEF 2
+#endif
 #ifndef QM_NW_DEF
 #define QM_NW_DEF 4
 #endif
@@ -260,13 +263,16 @@ template <int N> __device__ __forceinline__ void qm_wait() { asm volatile("cp.as
 template <int T, int NG, int MT>
 __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
                                                      const __half * __restrict__ x16, float * __restrict__ y,
-                                                     int nt, int accumulate) {
+                                                     int nt, int accumulate, int tm) {
     constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
     constexpr int S = QK == 256 ? BB : 8 * BB;           // bytes per row per 256 values
     constexpr bool STG = QStage<T>::on;
     constexpr int U = S % 16 == 0 ? 16 : 8;              // cp.async unit
     constexpr int RT = 16 * MT;                          // rows per CTA
-    constexpr int SB = STG ? 2 * RT * S : 16;            // per-warp staging bytes (2 buffers)
+    // v10: NS-stage cp.async ring per warp (NS - 1 super-blocks in flight), capped to the 48 KB static smem limit
+    constexpr int NSW = 49152 / (QM_NW * RT * S) < QM_NS_DEF ? 49152 / (QM_NW * RT * S) : QM_NS_DEF;
+    constexpr int NS = NSW < 2 ? 2 : NSW;
+    constexpr int SB = STG ? NS * RT * S : 16;           // per-warp staging bytes (NS buffers)
     constexpr int PB = QM_NW * MT * NG * 32 * 4 * 4, GB = QM_NW * SB;
     __shared__ __align__(16) uint8_t sm[PB > GB ? PB : GB];   // staging, then (after the loop) the warp partials
     uint8_t * stg = sm;
@@ -295,21 +301,26 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #ifdef QM_EXP_TILEMAJOR   // timing experiment only (wrong values): read the same bytes as if tile-major (contiguous RT x S)
             const uint8_t * src = Wt + (size_t) sb * RT * S + (size_t) r * S + o;
 #else
-            const uint8_t * src = Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
+            // v11: tm = tile-major weights (qm_repack_tm): this warp's RT x S chunk is contiguous (coalesced); same bytes
+            const uint8_t * src = tm ? Wt + (size_t) sb * RT * S + (size_t) r * S + o : Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
 #endif
             if (U == 16) qm_cp16(d + r * S + o, src); else qm_cp8(d + r * S + o, src);
         }
-        qm_commit();
     };
-    if (STG && warp < nsb) issue(warp, 0);
+    if (STG) {
+#pragma unroll
+        for (int p = 0; p < NS - 1; ++p) { if (warp + p * QM_NW < nsb) issue(warp + p * QM_NW, p); qm_commit(); }
+    }
     int it = 0;
     for (int sb = warp; sb < nsb; sb += QM_NW, ++it) {
         const uint8_t * bt;                              // row 0 of this super-block (stride rs between rows)
         size_t rs;
         if (STG) {
-            if (sb + QM_NW < nsb) { issue(sb + QM_NW, (it + 1) & 1); qm_wait<1>(); } else qm_wait<0>();
+            if (sb + (NS - 1) * QM_NW < nsb) issue(sb + (NS - 1) * QM_NW, (it + NS - 1) % NS);
+            qm_commit();                                 // (possibly empty) group, so the wait count is uniform
+            qm_wait<NS - 1>();
             __syncwarp();
-            bt = my + (it & 1) * RT * S; rs = S;
+            bt = my + (it % NS) * RT * S; rs = S;
         } else {
             if (sb + QM_NW < nsb) {                      // L2 prefetch of the next super-block of this warp's rows
 #pragma unroll
@@ -361,7 +372,7 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #endif
             }
         }
-        if (STG) __syncwarp();                           // buffer (it & 1) is refilled two iterations later
+        if (STG) __syncwarp();                           // buffer (it % NS) is refilled at the next iteration
     }
     __syncthreads();                                     // every warp done with staging before partials overwrite it
 #pragma unroll
@@ -415,10 +426,15 @@ static inline int qm_block_info(int type, int & qk, int & bb) {
 // v9 grid: at most one resident wave. tiles per CTA R = ceil(ntiles / slots), grid = ceil(ntiles / R) (each CTA R or
 // R-1 tiles). Depends on the shape and the device only, never on nt-dependent values beyond the kernel's own occupancy.
 // Opt-in with QM_WAVE=1 (measured no gain on sm_120, 2026-11-18).
+#include <stdio.h>
 static inline int qm_occ(const void * fn) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
     int occ = 0, dev = 0, nsm = 0;
+    // v10: prefer the max shared-memory carveout (staging is smem-bound); QM_CARVE=0 leaves the driver default (A/B)
+    static const int carve = [] { const char * e = getenv("QM_CARVE"); return e ? atoi(e) : 1; }();
+    if (carve) cudaFuncSetAttribute(fn, cudaFuncAttributePreferredSharedMemoryCarveout, (int) cudaSharedmemCarveoutMaxShared);
     if (cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, fn, QM_NW * 32, 0) != cudaSuccess || occ < 1) occ = 1;
     cudaGetDevice(&dev); cudaDeviceGetAttribute(&nsm, cudaDevAttrMultiProcessorCount, dev);
+    if (getenv("QM_DEBUG")) { cudaFuncAttributes a; cudaFuncGetAttributes(&a, fn); fprintf(stderr, "qm_occ fn=%p regs=%d smem=%zu occ/SM=%d SMs=%d carve=%d\n", fn, a.numRegs, a.sharedSizeBytes, occ, nsm, carve); }
     return occ * (nsm > 0 ? nsm : 1);
 }
 static inline int qm_grid(int ntiles, int slots) {
@@ -428,11 +444,11 @@ static inline int qm_grid(int ntiles, int slots) {
     return (ntiles + R - 1) / R;
 }
 template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, int cols, const __half * x16, float * y,
-                                                  int nt, int acc, cudaStream_t s) {
+                                                  int nt, int acc, cudaStream_t s, int tm) {
     const int ntiles = rows / (16 * MT);
     switch ((nt + 7) / 8) {
 #define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>); \
-        k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc); } break;
+        k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm); } break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
 #undef QM_G
     }
@@ -444,24 +460,26 @@ template <int T> static int qm_mt(int rows, int cols) {
     return 1;   // v7 A/B: MT 2 measured slower (15.78 vs 14.65 ms/forward), so 1 by default
 }
 template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
-                                         int acc, cudaStream_t s) {
+                                         int acc, cudaStream_t s, int tm) {
     constexpr int S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB;
+    if (!QStage<T>::on) tm = 0;                          // unstaged formats are never repacked
     if constexpr (!QStage<T>::on || 4 * QM_NW * 16 * S <= 49152) {
-        if (qm_mt<T>(rows, cols) == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s); return; }
+        if (!tm && qm_mt<T>(rows, cols) == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s, 0); return; }
     }
-    qm_launch_mt<T, 1>(W, rows, cols, x16, y, nt, acc, s);
+    qm_launch_mt<T, 1>(W, rows, cols, x16, y, nt, acc, s, tm);   // tile-major layout is built for 16-row tiles (MT 1)
 }
 
 // nt > 64 runs as 64-token launches (same per-column math, so the split does not change any value)
+// tm = 1: W was repacked by qm_repack_tm (only when it returned 1 for this tensor)
 static inline int qm_gemm(int type, const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
-                          int acc, cudaStream_t s) {
+                          int acc, cudaStream_t s, int tm = 0) {
     if (rows % 16 || cols % 256 || nt < 1) return -1;
     for (int t0 = 0; t0 < nt; t0 += 64) {
         const int n = nt - t0 < 64 ? nt - t0 : 64;
         const __half * xp = x16 + (size_t) t0 * cols;
         float * yp = y + (size_t) t0 * rows;
         switch (type) {
-#define QM_L(T) case T: qm_launch_t<T>(W, rows, cols, xp, yp, n, acc, s); break;
+#define QM_L(T) case T: qm_launch_t<T>(W, rows, cols, xp, yp, n, acc, s, tm); break;
             QM_L(T_Q8_0) QM_L(T_IQ4_NL) QM_L(T_Q4_K) QM_L(T_Q5_K) QM_L(T_Q6_K) QM_L(T_Q3_K) QM_L(T_IQ4_XS)
             QM_L(T_IQ3_XXS) QM_L(T_IQ3_S) QM_L(T_IQ2_XS) QM_L(T_IQ2_S)
 #undef QM_L
@@ -469,6 +487,32 @@ static inline int qm_gemm(int type, const uint8_t * W, int rows, int cols, const
         }
     }
     return 0;
+}
+
+// v11 tile-major repack (load time, same byte count): dst[tile][sb][r][S] = src[tile * 16 + r][sb * S .. + S), S = bytes
+// per row per 256 values. Only the cp.async-staged formats; returns 1 if repacked, 0 if the format keeps the raw layout
+// (dst untouched, call qm_gemm with tm 0), < 0 on bad shape. dst must not alias src.
+__global__ void k_repack_tm(const uint2 * __restrict__ src, uint2 * __restrict__ dst, int rows, int nsb, int S8) {
+    const size_t n = (size_t) rows * nsb * S8;
+    for (size_t i = blockIdx.x * (size_t) blockDim.x + threadIdx.x; i < n; i += (size_t) gridDim.x * blockDim.x) {
+        const size_t per_sb = (size_t) 16 * S8, per_tile = per_sb * nsb;
+        const size_t tile = i / per_tile, rem = i % per_tile, sb = rem / per_sb, rem2 = rem % per_sb, r = rem2 / S8, o = rem2 % S8;
+        dst[i] = src[((tile * 16 + r) * nsb + sb) * S8 + o];
+    }
+}
+static inline int qm_repack_tm(int type, const uint8_t * src, uint8_t * dst, int rows, int cols, cudaStream_t s) {
+    if (rows % 16 || cols % 256) return -1;
+    int S = 0;
+    switch (type) {
+#define QM_R(T) case T: if (!QStage<T>::on) return 0; S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB; break;
+        QM_R(T_Q8_0) QM_R(T_IQ4_NL) QM_R(T_Q4_K) QM_R(T_Q5_K) QM_R(T_Q6_K) QM_R(T_Q3_K) QM_R(T_IQ4_XS)
+        QM_R(T_IQ3_XXS) QM_R(T_IQ3_S) QM_R(T_IQ2_XS) QM_R(T_IQ2_S)
+#undef QM_R
+        default: return -1;
+    }
+    if (S % 8) return 0;
+    k_repack_tm<<<1024, 256, 0, s>>>((const uint2 *) src, (uint2 *) dst, rows, cols / 256, S / 8);
+    return cudaGetLastError() == cudaSuccess ? 1 : -2;
 }
 
 static inline int qm_embed(int type, const int * ids, const uint8_t * tok, float * x, int n, int nt, cudaStream_t s) {
