@@ -13,6 +13,8 @@ import {
   Settings24Regular,
   Shield24Regular,
   TasksApp24Regular,
+  Key24Regular,
+  Pulse24Regular,
 } from "@fluentui/react-icons";
 import logoUrl from "../../../docs/brand/faie-icon.svg"; // Ahmad's official FAIE logo, one file for every surface
 import { useSettings } from "./lib/settings";
@@ -32,6 +34,8 @@ import { Restore } from "./sections/Restore";
 import { Agents } from "./sections/Agents";
 import { SettingsView } from "./sections/SettingsView";
 import { Lab } from "./sections/Lab";
+import { Endpoints } from "./sections/Endpoints";
+import { Clients } from "./sections/Clients";
 
 const SECTIONS = [
   { id: "gpu-control", label: "GPUs", icon: HardDrive24Regular, el: <GpuControl /> },
@@ -45,6 +49,8 @@ const SECTIONS = [
   { id: "protection", label: "Protect", icon: Shield24Regular, el: <Protection /> },
   { id: "storage", label: "Storage", icon: HardDrive24Regular, el: <Storage /> },
   { id: "apps", label: "Apps", icon: Apps24Regular, el: <Apps /> },
+  { id: "endpoints", label: "Endpoints", icon: Key24Regular, el: <Endpoints /> },
+  { id: "clients", label: "Clients", icon: Pulse24Regular, el: <Clients /> },
   { id: "toolbox", label: "Toolbox", icon: Chat24Regular, el: <Toolbox /> },
   { id: "restore", label: "Restore", icon: History24Regular, el: <Restore /> },
   { id: "agents", label: "Agents", icon: People24Regular, el: <Agents /> },

@@ -951,4 +951,9 @@ def handle(handler, method, path, reg):
         else:
             remove_recorder(reg, st)
         return handler._json(200, {"ok": True, "recorder": on})
+    if path.startswith("/api/studio/desk"):
+        import importlib
+        import studio_desk
+        studio_desk = importlib.reload(studio_desk)
+        return studio_desk.handle(handler, method, path, reg)
     return handler._error(404, f"unknown studio endpoint {method} {path}")
