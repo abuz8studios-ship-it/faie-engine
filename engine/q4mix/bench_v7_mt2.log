@@ -1,0 +1,51 @@
+{"fmt": "Q5_K", "rows": 6144, "cols": 5120, "count": 3, "MB": 21.63, "us": 21.5, "GBps": 1007.2}
+{"fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "count": 21, "MB": 27.85, "us": 27.0, "GBps": 1031.0}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 17408, "count": 7, "MB": 47.35, "us": 40.8, "GBps": 1159.4}
+{"fmt": "IQ2_XS", "rows": 17408, "cols": 5120, "count": 1, "MB": 25.76, "us": 178.7, "GBps": 144.2}
+{"fmt": "IQ2_S", "rows": 17408, "cols": 5120, "count": 1, "MB": 28.55, "us": 291.1, "GBps": 98.1}
+{"fmt": "Q8_0", "rows": 48, "cols": 5120, "count": 96, "MB": 0.26, "us": 9.4, "GBps": 27.9}
+{"fmt": "Q5_K", "rows": 5120, "cols": 6144, "count": 25, "MB": 21.63, "us": 21.6, "GBps": 1003.1}
+{"fmt": "Q4_K", "rows": 6144, "cols": 5120, "count": 20, "MB": 17.69, "us": 19.9, "GBps": 887.2}
+{"fmt": "Q4_K", "rows": 10240, "cols": 5120, "count": 25, "MB": 29.49, "us": 28.1, "GBps": 1047.7}
+{"fmt": "IQ3_S", "rows": 17408, "cols": 5120, "count": 9, "MB": 38.3, "us": 79.8, "GBps": 480.0}
+{"fmt": "Q3_K", "rows": 17408, "cols": 5120, "count": 11, "MB": 38.3, "us": 45.4, "GBps": 842.8}
+{"fmt": "Q6_K", "rows": 5120, "cols": 6144, "count": 2, "MB": 25.8, "us": 25.8, "GBps": 998.3}
+{"fmt": "IQ4_XS", "rows": 17408, "cols": 5120, "count": 69, "MB": 47.35, "us": 42.5, "GBps": 1114.3}
+{"fmt": "Q4_K", "rows": 1024, "cols": 5120, "count": 4, "MB": 2.95, "us": 9.8, "GBps": 300.5}
+{"fmt": "IQ4_NL", "rows": 12288, "cols": 5120, "count": 1, "MB": 35.39, "us": 45.0, "GBps": 786.9}
+{"fmt": "Q5_K", "rows": 1024, "cols": 5120, "count": 18, "MB": 3.6, "us": 10.1, "GBps": 358.6}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 17408, "count": 1, "MB": 50.14, "us": 42.9, "GBps": 1167.8}
+{"fmt": "Q4_K", "rows": 17408, "cols": 5120, "count": 17, "MB": 50.14, "us": 43.0, "GBps": 1164.9}
+{"fmt": "Q4_K", "rows": 5120, "cols": 17408, "count": 26, "MB": 50.14, "us": 41.2, "GBps": 1216.3}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 6144, "count": 2, "MB": 17.69, "us": 21.1, "GBps": 839.6}
+{"fmt": "Q4_K", "rows": 12288, "cols": 5120, "count": 4, "MB": 35.39, "us": 39.3, "GBps": 901.3}
+{"fmt": "IQ4_XS", "rows": 6144, "cols": 5120, "count": 25, "MB": 16.71, "us": 18.7, "GBps": 895.6}
+{"fmt": "IQ3_S", "rows": 5120, "cols": 17408, "count": 6, "MB": 38.3, "us": 64.3, "GBps": 595.7}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 6144, "count": 8, "MB": 16.71, "us": 18.8, "GBps": 889.6}
+{"fmt": "IQ3_XXS", "rows": 17408, "cols": 5120, "count": 4, "MB": 34.12, "us": 208.5, "GBps": 163.6}
+{"fmt": "Q6_K", "rows": 1024, "cols": 5120, "count": 9, "MB": 4.3, "us": 14.8, "GBps": 291.3}
+{"fmt": "Q4_K", "rows": 5120, "cols": 6144, "count": 28, "MB": 17.69, "us": 19.2, "GBps": 923.9}
+{"fmt": "IQ4_XS", "rows": 12288, "cols": 5120, "count": 11, "MB": 33.42, "us": 38.2, "GBps": 874.6}
+{"fmt": "Q3_K", "rows": 5120, "cols": 17408, "count": 1, "MB": 38.3, "us": 43.7, "GBps": 875.6}
+{"fmt": "IQ3_XXS", "rows": 5120, "cols": 17408, "count": 1, "MB": 34.12, "us": 61.4, "GBps": 555.7}
+{"fmt": "IQ4_NL", "rows": 10240, "cols": 5120, "count": 2, "MB": 29.49, "us": 30.9, "GBps": 955.4}
+{"fmt": "Q6_K", "rows": 5120, "cols": 17408, "count": 12, "MB": 73.11, "us": 58.1, "GBps": 1258.7}
+{"fmt": "IQ4_NL", "rows": 17408, "cols": 5120, "count": 1, "MB": 50.14, "us": 50.3, "GBps": 996.7}
+{"fmt": "Q8_0", "rows": 1024, "cols": 5120, "count": 3, "MB": 5.57, "us": 10.2, "GBps": 546.3}
+{"fmt": "Q5_K", "rows": 5120, "cols": 17408, "count": 11, "MB": 61.28, "us": 45.8, "GBps": 1337.8}
+{"fmt": "Q5_K", "rows": 17408, "cols": 5120, "count": 14, "MB": 61.28, "us": 48.7, "GBps": 1257.7}
+{"fmt": "Q6_K", "rows": 17408, "cols": 5120, "count": 3, "MB": 73.11, "us": 66.5, "GBps": 1099.7}
+{"fmt": "Q6_K", "rows": 12288, "cols": 5120, "count": 1, "MB": 51.61, "us": 51.5, "GBps": 1003.0}
+{"fmt": "Q6_K", "rows": 5120, "cols": 10240, "count": 1, "MB": 43.01, "us": 37.3, "GBps": 1153.0}
+IQ4_XS     5.10 GB    4.82 ms  1058.1 GB/s
+Q4_K       3.90 GB    3.64 ms  1070.7 GB/s
+Q5_K       2.20 GB    1.97 ms  1117.8 GB/s
+Q6_K       1.28 GB    1.17 ms  1095.6 GB/s
+IQ3_S      0.57 GB    1.10 ms   520.5 GB/s
+Q3_K       0.46 GB    0.54 ms   845.4 GB/s
+IQ4_NL     0.23 GB    0.24 ms   950.2 GB/s
+IQ3_XXS    0.17 GB    0.90 ms   190.5 GB/s
+Q8_0       0.04 GB    0.93 ms    45.0 GB/s
+IQ2_S      0.03 GB    0.29 ms    98.1 GB/s
+IQ2_XS     0.03 GB    0.18 ms   144.2 GB/s
+TOTAL 14.013 GB  15.784 ms/forward  887.8 GB/s  (0, 0 % | 1, 0 % -> 0, 0 % | 1, 76 %)

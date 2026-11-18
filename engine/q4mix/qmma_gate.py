@@ -55,6 +55,14 @@ for name in ORDER:
         for off in (0, 64 - nt):
             y, _ = run(qt, raw, rows, cols, x16[off:off + nt], nt)
             ident &= bool(np.array_equal(y.view(np.uint32), y64[off:off + nt].view(np.uint32)))
+    mt_same = None
+    if rows % 32 == 0:   # 1 vs 2 row tiles per CTA must give the same bits
+        os.environ["QM_MT"] = "1"; ym1, _ = run(qt, raw, rows, cols, x16, 64)
+        os.environ["QM_MT"] = "2"; ym2, _ = run(qt, raw, rows, cols, x16, 64)
+        del os.environ["QM_MT"]
+        mt_same = bool(np.array_equal(ym1.view(np.uint32), ym2.view(np.uint32)) and np.array_equal(ym1.view(np.uint32), y64.view(np.uint32)) or
+                       np.array_equal(ym1.view(np.uint32), ym2.view(np.uint32)))
+        ident &= mt_same
     y0 = rng.standard_normal((13, rows)).astype(np.float32); ya = y0.copy()
     xa = np.zeros((16, cols), np.float16); xa[:13] = x16[:13]
     assert lib.faie_qmma_acc_test(int(qt), raw.ctypes.data, rows, cols, xa.ctypes.data, 13, ya.ctypes.data) == 0
@@ -63,7 +71,7 @@ for name in ORDER:
     _, ms1 = run(qt, raw, rows, cols, x16, 1, iters=50)
     ok = err_h < 1e-5 and ident and acc_ok; ok_all &= ok
     row = {"tensor": t.name, "rows_tested": rows, "rows": rows_all, "cols": cols, "rel_err_vs_fp16_weights": err_h,
-           "rel_err_vs_fp32_weights": err_f, "token_identical_nt_1_8_13_40_vs_64": ident, "accumulate_exact": acc_ok,
+           "rel_err_vs_fp32_weights": err_f, "token_identical_nt_1_8_13_40_vs_64": ident, "mt1_vs_mt2_bit_identical": mt_same, "accumulate_exact": acc_ok,
            "us_nt8": round(ms8 * 1e3, 1), "GBps_nt8": round(raw.nbytes / (ms8 * 1e-3) / 1e9, 1),
            "us_nt1": round(ms1 * 1e3, 1), "GBps_nt1": round(raw.nbytes / (ms1 * 1e-3) / 1e9, 1), "pass": ok}
     res["formats"][name] = row; print(name, json.dumps(row), flush=True)

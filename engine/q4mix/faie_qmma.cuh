@@ -8,6 +8,7 @@
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 enum { T_Q8_0 = 8, T_Q3_K = 11, T_Q4_K = 12, T_Q5_K = 13, T_Q6_K = 14, T_IQ2_XS = 17, T_IQ3_XXS = 18,
        T_IQ4_NL = 20, T_IQ3_S = 21, T_IQ2_S = 22, T_IQ4_XS = 23 };
@@ -146,6 +147,9 @@ __device__ __forceinline__ uint32_t qm_byte(const uint4 & h, int i) {   // i is 
     const uint32_t w = i < 4 ? h.x : i < 8 ? h.y : i < 12 ? h.z : h.w;
     return (w >> (8 * (i & 3))) & 0xFF;
 }
+template <int T> __device__ __forceinline__ uint32_t H0Bits(const QHdr<T> & H) { return 0; }
+template <> __device__ __forceinline__ uint32_t H0Bits<T_Q4_K>(const QHdr<T_Q4_K> & H) { return H.h.x ^ H.h.w; }
+template <> __device__ __forceinline__ uint32_t H0Bits<T_IQ4_XS>(const QHdr<T_IQ4_XS> & H) { return H.h.x ^ H.h.y; }
 template <int T> __device__ __forceinline__ void load_hdr(const uint8_t * b, int q, QHdr<T> & H) { }
 template <> __device__ __forceinline__ void load_hdr<T_Q4_K>(const uint8_t * b, int q, QHdr<T_Q4_K> & H) { H.h = *(const uint4 *) b; }
 template <> __device__ __forceinline__ void load_hdr<T_Q5_K>(const uint8_t * b, int q, QHdr<T_Q5_K> & H) {
@@ -202,68 +206,132 @@ __device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const ui
                  : "r"(a[0]), "r"(a[1]), "r"(a[2]), "r"(a[3]), "r"(b[0]), "r"(b[1]));
 }
 
-constexpr int QM_NW = 4;            // warps per CTA (split the super-blocks: warp w takes w, w+4, ...)
+#ifndef QM_NW_DEF
+#define QM_NW_DEF 4
+#endif
+constexpr int QM_NW = QM_NW_DEF;    // warps per CTA (split the super-blocks: warp w takes w, w+NW, ...)
 
 // v3: no shared staging. K is permuted inside each 32-value window (applied to A and B alike, so the dot product
 // is unchanged): lane (g, q) decodes values 8q..8q+7 of rows g and g+8 with deq8; mma #1 takes 8q..8q+3, mma #2
 // 8q+4..8q+7, and the matching B halves are one 16-byte load of x16[token][8q..8q+7].
-template <int T, int NG>
+// cp.async staging (v6): formats whose 256-value chunk per row is 8/16-byte aligned stage each warp's 16 rows x S
+// bytes into shared memory with coalesced cp.async (double-buffered, next super-block in flight while the current
+// one decodes); the others read global memory directly as in v3. Decode math is identical either way.
+template <int T> struct QStage { enum { on = T == T_Q4_K || T == T_Q5_K || T == T_IQ4_XS || T == T_Q8_0 || T == T_IQ4_NL }; };
+constexpr int QM_STG_MAX = 272;   // max S among staged formats (Q8_0: 8 x 34)
+
+__device__ __forceinline__ void qm_cp16(void * dst, const void * src) {
+    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;\n" :: "r"((uint32_t) __cvta_generic_to_shared(dst)), "l"(src));
+}
+__device__ __forceinline__ void qm_cp8(void * dst, const void * src) {
+    asm volatile("cp.async.ca.shared.global [%0], [%1], 8;\n" :: "r"((uint32_t) __cvta_generic_to_shared(dst)), "l"(src));
+}
+__device__ __forceinline__ void qm_commit() { asm volatile("cp.async.commit_group;\n" ::); }
+template <int N> __device__ __forceinline__ void qm_wait() { asm volatile("cp.async.wait_group %0;\n" :: "n"(N)); }
+
+// MT row tiles per CTA (v7): each warp reuses one B fragment load for MT 16-row A tiles (halves activation traffic per
+// weight byte at MT 2). A row's accumulation order (its warp's super-blocks in order, then warps 0..NW-1) does not
+// depend on MT, NG or nt, so all launch shapes give bit-identical values.
+template <int T, int NG, int MT>
 __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
                                                      const __half * __restrict__ x16, float * __restrict__ y,
                                                      int nt, int accumulate) {
     constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
     constexpr int S = QK == 256 ? BB : 8 * BB;           // bytes per row per 256 values
-    __shared__ __align__(16) float part[QM_NW * NG * 32 * 4];
+    constexpr bool STG = QStage<T>::on;
+    constexpr int U = S % 16 == 0 ? 16 : 8;              // cp.async unit
+    constexpr int RT = 16 * MT;                          // rows per CTA
+    constexpr int SB = STG ? 2 * RT * S : 16;            // per-warp staging bytes (2 buffers)
+    constexpr int PB = QM_NW * MT * NG * 32 * 4 * 4, GB = QM_NW * SB;
+    __shared__ __align__(16) uint8_t sm[PB > GB ? PB : GB];   // staging, then (after the loop) the warp partials
+    uint8_t * stg = sm;
+    float * part = (float *) sm;
     const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, g = lane >> 2, q = lane & 3;
     if (threadIdx.x < 16) g_skv[threadIdx.x] = c_kv4[threadIdx.x];
     __syncthreads();
     const size_t row_bytes = (size_t) (cols / QK) * BB;
-    const uint8_t * R0 = W + ((size_t) blockIdx.x * 16 + g) * row_bytes;
-    const uint8_t * R1 = R0 + 8 * row_bytes;
-    float acc[NG][4];
+    const uint8_t * Wt = W + (size_t) blockIdx.x * RT * row_bytes;
+    uint8_t * my = stg + warp * SB;
+    float acc[MT][NG][4];
 #pragma unroll
-    for (int j = 0; j < NG; ++j) acc[j][0] = acc[j][1] = acc[j][2] = acc[j][3] = 0.0f;
+    for (int m = 0; m < MT; ++m)
+#pragma unroll
+        for (int j = 0; j < NG; ++j) acc[m][j][0] = acc[m][j][1] = acc[m][j][2] = acc[m][j][3] = 0.0f;
     const int nsb = cols >> 8;
-    for (int sb = warp; sb < nsb; sb += QM_NW) {
-        if (sb + QM_NW < nsb) {                          // L2 prefetch of the next super-block of this warp's 16 rows
-            const uint8_t * np = W + ((size_t) blockIdx.x * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + QM_NW) * S;
-            asm volatile("prefetch.global.L2 [%0];" :: "l"(np + (lane & 1) * 128));
-            if (lane & 1) asm volatile("prefetch.global.L2 [%0];" :: "l"(np + S - 1));
+    auto issue = [&](int sb, int buf) {
+        uint8_t * d = my + buf * RT * S;
+#pragma unroll 2
+        for (int u = lane; u < RT * (S / U); u += 32) {
+            const int r = u / (S / U), o = (u % (S / U)) * U;
+            const uint8_t * src = Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
+            if (U == 16) qm_cp16(d + r * S + o, src); else qm_cp8(d + r * S + o, src);
         }
-        const uint8_t * b0 = R0 + (size_t) sb * S, * b1 = R1 + (size_t) sb * S;
+        qm_commit();
+    };
+    if (STG && warp < nsb) issue(warp, 0);
+    int it = 0;
+    for (int sb = warp; sb < nsb; sb += QM_NW, ++it) {
+        const uint8_t * bt;                              // row 0 of this super-block (stride rs between rows)
+        size_t rs;
+        if (STG) {
+            if (sb + QM_NW < nsb) { issue(sb + QM_NW, (it + 1) & 1); qm_wait<1>(); } else qm_wait<0>();
+            __syncwarp();
+            bt = my + (it & 1) * RT * S; rs = S;
+        } else {
+            if (sb + QM_NW < nsb) {                      // L2 prefetch of the next super-block of this warp's rows
+#pragma unroll
+                for (int m = 0; m < MT; ++m) {
+                    const uint8_t * np = Wt + (size_t) (m * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + QM_NW) * S;
+                    asm volatile("prefetch.global.L2 [%0];" :: "l"(np + (lane & 1) * 128));
+                    if (lane & 1) asm volatile("prefetch.global.L2 [%0];" :: "l"(np + S - 1));
+                }
+            }
+            bt = Wt + (size_t) sb * S; rs = row_bytes;
+        }
         const __half * xb = x16 + (size_t) sb * 256 + 8 * q;
-        QHdr<T> H0, H1;
-        load_hdr<T>(b0, q, H0); load_hdr<T>(b1, q, H1);
+        QHdr<T> H[MT][2];
+#pragma unroll
+        for (int m = 0; m < MT; ++m) { load_hdr<T>(bt + (m * 16 + g) * rs, q, H[m][0]); load_hdr<T>(bt + (m * 16 + g + 8) * rs, q, H[m][1]); }
 #pragma unroll
         for (int w = 0; w < 8; ++w) {
-            float v0[8], v1[8];
-            if (QK == 256) { deqw<T>(b0, H0, w, q, v0); deqw<T>(b1, H1, w, q, v1); }
-            else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
-            __half2 h0[4], h1[4];
+            uint32_t aA[MT][4], aB[MT][4];
 #pragma unroll
-            for (int k = 0; k < 4; ++k) { h0[k] = __floats2half2_rn(v0[2 * k], v0[2 * k + 1]); h1[k] = __floats2half2_rn(v1[2 * k], v1[2 * k + 1]); }
-            const uint32_t * u0 = (const uint32_t *) h0, * u1 = (const uint32_t *) h1;
-            const uint32_t aA[4] = {u0[0], u1[0], u0[1], u1[1]}, aB[4] = {u0[2], u1[2], u0[3], u1[3]};
+            for (int m = 0; m < MT; ++m) {
+                const uint8_t * b0 = bt + (m * 16 + g) * rs, * b1 = bt + (m * 16 + g + 8) * rs;
+                float v0[8], v1[8];
+                if (QK == 256) { deqw<T>(b0, H[m][0], w, q, v0); deqw<T>(b1, H[m][1], w, q, v1); }
+                else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
+                __half2 h0[4], h1[4];
+#pragma unroll
+                for (int k = 0; k < 4; ++k) { h0[k] = __floats2half2_rn(v0[2 * k], v0[2 * k + 1]); h1[k] = __floats2half2_rn(v1[2 * k], v1[2 * k + 1]); }
+                const uint32_t * u0 = (const uint32_t *) h0, * u1 = (const uint32_t *) h1;
+                aA[m][0] = u0[0]; aA[m][1] = u1[0]; aA[m][2] = u0[1]; aA[m][3] = u1[1];
+                aB[m][0] = u0[2]; aB[m][1] = u1[2]; aB[m][2] = u0[3]; aB[m][3] = u1[3];
+            }
 #pragma unroll
             for (int j = 0; j < NG; ++j) {
                 const uint4 xv = __ldg((const uint4 *) (xb + (size_t) (j * 8 + g) * cols + w * 32));
                 const uint32_t bA[2] = {xv.x, xv.y}, bB[2] = {xv.z, xv.w};
-                qm_mma(acc[j], aA, bA);
-                qm_mma(acc[j], aB, bB);
+#pragma unroll
+                for (int m = 0; m < MT; ++m) { qm_mma(acc[m][j], aA[m], bA); qm_mma(acc[m][j], aB[m], bB); }
             }
         }
+        if (STG) __syncwarp();                           // buffer (it & 1) is refilled two iterations later
     }
+    __syncthreads();                                     // every warp done with staging before partials overwrite it
 #pragma unroll
-    for (int j = 0; j < NG; ++j)
+    for (int m = 0; m < MT; ++m)
 #pragma unroll
-        for (int i = 0; i < 4; ++i) part[((warp * NG + j) * 32 + lane) * 4 + i] = acc[j][i];
+        for (int j = 0; j < NG; ++j)
+#pragma unroll
+            for (int i = 0; i < 4; ++i) part[(((warp * MT + m) * NG + j) * 32 + lane) * 4 + i] = acc[m][j][i];
     __syncthreads();
-    for (int idx = threadIdx.x; idx < NG * 128; idx += QM_NW * 32) {
-        const int j = idx >> 7, ln = (idx >> 2) & 31, i = idx & 3;
+    for (int idx = threadIdx.x; idx < MT * NG * 128; idx += QM_NW * 32) {
+        const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
         float s = 0.0f;
 #pragma unroll
-        for (int w = 0; w < QM_NW; ++w) s += part[((w * NG + j) * 32 + ln) * 4 + i];
-        const int row = blockIdx.x * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
+        for (int w = 0; w < QM_NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
+        const int row = blockIdx.x * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
         if (t < nt) {
             float * dst = y + (size_t) t * rows + row;
             *dst = accumulate ? *dst + s : s;
@@ -297,14 +365,28 @@ static inline int qm_block_info(int type, int & qk, int & bb) {
     }
 }
 
-template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
-                                         int acc, cudaStream_t s) {
-    const dim3 grid(rows / 16), blk(QM_NW * 32);
+template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, int cols, const __half * x16, float * y,
+                                                  int nt, int acc, cudaStream_t s) {
+    const dim3 grid(rows / (16 * MT)), blk(QM_NW * 32);
     switch ((nt + 7) / 8) {
-#define QM_G(N) case N: k_qmma<T, N><<<grid, blk, 0, s>>>(W, rows, cols, x16, y, nt, acc); break;
+#define QM_G(N) case N: k_qmma<T, N, MT><<<grid, blk, 0, s>>>(W, rows, cols, x16, y, nt, acc); break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
 #undef QM_G
     }
+}
+// MT 2 for tall matrices (enough CTAs) when the doubled staging fits; chosen from the shape only, never from nt
+template <int T> static int qm_mt(int rows, int cols) {
+    constexpr int S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB;
+    if (const char * e = getenv("QM_MT")) return atoi(e) == 2 && rows % 32 == 0 ? 2 : 1;   // A/B override (tests)
+    return 1;   // v7 A/B: MT 2 measured slower (15.78 vs 14.65 ms/forward), so 1 by default
+}
+template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
+                                         int acc, cudaStream_t s) {
+    constexpr int S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB;
+    if constexpr (!QStage<T>::on || 4 * QM_NW * 16 * S <= 49152) {
+        if (qm_mt<T>(rows, cols) == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s); return; }
+    }
+    qm_launch_mt<T, 1>(W, rows, cols, x16, y, nt, acc, s);
 }
 
 // nt > 64 runs as 64-token launches (same per-column math, so the split does not change any value)

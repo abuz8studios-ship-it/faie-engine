@@ -1,0 +1,8 @@
+{"fmt": "Q5_K", "rows": 6144, "cols": 5120, "count": 3, "MB": 21.63, "us": 15.7, "GBps": 1374.5}
+{"fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "count": 21, "MB": 27.85, "us": 25.7, "GBps": 1085.8}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 17408, "count": 7, "MB": 47.35, "us": 40.5, "GBps": 1168.5}
+Traceback (most recent call last):
+  File "E:\ABU\FAIE2\engine\q4mix\qmma_bench.py", line 36, in <module>
+    assert rc == 0, (t.name, rc)
+           ^^^^^^^
+AssertionError: ('blk.0.ffn_gate.weight', -3)

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\ABU\FAIE2\engine\q4mix\qmma_bench.py", line 11, in <module>
+    lib = ctypes.CDLL(os.path.join(HERE, os.environ.get('QB_DLL', 'qmma_test.dll')))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\ctypes\__init__.py", line 376, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'E:\ABU\FAIE2\engine\q4mix\qmma_test_nw8.dll' (or one of its dependencies). Try using the full path with constructor syntax.
