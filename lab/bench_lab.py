@@ -198,7 +198,7 @@ def item_aime(base, model, ex, cfg):
 def stream_once(base, model, content, max_tokens):
     body = {"model": model, "messages": [{"role": "user", "content": content}], "temperature": 0, "max_tokens": max_tokens,
             "stream": True, "stream_options": {"include_usage": True}, "chat_template_kwargs": NO_THINK,
-            "ignore_eos": True}
+            "ignore_eos": True, "cache_prompt": False}  # cache_prompt off: a cached prompt would fake prefill speed
     req = urllib.request.Request(base.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     t0 = time.perf_counter(); first = last = None; chunks = 0; usage = {}
@@ -237,7 +237,7 @@ def suite_speed(base, model, cfg, args):
     tt = [x["ttft_s"] for x in s if x["ttft_s"] is not None]
     res["ttft_short_s"] = round(sum(tt) / len(tt), 3) if tt else None
     res["rate_kind"] = s[0]["rate_kind"]
-    long_prompt = ("Summarize the following log in one sentence.\n" + "\n".join(
+    long_prompt = (f"[run {time.time_ns()}] Summarize the following log in one sentence.\n" + "\n".join(
         f"2026-11-18 03:{i % 60:02d}:{(i * 7) % 60:02d} worker[{i % 9}] step={i} loss={1 / (i + 1):.5f} ok" for i in range(args.prefill_lines)))
     p = stream_once(base, model, long_prompt, 16)
     res["prefill"] = p
