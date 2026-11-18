@@ -1,0 +1,50 @@
+[
+ {
+  "id": "explain",
+  "prompt": "Explain how a refrigerator keeps food cold, for a 12-year-old, in under 120 words."
+ },
+ {
+  "id": "code",
+  "prompt": "Write a Python function that returns the n-th Fibonacci number in O(log n) time, with a short explanation."
+ },
+ {
+  "id": "email",
+  "prompt": "Write a polite two-paragraph email asking a landlord to fix a leaking kitchen sink this week."
+ },
+ {
+  "id": "math",
+  "prompt": "A train leaves at 2:15 PM and travels 210 km at 84 km/h. When does it arrive? Show the steps."
+ },
+ {
+  "id": "advice",
+  "prompt": "Give five practical tips for staying focused while working from home."
+ },
+ {
+  "id": "summary",
+  "prompt": "Summarize the causes of the 2008 financial crisis in four bullet points."
+ },
+ {
+  "id": "creative",
+  "prompt": "Write a four-line poem about olive trees at sunrise."
+ },
+ {
+  "id": "compare",
+  "prompt": "Compare SQLite and PostgreSQL for a small web app: when should you pick each?"
+ },
+ {
+  "id": "debug",
+  "prompt": "This Python code crashes: `nums=[1,2,3]; print(nums[3])`. Explain the error and fix it."
+ },
+ {
+  "id": "plan",
+  "prompt": "Plan a simple 3-day beginner workout routine with no equipment."
+ },
+ {
+  "id": "arabic",
+  "prompt": "Translate to Arabic and explain the meaning: 'Patience is the key to relief.'"
+ },
+ {
+  "id": "reason",
+  "prompt": "If all bloops are razzies and some razzies are lazzies, must some bloops be lazzies? Explain briefly."
+ }
+]

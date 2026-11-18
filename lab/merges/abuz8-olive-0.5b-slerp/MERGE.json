@@ -1,0 +1,30 @@
+{
+ "name": "abuz8-olive-0.5b-slerp",
+ "recipe": "slerp_qwen05.yml",
+ "recipe_sha256": "c6c7e72b70b8ee05069bd82bbd74aa70eb6a582a665cd4ff510c90bfc88a973b",
+ "recipe_text": "# SLERP: spherical blend of two same-architecture models. t=0 -> first model, t=1 -> second.\n# General chat (Qwen2.5-0.5B-Instruct) x coder (Qwen2.5-Coder-0.5B-Instruct); attention leans general early, coder late.\nmerge_method: slerp\nbase_model: models/Qwen__Qwen2.5-0.5B-Instruct\nslices:\n  - sources:\n      - model: models/Qwen__Qwen2.5-0.5B-Instruct\n        layer_range: [0, 24]\n      - model: models/Qwen__Qwen2.5-Coder-0.5B-Instruct\n        layer_range: [0, 24]\nparameters:\n  t:\n    - filter: self_attn\n      value: [0, 0.5, 0.3, 0.7, 1]\n    - filter: mlp\n      value: [1, 0.5, 0.7, 0.3, 0]\n    - value: 0.5\ndtype: bfloat16\n",
+ "sources": [
+  {
+   "path": "models/Qwen__Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  {
+   "path": "models/Qwen__Qwen2.5-Coder-0.5B-Instruct",
+   "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+  }
+ ],
+ "mergekit": "0.1.5",
+ "wall_s": 14.8,
+ "made": "2026-11-18 05:29:11",
+ "device": "cpu",
+ "files": {
+  "config.json": 1341,
+  "generation_config.json": 242,
+  "mergekit_config.yml": 646,
+  "merges.txt": 1671839,
+  "model.safetensors": 988097824,
+  "README.md": 1261,
+  "tokenizer.json": 7031645,
+  "tokenizer_config.json": 7305
+ }
+}

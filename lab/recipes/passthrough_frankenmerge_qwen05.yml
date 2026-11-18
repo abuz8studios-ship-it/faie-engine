@@ -1,0 +1,11 @@
+# Passthrough Frankenmerge: stack layer ranges from different models into one deeper model (24 + 24 -> 32 layers).
+# Layers 0-15 of the general model, then layers 8-23 of the coder. No weights are blended.
+merge_method: passthrough
+slices:
+  - sources:
+      - model: models/Qwen__Qwen2.5-0.5B-Instruct
+        layer_range: [0, 16]
+  - sources:
+      - model: models/Qwen__Qwen2.5-Coder-0.5B-Instruct
+        layer_range: [8, 24]
+dtype: bfloat16
