@@ -874,6 +874,31 @@ def ep_restart(h, reg, st):
     return {"ok": True, "reviving": "watchdog, ~30 s", "note": "this process exits in 2 s"}
 
 
+
+def act_refresh_proxy_discovery(h, reg, st):
+    """Apply owner-configured removal of unavailable local proxies without GPU lifecycle changes."""
+    port = h.server.server_address[1]
+    hosts = {"127.0.0.1:" + str(port), "localhost:" + str(port)}
+    if (h.headers.get("Host") not in hosts or h.headers.get("X-FAIE-Refresh-Config") != "1" or
+            h.headers.get("Origin") not in {None, *{"http://" + v for v in hosts}}):
+        return 403, {"ok": False, "error": "Owner same-origin refresh header required"}
+    if body(h) != {}:
+        return 400, {"ok": False, "error": "No configuration may be supplied by the request"}
+    cfg = json.loads(read_text(os.path.join(HERE, "fn_backends.brains.json"), 1000000) or "{}")
+    if cfg.get("default") != reg.default:
+        return 409, {"ok": False, "error": "Default changes require an explicit restart"}
+    enabled = {b["name"] for b in cfg.get("backends", []) if b.get("enabled", True)}
+    current = {b.name for b in reg.backends}
+    if not enabled <= current:
+        return 409, {"ok": False, "error": "Adding backends requires an explicit restart"}
+    removed = [b for b in reg.backends if b.name not in enabled]
+    if any(b.kind != "openai" or b.cloud or b.available for b in removed):
+        return 409, {"ok": False, "error": "Only unavailable local proxy adapters may be removed"}
+    reg.backends = [b for b in reg.backends if b.name in enabled]
+    return 200, {"ok": True, "removed_unavailable_proxies": [b.name for b in removed],
+                 "model_processes_changed": False}
+
+
 ROUTES = {
     ("GET", "/api/studio/process"): ep_process,
     ("GET", "/api/studio/gpus"): ep_gpus,
@@ -907,6 +932,9 @@ def handle(handler, method, path, reg):
     if method == "GET" and path == "/api/studio/ping":
         return handler._json(200, {"ok": True, "time": time.time(),
                                    "backends": [b.name for b in reg.available()]})
+    if method == "POST" and path == "/api/studio/refresh-proxy-discovery":
+        code, obj = act_refresh_proxy_discovery(handler, reg, st)
+        return handler._json(code, obj)
     fn = ROUTES.get((method, path))
     if fn is not None:
         return handler._json(200, fn(handler, reg, st))

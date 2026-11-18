@@ -65,9 +65,12 @@ class OpenAICompat(Backend):
             return
         try:   # local upstream: is it running?
             with self.opener.open(urllib.request.Request(self.base + "/models", headers=self._headers()), timeout=3) as r:
-                r.read()
+                raw = r.read()
+                if self.cfg.get("managed_selector"):
+                    rows = json.loads(raw).get("data", [])
+                    self.selector_models = {m["id"]: m for m in rows if isinstance(m, dict) and isinstance(m.get("id"), str)}
             self.available, self.reason = True, ""
-        except (urllib.error.URLError, socket.timeout, ConnectionError, OSError) as e:
+        except (urllib.error.URLError, socket.timeout, ConnectionError, OSError, ValueError) as e:
             self.available, self.reason = False, f"no OpenAI-compatible server at {self.base} ({getattr(e, 'reason', e)})"
 
     def _post(self, path, body):

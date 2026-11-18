@@ -1,0 +1,44 @@
+{
+ "since": 1793864355.1278634,
+ "models": {
+  "glm_core.json": {
+   "since": 1793864355.1278634,
+   "bands": {
+    "base": {
+     "input": 6078016,
+     "cached": 57423376,
+     "output": 1114652,
+     "requests": 3744
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "glm-5.3-flash",
+   "quant": "Uncensored-Q3_K_M"
+  },
+  "ds4_core.json": {
+   "since": 1794213118.7675307,
+   "bands": {
+    "base": {
+     "input": 2746862,
+     "cached": 9079423,
+     "output": 371457,
+     "requests": 299
+    },
+    "peak": {
+     "input": 300257,
+     "cached": 3051386,
+     "output": 129943,
+     "requests": 98
+    }
+   },
+   "model": "deepseek-v4.1-flash",
+   "quant": "EXL3 2.9 bpw"
+  }
+ },
+ "prices": {}
+}

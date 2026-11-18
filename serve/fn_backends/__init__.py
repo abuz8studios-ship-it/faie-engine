@@ -120,12 +120,22 @@ class Registry:
         """Loaded models first (OpenAI shape), then every other registered brain with loaded: false. Each carries a
         "faie" block from brains.json: status, arch, engine, port, budget, files."""
         for b in self.backends:
-            self._reprobe(b)
+            if b.kind == "openai" and b.cfg.get("managed_selector"):
+                b.start()  # refresh physical residency separately from gateway availability
+            else:
+                self._reprobe(b)
         out, seen = [], set()
         for b in self.available():
             for m in b.model_ids():
                 out.append({"id": m, "object": "model", "owned_by": "faie", "backend": b.name, "loaded": True,
                             "faie": self._card(self.brain(m))})
+                if b.cfg.get("managed_selector"):
+                    native = getattr(b, "selector_models", {}).get(b.map.get(m, m), {})
+                    loaded = native.get("loaded") is True
+                    out[-1].update(loaded=loaded, availability="on-demand",
+                                   readiness="ready" if loaded else "on-demand",
+                                   context_length=native.get("context_length"),
+                                   name=m + (" (loaded)" if loaded else " (load on request)"))
                 seen.add(m)
         for br in self.brains:
             if br.get("id") not in seen:

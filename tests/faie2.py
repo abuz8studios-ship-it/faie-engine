@@ -106,6 +106,47 @@ class Faie2:
         self._check(self.lib.faie2_df_features(out.ctypes.data_as(ctypes.POINTER(ctypes.c_uint16))))
         return out
 
+    # ---- lanes: several sequences through one forward (faie2_set_lanes before load) ----
+    def set_lanes(self, n):
+        self._check(self.lib.faie2_set_lanes(int(n)))
+        self.nl = int(n)
+
+    def lane_npast(self, lane):
+        return self.lib.faie2_lane_npast(int(lane))
+
+    def lane_copy(self, src, dst):
+        self._check(self.lib.faie2_lane_copy(int(src), int(dst)))
+
+    def lanes_set_active(self, n):
+        """Only the first n lanes run from here on (copy the last active lane over a finished one, then shrink)."""
+        self._check(self.lib.faie2_lanes_set_active(int(n)))
+
+    def lane_reset(self, lane):
+        self._check(self.lib.faie2_lane_reset(int(lane)))
+
+    def lanes_forward(self, blocks):
+        """blocks: one list of 0..8 forced tokens per lane; all are committed."""
+        L = self.nl
+        toks = (ctypes.c_int * (L * 8))()
+        nt = (ctypes.c_int * L)()
+        for l, b in enumerate(blocks):
+            nt[l] = len(b)
+            for t, tok in enumerate(b):
+                toks[l * 8 + t] = tok
+        self._check(self.lib.faie2_lanes_forward(toks, nt))
+
+    def lanes_spec_begin(self, anchors):
+        self._check(self.lib.faie2_lanes_spec_begin((ctypes.c_int * self.nl)(*anchors)))
+
+    def lanes_spec_step(self, hold=None):
+        """One speculative step in every lane. Returns one list of emitted tokens per lane."""
+        L = self.nl
+        emit = (ctypes.c_int * (L * 8))()
+        n = (ctypes.c_int * L)()
+        h = (ctypes.c_int * L)(*[int(x) for x in hold]) if hold is not None else None
+        self._check(self.lib.faie2_lanes_spec_step(emit, n, h))
+        return [list(emit[l * 8:l * 8 + n[l]]) for l in range(L)]
+
     def hidden(self, nt):
         out = np.empty((nt, D), dtype=np.float32)
         self._check(self.lib.faie2_get_hidden(out.ctypes.data, nt))

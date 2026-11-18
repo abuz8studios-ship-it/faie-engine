@@ -14,7 +14,9 @@ interleaved M-RoPE positions (faie2_set_images). A request with pictures runs fr
   GET  /health /v1/models /props
 
 Decoding is greedy (lossless DFlash2 speculation in the engine); requests that ask for temperature > 0 are served
-greedily and the response says so in system_fingerprint. One engine, one request at a time (a lock queues others).
+greedily and the response says so in system_fingerprint. Default: one request at a time with prefix caching.
+Opt-in --lanes 2/4/8: bounded text-only microbatches, one native worker, fresh per-lane state, no prefix reuse.
+Lane mode rejects --vision and contexts over 4096; the default single-stream picture/cache paths are preserved.
 
 Prefix cache: attention K/V is positional and the engine can snapshot its recurrent state, so a new request reuses
 the longest already-computed prefix: the live state when the new prompt extends it, else the best snapshot.
@@ -47,6 +49,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "tests"))
 from faie2 import Faie2  # noqa: E402
 from faie2_tok import QwenTokenizer  # noqa: E402
 from episode_log import EpisodeLog  # noqa: E402
+from faie2_lanes_worker import LaneEngine, LaneBusy, LaneInvalid  # noqa: E402
 
 MODEL = r"E:\ABU\MODELS\llm\qwen3.8-27b-abliterated\Qwen3.8-27B-ABLITERATED-Q6_K.gguf"
 DRAFT = r"E:\ABU\MODELS\llm\qwen3.8-27b-dflash\dflash-Qwen3.8-27B-Q8_0.gguf"
@@ -190,9 +193,11 @@ def expand_pictures(prompt, grids):
 # engine with prefix cache
 
 class Engine:
-    def __init__(self, model, draft, ctx, nsnap, park_gb=0.0):
+    def __init__(self, model, draft, ctx, nsnap, park_gb=0.0, lanes=1):
         import ctypes
         self.eng = Faie2()
+        if lanes > 1:
+            self.eng.set_lanes(lanes)
         L = self.eng.lib
         for name, args in (("faie2_snapshot_alloc", [ctypes.c_int]), ("faie2_snapshot_save", [ctypes.c_int]),
                            ("faie2_snapshot_load", [ctypes.c_int])):
@@ -552,7 +557,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path in ("/health", "/v1/health"):
-            return self._json(200, {"status": "ok"})
+            return self._json(200, {"status": "ok", "lanes": getattr(ENG, "lanes", 1),
+                                     "queue_depth": ENG.pending.qsize() if isinstance(ENG, LaneEngine) else 0})
         if self.path == "/v1/models":
             return self._json(200, {"object": "list", "data": [{"id": ARGS.alias, "object": "model", "owned_by": "faie2"}]})
         if self.path == "/props":
@@ -563,6 +569,8 @@ class Handler(BaseHTTPRequestHandler):
         self._json(404, {"error": "not found"})
 
     def do_POST(self):
+        if isinstance(ENG, LaneEngine):
+            self.connection.settimeout(30)  # slow clients cannot retain a handler indefinitely
         try:
             req = self._body()
             route = {"/v1/chat/completions": self.chat, "/chat/completions": self.chat,
@@ -572,8 +580,17 @@ class Handler(BaseHTTPRequestHandler):
             if not route:
                 return self._json(404, {"error": "not found"})
             route(req)
-        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
-            pass
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, TimeoutError):
+            self.close_connection = True
+        except LaneBusy as e:
+            if getattr(self, "_sse_started", False):
+                self.wfile.write(b"data: " + json.dumps({"error": {"message": str(e), "type": "overloaded"}}).encode() + b"\n\ndata: [DONE]\n\n")
+                self.wfile.flush()
+                self.close_connection = True
+            else:
+                self._json(503, {"error": {"message": str(e), "type": "overloaded"}})
+        except LaneInvalid as e:
+            self._json(400, {"error": {"message": str(e), "type": "invalid_request_error"}})
         except ContextExceeded as e:
             self._json(400, {"error": {"message": str(e), "type": "invalid_request_error", "code": "context_length_exceeded"}})
         except Exception as e:  # report, keep serving
@@ -656,8 +673,10 @@ class Handler(BaseHTTPRequestHandler):
         kw = self._template_kwargs(req)
         thinking = kw.get("enable_thinking", True) is not False
         messages, paths = split_pictures(req["messages"], VISION.dir if VISION else tempfile.gettempdir())
+        if paths and isinstance(ENG, LaneEngine):
+            raise LaneInvalid("Lane mode is text-only; use the single-stream server for images")
         if paths and VISION is None:
-            raise ValueError("pictures are off on this server (--no-vision)")
+            raise ValueError("pictures are off on this server (FAIE has no picture encoder of its own yet)")
         text = TOK.render(normalize_messages(messages), tools=tools, **kw)
         prompt = TOK.encode(text)
         pictures, vis_ms = None, 0.0
@@ -713,6 +732,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"data: " + json.dumps(chunk, ensure_ascii=False).encode("utf-8") + b"\n\n")
             self.wfile.flush()
 
+        self._sse_started = True
         send({"role": "assistant", "content": ""})
 
         def on_tokens(ids):
@@ -751,19 +771,33 @@ def main():
     ap.add_argument("--port", type=int, default=8300)
     ap.add_argument("--ctx", type=int, default=65536)
     ap.add_argument("--snapshots", type=int, default=4)
+    ap.add_argument("--lanes", type=int, choices=(1, 2, 4, 8), default=1, help="opt-in text microbatch lanes; fresh cache per batch")
+    ap.add_argument("--batch-wait-ms", type=float, default=20.0, help="microbatch collection window, 0..100 ms")
     ap.add_argument("--alias", default="qwen3.8-27b-faie2")
     ap.add_argument("--mmproj", default=MMPROJ, help="the model's vision tower + projector (pictures)")
-    ap.add_argument("--no-vision", action="store_true", help="text only")
+    ap.add_argument("--vision", action="store_true", help="pictures on (opt-in: the only encoder today is engine/core's "
+                    "maya-vision, Project Maya's code, which Ahmad ruled 2026-11-09 is not ours and is never run)")
     ap.add_argument("--vision-cpu", action="store_true", help="run the picture encoder on the CPU")
     ap.add_argument("--park-gb", type=float, default=12.0, help="host RAM for parked sessions; 0 turns parking off")
     ap.add_argument("--journal", default=os.path.join(HERE, "..", "learning", "episodes"), help="empty turns the journal off")
     ARGS = ap.parse_args()
+    if not 0 <= ARGS.batch_wait_ms <= 100:
+        ap.error("--batch-wait-ms must be between 0 and 100")
+    if ARGS.lanes > 1 and ARGS.vision:
+        ap.error("lane mode is text-only; use --lanes 1 for images")
+    if ARGS.lanes > 1 and ARGS.ctx > 4096:
+        ap.error("lane mode currently supports at most 4096 context tokens per lane")
     JOURNAL = EpisodeLog(ARGS.journal) if ARGS.journal else None
     TOK = QwenTokenizer(ARGS.model)
     EOS = TOK.eos
-    ENG = Engine(ARGS.model, ARGS.draft, ARGS.ctx, ARGS.snapshots, ARGS.park_gb)
-    if not ARGS.no_vision and os.path.exists(ARGS.mmproj) and os.path.exists(VISION_EXE) and ENG.has_images:
+    ENG = Engine(ARGS.model, ARGS.draft, ARGS.ctx, ARGS.snapshots if ARGS.lanes == 1 else 0,
+                 ARGS.park_gb if ARGS.lanes == 1 else 0, lanes=ARGS.lanes)
+    if ARGS.lanes > 1:
+        ENG = LaneEngine(ENG, ARGS.lanes, EOS, wait_ms=ARGS.batch_wait_ms)
+    if ARGS.vision and os.path.exists(ARGS.mmproj) and os.path.exists(VISION_EXE) and ENG.has_images:
         VISION = Vision(ARGS.mmproj, ARGS.model, gpu=not ARGS.vision_cpu)
+    # Eight simultaneous clients must not overflow Python's five-connection default backlog.
+    ThreadingHTTPServer.request_queue_size = 128
     srv = ThreadingHTTPServer((ARGS.host, ARGS.port), Handler)
     print(f"FAIE2 server ready on http://{ARGS.host}:{ARGS.port}  ctx={ARGS.ctx} snapshots={ARGS.snapshots} "
           f"load {ENG.load_s:.1f} s  GPU={os.environ.get('CUDA_VISIBLE_DEVICES', 'default')}  "

@@ -19,6 +19,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from serve import win_py_engine  # noqa: E402,F401  (Windows starts the .py engine through Python)
 from serve.frontend import ChatTemplate  # noqa: E402
 from serve.responses import normalize_request  # noqa: E402
 from serve.server import (LOGPROB_FLOOR, ByteTokenizer, LpToken, MockEngine, Service, StrataEngine,  # noqa: E402

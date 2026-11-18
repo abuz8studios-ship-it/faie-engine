@@ -47,6 +47,12 @@ constexpr int MAXP    = 64;      // max tokens per prefill forward (8 groups of 
 constexpr int IMG_MAX_ROWS = 8192; // picture embedding rows one context can hold (a 1280x720 shot is 920)
 constexpr int N_RECR  = 48;
 constexpr int N_ATTN  = 16;
+// Lanes: up to MAXL independent sequences share one forward. Lane l owns token rows l*LANE_ROWS .. +7 of a block
+// and its own recurrent state and K/V caches, laid out lane-major, so lane 0 is the single stream of every older call.
+constexpr int LANE_ROWS = 8;
+constexpr int MAXL      = 8;        // MAXL * LANE_ROWS = MAXP rows per forward
+constexpr size_t LANE_CONV = (size_t) N_RECR * 3 * CONVCH;       // floats of conv state per lane
+constexpr size_t LANE_SSM  = (size_t) N_RECR * NVH * DS * DS;    // floats of DeltaNet state per lane
 constexpr float EPS        = 1e-6f;
 constexpr float ROPE_BASE  = 10000000.0f;
 
@@ -1546,8 +1552,106 @@ __global__ void __launch_bounds__(256) k_q6k_gemm_r(const uint8_t * __restrict__
         }
 }
 
-// out = 0 + p0 + ... + p7 in that order (the 8-token kernel's warp-reduction order), then the SegList epilogue.
-// grid ceil(rows * nt / 256), 256 threads
+// Q8_0 twin of k_q6k_gemm_r for the drafter: CTA (group, w) computes partial w (superblocks w, w+8, ...) of 8
+// adjacent row tiles against activations staged once in shared memory. k_q8_mma_n sums its 8 warp partials in the
+// same order k_gemm_reduce does, so the results are the same bits; with 8 lanes the drafter runs 64 rows a step.
+template <int NG>
+__global__ void __launch_bounds__(256) k_q8_gemm_r(const uint8_t * __restrict__ W, int rows, int cols,
+                                                  const __half * __restrict__ x16, float * __restrict__ partial) {
+    extern __shared__ __align__(16) __half gr_smem[];
+    constexpr int NT = 8 * NG;
+    const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
+    const int g = lane >> 2, q = lane & 3;
+    const int tiles = rows / 16;
+    const int tile = blockIdx.x * 8 + warp;
+    const bool live = tile < tiles;
+    const int w = blockIdx.y;
+    const int nsb = cols >> 8;
+    float acc[NG][4];
+#pragma unroll
+    for (int j = 0; j < NG; ++j) acc[j][0] = acc[j][1] = acc[j][2] = acc[j][3] = 0.0f;
+
+    auto stage = [&](int ib, int buf) {   // activations [NT tokens][256 cols of superblock ib] -> smem
+        __half * dst = gr_smem + (size_t) buf * NT * GR_BSTRIDE;
+        for (int i = threadIdx.x; i < NT * 32; i += 256) {
+            const int t = i >> 5, v = i & 31;
+            cp_async16(dst + t * GR_BSTRIDE + v * 8, x16 + (size_t) t * cols + ib * 256 + v * 8);
+        }
+        cp_async_commit();
+    };
+    struct Blk { uint4 v[8]; uint4 sg, sg8; };
+    auto fetch = [&](int sb, Blk & b) {
+        const uint8_t * base = W + ((size_t) tile * nsb + sb) * Q8T_BYTES;
+        const uint4 * lp = (const uint4 *) base + lane;
+#pragma unroll
+        for (int i = 0; i < 8; ++i) b.v[i] = __ldg(lp + i * 32);
+        b.sg = __ldg((const uint4 *) (base + 4096 + g * 16));
+        b.sg8 = __ldg((const uint4 *) (base + 4096 + (g + 8) * 16));
+    };
+    Blk cur, nxt;
+    if (live && w < nsb) fetch(w, cur);
+    pdl_trigger();
+    pdl_wait();
+    if (w < nsb) stage(w, 0);
+    int buf = 0;
+    for (int ib = w; ib < nsb; ib += 8) {
+        const bool more = ib + 8 < nsb;
+        if (more) {
+            stage(ib + 8, buf ^ 1);
+            if (live) fetch(ib + 8, nxt);
+            cp_async_wait1();
+        } else {
+            cp_async_wait0();
+        }
+        __syncthreads();
+        if (live) {
+            const __half * xs = gr_smem + (size_t) buf * NT * GR_BSTRIDE + g * GR_BSTRIDE + 2 * q;
+            uint32_t wv[32];
+#pragma unroll
+            for (int i = 0; i < 8; ++i) {
+                wv[4 * i + 0] = cur.v[i].x; wv[4 * i + 1] = cur.v[i].y; wv[4 * i + 2] = cur.v[i].z; wv[4 * i + 3] = cur.v[i].w;
+            }
+            const __half * dg = (const __half *) &cur.sg;
+            const __half * dg8 = (const __half *) &cur.sg8;
+#pragma unroll
+            for (int c = 0; c < 16; ++c) {
+                uint32_t a[4];
+                q8_to_half2(wv[2 * c], a[0], a[2]);
+                q8_to_half2(wv[2 * c + 1], a[1], a[3]);
+                const float s0 = __half2float(dg[c >> 1]);
+                const float s1 = __half2float(dg8[c >> 1]);
+#pragma unroll
+                for (int j = 0; j < NG; ++j) {
+                    const __half * xb = xs + j * 8 * GR_BSTRIDE + c * 16;
+                    uint32_t b[2];
+                    b[0] = *(const uint32_t *) xb;
+                    b[1] = *(const uint32_t *) (xb + 8);
+                    float dd[4];
+                    mma_16816(dd, a, b);
+                    acc[j][0] += s0 * dd[0];
+                    acc[j][1] += s0 * dd[1];
+                    acc[j][2] += s1 * dd[2];
+                    acc[j][3] += s1 * dd[3];
+                }
+            }
+            cur = nxt;
+        }
+        __syncthreads();   // everyone is done with this buffer before it is refilled
+        buf ^= 1;
+    }
+    if (!live) return;
+    float * pw = partial + (size_t) w * NT * rows;
+#pragma unroll
+    for (int j = 0; j < NG; ++j)
+#pragma unroll
+        for (int i = 0; i < 4; ++i) {
+            const int row = tile * 16 + g + 8 * (i >> 1);
+            const int t = 8 * j + 2 * q + (i & 1);
+            pw[(size_t) t * rows + row] = acc[j][i];
+        }
+}
+
+// out = 0 + p0 + ... + p7 in that order (the 8-token kernel's warp-reduction order), then the SegList epilogue.// grid ceil(rows * nt / 256), 256 threads
 __global__ void k_gemm_reduce(const float * __restrict__ partial, int rows, int ntp, int nt, SegList segs, int accumulate) {
     PDL_ENTRY();
     const int idx = blockIdx.x * blockDim.x + threadIdx.x;
@@ -1613,6 +1717,10 @@ __global__ void k_gdn_conv(const float * __restrict__ qkv, const float * __restr
     PDL_ENTRY();
     const int c = blockIdx.x * blockDim.x + threadIdx.x;
     if (c >= CONVCH) return;
+    // lanes: grid y = lane; its rows start at y * LANE_ROWS and its state is LANE_CONV further on (y = 0: one stream)
+    qkv += (size_t) blockIdx.y * LANE_ROWS * CONVCH;
+    out += (size_t) blockIdx.y * LANE_ROWS * CONVCH;
+    state += (size_t) blockIdx.y * LANE_CONV;
     float h0 = state[c], h1 = state[CONVCH + c], h2 = state[2 * CONVCH + c];
     const float w0 = w[c * 4 + 0], w1 = w[c * 4 + 1], w2 = w[c * 4 + 2], w3 = w[c * 4 + 3];
     for (int t = 0; t < nt; ++t) {
@@ -1629,10 +1737,10 @@ __global__ void k_conv_commit(float * __restrict__ conv_state, const float * __r
     PDL_ENTRY();
     const int c = blockIdx.x * blockDim.x + threadIdx.x;
     if (c >= CONVCH) return;
-    float * st = conv_state + (size_t) blockIdx.y * 3 * CONVCH;
-    const float * qh = qkv_hist + (size_t) blockIdx.y * MAXP * CONVCH;
+    float * st = conv_state + (size_t) blockIdx.z * LANE_CONV + (size_t) blockIdx.y * 3 * CONVCH;   // grid z = lane
+    const float * qh = qkv_hist + (size_t) blockIdx.y * MAXP * CONVCH + (size_t) blockIdx.z * LANE_ROWS * CONVCH;
     float h0 = st[c], h1 = st[CONVCH + c], h2 = st[2 * CONVCH + c];
-    const int n = *d_ncommit;
+    const int n = d_ncommit[blockIdx.z];
     for (int t = 0; t < n; ++t) {
         h0 = h1; h1 = h2; h2 = qh[(size_t) t * CONVCH + c];
     }
@@ -1693,7 +1801,11 @@ __global__ void __launch_bounds__(128) k_gdn_recur(const float * __restrict__ co
     const int h = blockIdx.x, col = threadIdx.x, kh = h % NKH;
     __shared__ float ks[DS], qs[DS];
     float s[DS];
-    const float * Sh = S + (size_t) h * DS * DS;
+    co += (size_t) blockIdx.y * LANE_ROWS * CONVCH;   // grid y = lane (0: one stream)
+    g += (size_t) blockIdx.y * LANE_ROWS * NVH;
+    beta += (size_t) blockIdx.y * LANE_ROWS * NVH;
+    out += (size_t) blockIdx.y * LANE_ROWS * DINNER;
+    const float * Sh = S + (size_t) blockIdx.y * LANE_SSM + (size_t) h * DS * DS;
 #pragma unroll
     for (int i = 0; i < DS; ++i) s[i] = Sh[i * DS + col];
     for (int t = 0; t < nt; ++t) {
@@ -1714,11 +1826,11 @@ __global__ void __launch_bounds__(128) k_gdn_commit(const float * __restrict__ c
     PDL_ENTRY();
     const int h = blockIdx.x, layer = blockIdx.y, col = threadIdx.x, kh = h % NKH;
     __shared__ float ks[DS];
-    const int n = *d_ncommit;
-    float * Sh = S_all + ((size_t) layer * NVH + h) * DS * DS;
-    const float * co = co_hist + (size_t) layer * MAXP * CONVCH;
-    const float * g = g_hist + (size_t) layer * MAXP * NVH;
-    const float * beta = beta_hist + (size_t) layer * MAXP * NVH;
+    const int n = d_ncommit[blockIdx.z];   // grid z = lane
+    float * Sh = S_all + (size_t) blockIdx.z * LANE_SSM + ((size_t) layer * NVH + h) * DS * DS;
+    const float * co = co_hist + (size_t) layer * MAXP * CONVCH + (size_t) blockIdx.z * LANE_ROWS * CONVCH;
+    const float * g = g_hist + (size_t) layer * MAXP * NVH + (size_t) blockIdx.z * LANE_ROWS * NVH;
+    const float * beta = beta_hist + (size_t) layer * MAXP * NVH + (size_t) blockIdx.z * LANE_ROWS * NVH;
     float s[DS];
 #pragma unroll
     for (int i = 0; i < DS; ++i) s[i] = Sh[i * DS + col];
@@ -1793,16 +1905,16 @@ __global__ void k_rmsnorm_fh(const float * __restrict__ x, const float * __restr
 // DFlash2 dynamic 2-tap block conv: out[t] = (dyn_tap0 + base_tap0) * h[t] + (dyn_tap1 + base_tap1) * h[t-1],
 // h[-1] = 0, coefficients per (token, 16-channel group). Writes fp16 (next GEMV input) or adds into res.
 __global__ void k_df_conv(const float * __restrict__ h, const float * __restrict__ dyn, const float * __restrict__ base,
-                          int side, __half * __restrict__ out16, float * __restrict__ res) {
+                          int side, __half * __restrict__ out16, float * __restrict__ res, int rows) {
     PDL_ENTRY();
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i >= 8 * D) return;
+    if (i >= rows * D) return;
     const int t = i / D, e = i % D, g = e / 16;
     const float * dt = dyn + (size_t) t * DF_PROJ;
     const float w0 = __fadd_rn(dt[g + DF_NG * 0 + 2 * DF_NG * side], base[e + D * 0 + 2 * D * side]);
     const float w1 = __fadd_rn(dt[g + DF_NG * 1 + 2 * DF_NG * side], base[e + D * 1 + 2 * D * side]);
     const float v0 = h[i];
-    const float v1 = t > 0 ? h[i - D] : 0.0f;
+    const float v1 = t % LANE_ROWS > 0 ? h[i - D] : 0.0f;   // every lane's block starts with h[-1] = 0
     const float r = __fadd_rn(__fmul_rn(w0, v0), __fmul_rn(w1, v1));
     if (res) res[i] = __fadd_rn(r, res[i]);
     else out16[i] = __float2half(r);
@@ -1814,15 +1926,18 @@ __global__ void k_df_conv(const float * __restrict__ h, const float * __restrict
 __global__ void k_df_qk(const float * __restrict__ qf, const float * __restrict__ kf, const float * __restrict__ vf,
                         const float * __restrict__ qn_w, const float * __restrict__ kn_w, float * __restrict__ qout,
                         __half * __restrict__ Kc, __half * __restrict__ Vc, const int * __restrict__ d_pos0,
-                        const int * __restrict__ d_n) {
+                        const int * __restrict__ d_n, int lb, size_t lane_stride) {
     PDL_ENTRY();
     __shared__ float red[32];
     __shared__ float buf[DF_HD];
     const int t = blockIdx.x, hh = blockIdx.y, d = threadIdx.x;
     const bool is_q = hh < DF_NH;
-    if (!is_q && d_n && t >= *d_n) return;   // inject: only committed rows
+    const int ln = lb ? t / lb : 0, tl = t - ln * lb;   // lanes: row t is token tl of lane ln (lb = 0: one stream)
+    if (!is_q && d_n && tl >= d_n[ln]) return;   // inject: only committed rows
     if (is_q && !qout) return;
-    const int pos = *d_pos0 + t;
+    const int pos = d_pos0[ln] + tl;
+    Kc += (size_t) ln * lane_stride;
+    Vc += (size_t) ln * lane_stride;
     const float * src = is_q ? qf + (size_t) t * DF_QD + hh * DF_HD : kf + (size_t) t * DF_KD + (hh - DF_NH) * DF_HD;
     const float v = src[d];
     const float ss = block_sum<4>(v * v, red);
@@ -2025,7 +2140,11 @@ __global__ void k_df_scores(const uint8_t * __restrict__ sel_prev, const uint8_t
     __shared__ float cond[DF_SEL_R];
     const int i = blockIdx.x, p = blockIdx.y, tid = threadIdx.x;
     if (p == 0) return;
-    const int pred = p == 1 ? *d_anchor : cand[(p - 1) * DF_TOPK + i];
+    hid += (size_t) blockIdx.z * 8 * DF_SEL_R;   // grid z = lane
+    cand += blockIdx.z * 8 * DF_TOPK;
+    unary += blockIdx.z * 8 * DF_TOPK;
+    score += (size_t) blockIdx.z * 8 * DF_TOPK * DF_TOPK;
+    const int pred = p == 1 ? d_anchor[blockIdx.z] : cand[(p - 1) * DF_TOPK + i];
     cond[tid] = q8_row_elem(sel_prev, pred, tid) * hid[p * DF_SEL_R + tid];
     __syncthreads();
     const int warp = tid >> 5, lane = tid & 31;
@@ -2043,7 +2162,10 @@ __global__ void k_df_walk(const float * __restrict__ score, const int * __restri
                           int * __restrict__ block_tokens) {
     PDL_ENTRY();
     if (threadIdx.x) return;
-    block_tokens[0] = *d_anchor;
+    score += (size_t) blockIdx.x * 8 * DF_TOPK * DF_TOPK;   // grid x = lane
+    cand += blockIdx.x * 8 * DF_TOPK;
+    block_tokens += blockIdx.x * 8;
+    block_tokens[0] = d_anchor[blockIdx.x];
     int pred = 0;
     for (int p = 1; p < 8; ++p) {
         const float * s = score + ((size_t) p * DF_TOPK + pred) * DF_TOPK;
@@ -2058,13 +2180,16 @@ __global__ void k_df_walk(const float * __restrict__ score, const int * __restri
 __global__ void k_df_noise_tokens(const int * __restrict__ d_anchor, int * __restrict__ tok) {
     PDL_ENTRY();
     const int t = threadIdx.x;
-    if (t < 8) tok[t] = t == 0 ? *d_anchor : MASK_TOKEN;
+    if (t < 8) tok[blockIdx.x * 8 + t] = t == 0 ? d_anchor[blockIdx.x] : MASK_TOKEN;   // grid x = lane
 }
 
-// after accept: the bonus token becomes the next anchor
-__global__ void k_next_anchor(const int * __restrict__ out, int * __restrict__ d_anchor) {
+// after accept: the bonus token becomes the next anchor.  grid x = lane; a held lane keeps its anchor
+__global__ void k_next_anchor(const int * __restrict__ out, int * __restrict__ d_anchor, const int * __restrict__ hold) {
     PDL_ENTRY();
-    *d_anchor = out[out[0]];   // out = [n_emit, emit...]; emit[n_emit-1] is the bonus
+    if (threadIdx.x) return;
+    if (hold && hold[blockIdx.x]) return;
+    out += blockIdx.x * (1 + 2 * MAXT);
+    d_anchor[blockIdx.x] = out[out[0]];   // out = [n_emit, emit...]; emit[n_emit-1] is the bonus
 }
 
 // --- device-side greedy accept ---
@@ -2107,10 +2232,17 @@ __global__ void k_argmax_part(const float * __restrict__ logits, float * __restr
 // k = number of leading drafts that equal the target's argmax; emits d1..dk plus the bonus argmax of row k,
 // and commits k+1 tokens (t0, d1..dk). out = [n_emit, emit[0..7], argmax[0..7]].   1 block, 64 threads
 __global__ void k_accept(const float * __restrict__ pv, const int * __restrict__ pi, const int * __restrict__ tokens,
-                         int nt, int * __restrict__ d_ncommit, int * __restrict__ out) {
+                         int nt, int * __restrict__ d_ncommit, int * __restrict__ out, const int * __restrict__ hold) {
     PDL_ENTRY();
     __shared__ int am[MAXT];
     const int tid = threadIdx.x;
+    // grid x = lane: its 8 rows, its counters. A held lane reports what it would emit but commits nothing.
+    pv += blockIdx.x * LANE_ROWS * AM_PARTS;
+    pi += blockIdx.x * LANE_ROWS * AM_PARTS;
+    tokens += blockIdx.x * LANE_ROWS;
+    out += blockIdx.x * (1 + 2 * MAXT);
+    d_ncommit += blockIdx.x;
+    const bool held = hold && hold[blockIdx.x];
     if (tid < nt) {
         float bv = -INFINITY;
         int bi = INT_MAX;
@@ -2129,7 +2261,7 @@ __global__ void k_accept(const float * __restrict__ pv, const int * __restrict__
         out[1 + k] = am[k];
         out[0] = k + 1;
         for (int i = 0; i < MAXT; ++i) out[1 + MAXT + i] = i < nt ? am[i] : -1;
-        *d_ncommit = k + 1;
+        *d_ncommit = held ? 0 : k + 1;
     }
 }
 
@@ -2170,12 +2302,15 @@ __global__ void k_img_inject(const int * __restrict__ d_pos0, const int * __rest
 __global__ void k_qk_norm_rope(const float * __restrict__ qf, const float * __restrict__ kf, const float * __restrict__ vf,
                                const float * __restrict__ qn_w, const float * __restrict__ kn_w, float * __restrict__ qout,
                                __half * __restrict__ Kc, __half * __restrict__ Vc, const int * __restrict__ d_pos0,
-                               const int * __restrict__ mrope) {
+                               const int * __restrict__ mrope, int lb, size_t lane_stride) {
     PDL_ENTRY();
     __shared__ float red[32];
     __shared__ float buf[HD];
     const int t = blockIdx.x, hh = blockIdx.y, d = threadIdx.x;
-    const int pos = *d_pos0 + t;
+    const int ln = lb ? t / lb : 0;   // lanes: row t is token t - ln * lb of lane ln (lb = 0: one stream)
+    const int pos = d_pos0[ln] + (t - ln * lb);
+    Kc += (size_t) ln * lane_stride;
+    Vc += (size_t) ln * lane_stride;
     const bool is_q = hh < NH;
     const float * src = is_q ? qf + (size_t) t * (NH * 2 * HD) + hh * 2 * HD : kf + (size_t) t * (NKV * HD) + (hh - NH) * HD;
     const float v = src[d];
@@ -2290,7 +2425,8 @@ template <int HDv, int GROUP, bool DRAFT>
 __global__ void __launch_bounds__(FA_W * 32) k_fa_split(const float * __restrict__ q, int q_stride,
                                                          const __half * __restrict__ Kc, const __half * __restrict__ Vc,
                                                          int nkv, const int * __restrict__ d_pos0, int nt, int ntok,
-                                                         float * __restrict__ part_o, float * __restrict__ part_ml) {
+                                                         float * __restrict__ part_o, float * __restrict__ part_ml,
+                                                         int lb, size_t lane_stride) {
     PDL_ENTRY();
     using SM = FaSmem<HDv>;
     constexpr int HDP = SM::HDP, PP = SM::PP, NTO = HDv / 32;
@@ -2308,17 +2444,22 @@ __global__ void __launch_bounds__(FA_W * 32) k_fa_split(const float * __restrict
     const int split = blockIdx.x, kvh = blockIdx.y, mt = blockIdx.z;
     const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
     const int g = lane >> 2, qd = lane & 3;
-    const int P = *d_pos0;
+    // lanes (lb = 8 tokens per lane): 8 * GROUP rows are whole m-tiles, so one CTA serves one lane: its positions,
+    // its cache. t stays the row's place in the block (q, outputs); tl is the token's place in its own sequence.
+    const int ln = lb ? (mt * 16 / GROUP) / lb : 0;
+    const int P = d_pos0[ln];
+    Kc += (size_t) ln * lane_stride;
+    Vc += (size_t) ln * lane_stride;
     const float scale = rsqrtf((float) HDv);
 
     // per-row key ranges; CTA bounds
     int hi_max = 0, lo_min = INT_MAX;
 #pragma unroll 1
     for (int i = 0; i < 16; ++i) {
-        const int r = mt * 16 + i, t = r / GROUP;
+        const int r = mt * 16 + i, t = r / GROUP, tl = t - ln * lb;
         int lo, hi;
-        if (DRAFT) { lo = max(0, P + t - (DF_SWA - 1)); hi = P + 8; }
-        else if (t < nt) { lo = 0; hi = P + t + 1; }
+        if (DRAFT) { lo = max(0, P + tl - (DF_SWA - 1)); hi = P + 8; }
+        else if (t < nt) { lo = 0; hi = P + tl + 1; }
         else { lo = 0; hi = 0; }
         if (tid == 0) { row_lo[i] = lo; row_hi[i] = hi; }
         if (hi > lo) { hi_max = max(hi_max, hi); lo_min = min(lo_min, lo); }
@@ -2480,7 +2621,7 @@ __global__ void __launch_bounds__(FA_W * 32) k_fa_split(const float * __restrict
 template <int HDv, int GROUP, bool DRAFT>
 __global__ void k_fa_combine(const float * __restrict__ part_o, const float * __restrict__ part_ml,
                              const float * __restrict__ qf, __half * __restrict__ out, int out_stride,
-                             const int * __restrict__ d_pos0, int nt, int ntok) {
+                             const int * __restrict__ d_pos0, int nt, int ntok, int lb) {
     PDL_ENTRY();
     const int R = ntok * GROUP;
     const int t = blockIdx.x, h = blockIdx.y, d = threadIdx.x;
@@ -2489,8 +2630,9 @@ __global__ void k_fa_combine(const float * __restrict__ part_o, const float * __
         *dst = __float2half(0.0f);
         return;
     }
-    const int P = *d_pos0;
-    const int hi = DRAFT ? P + 8 : P + t + 1;
+    const int ln = lb ? t / lb : 0;
+    const int P = d_pos0[ln];
+    const int hi = DRAFT ? P + 8 : P + (t - ln * lb) + 1;
     const int ns = min(FA_SPLIT, (hi + FA_CH - 1) / FA_CH);
     const int kvh = h / GROUP, r = t * GROUP + h % GROUP;
     float M = -INFINITY;
@@ -2633,7 +2775,22 @@ struct Engine {
     float * sk_partial = nullptr;  // split-K partial tiles of the v4 GEMVs
     int * sk_counter = nullptr;    // per-tile arrival counters, back to zero after every launch
 
+    // lanes (faie2_set_lanes before faie2_load): state and caches hold `lanes` copies, lane 0 first
+    int lanes = 1;
+    int lnp[MAXL] = {};            // n_past of lanes 1..; lane 0 is n_past
+    size_t lane_kv = 0;            // halfs of target K (or V) per lane: N_ATTN * max_ctx * NKV * HD
+    size_t lane_dkv = 0;           // halfs of drafter K (or V) per lane: DF_L * max_ctx * DF_KD
+    int * d_hold = nullptr;        // [MAXL] 1 = lane commits nothing this step
+    int * h_lane = nullptr;        // pinned staging: [MAXL] pos0 | [MAXL] ncommit | [MAXL] hold | [MAXL] anchors
+    int active = 1;                // lanes in use: the first 'active' of 'lanes' (faie2_lanes_set_active)
+    cudaGraphExec_t graph_lfwd[MAXL + 1] = {}, graph_lspec[MAXL + 1] = {};   // per active lane count
+    int & np(int l) { return l ? lnp[l] : n_past; }
+
     void drop_graphs() {
+        for (int n = 0; n <= MAXL; ++n) {
+            if (graph_lfwd[n]) { cudaGraphExecDestroy(graph_lfwd[n]); graph_lfwd[n] = nullptr; }
+            if (graph_lspec[n]) { cudaGraphExecDestroy(graph_lspec[n]); graph_lspec[n] = nullptr; }
+        }
         for (int n = 0; n <= MAXP; ++n)
             for (int l = 0; l < 2; ++l)
                 if (graph[n][l]) { cudaGraphExecDestroy(graph[n][l]); graph[n][l] = nullptr; }
@@ -2650,6 +2807,7 @@ struct Engine {
         if (h_pos0) cudaFreeHost(h_pos0);
         if (h_tokens) cudaFreeHost(h_tokens);
         if (h_out) cudaFreeHost(h_out);
+        if (h_lane) cudaFreeHost(h_lane);
         if (ev0) cudaEventDestroy(ev0);
         if (ev1) cudaEventDestroy(ev1);
         if (stream) cudaStreamDestroy(stream);
@@ -2909,14 +3067,19 @@ static void gemv4(const Engine & e, bool q8, const Q6 & q, const __half * x16, c
 static float * g_gr_partial = nullptr;   // [8][MAXP][GR_MAX_ROWS] residue partials of k_q6k_gemm_r (engine-owned)
 constexpr int GR_MAX_ROWS = 2 * FF;      // widest prefill GEMM: gate_up
 static bool g_gemm_r = true;             // prefill Q6_K GEMM: residue CTAs (true) or k_q6k_mma_n (false)
+static bool g_q8_gemm_r = true;          // drafter Q8 GEMM through residue CTAs too (faie2_set_q8_gemm_r)
+static int g_gr_rows = GR_MAX_ROWS;      // rows the partials buffer holds; VOCAB with lanes, so the LM head runs there too
 
 template <int NG> static size_t gr_smem_bytes() { return (size_t) 2 * 8 * NG * GR_BSTRIDE * sizeof(__half); }
 
 template <int NG> static void gemm_n_ng(bool q8, const Q6 & q, const __half * x16, const SegList & sl, int nt, bool acc,
                                         cudaStream_t s) {
-    if (q8) {
+    if (q8 && g_gemm_r && g_q8_gemm_r && q.rows <= g_gr_rows) {
+        launch_gemv(k_q8_gemm_r<NG>, dim3((q.rows / 16 + 7) / 8, 8), dim3(256), gr_smem_bytes<NG>(), s, q.w, q.rows, q.cols, x16, g_gr_partial);
+        launch(k_gemm_reduce, dim3((q.rows * nt + 255) / 256), dim3(256), 0, s, (const float *) g_gr_partial, q.rows, 8 * NG, nt, sl, acc ? 1 : 0);
+    } else if (q8) {
         launch_gemv(k_q8_mma_n<NG>, dim3(q.rows / 16), dim3(256), 0, s, q.w, q.rows, q.cols, x16, sl, nt, acc ? 1 : 0);
-    } else if (g_gemm_r && q.rows <= GR_MAX_ROWS) {
+    } else if (g_gemm_r && q.rows <= g_gr_rows) {
         launch_gemv(k_q6k_gemm_r<NG>, dim3((q.rows / 16 + 7) / 8, 8), dim3(256), gr_smem_bytes<NG>(), s, q.w, q.rows, q.cols, x16, g_gr_partial);
         launch(k_gemm_reduce, dim3((q.rows * nt + 255) / 256), dim3(256), 0, s, (const float *) g_gr_partial, q.rows, 8 * NG, nt, sl, acc ? 1 : 0);
     } else {
@@ -2926,6 +3089,7 @@ template <int NG> static void gemm_n_ng(bool q8, const Q6 & q, const __half * x1
 
 template <int NG> static int gr_set_smem() {
     CK(cudaFuncSetAttribute(k_q6k_gemm_r<NG>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int) gr_smem_bytes<NG>()));
+    CK(cudaFuncSetAttribute(k_q8_gemm_r<NG>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int) gr_smem_bytes<NG>()));
     return 0;
 }
 
@@ -2957,18 +3121,20 @@ static void gemv_q8(const Engine & e, const Q6 & q, const __half * x16, std::ini
 
 static size_t attn_smem(const Engine & e) { return (size_t) (HD + e.max_ctx) * sizeof(float); }
 
-constexpr size_t FA_O_FLOATS = std::max((size_t) NKV * FA_SPLIT * MAXP * (NH / NKV) * HD, (size_t) DF_NKV * FA_SPLIT * 8 * (DF_NH / DF_NKV) * DF_HD);
-constexpr size_t FA_ML_FLOATS = std::max((size_t) NKV * FA_SPLIT * MAXP * (NH / NKV) * 2, (size_t) DF_NKV * FA_SPLIT * 8 * (DF_NH / DF_NKV) * 2);
+// drafter blocks are 8 rows per lane, so up to MAXP rows too
+constexpr size_t FA_O_FLOATS = std::max((size_t) NKV * FA_SPLIT * MAXP * (NH / NKV) * HD, (size_t) DF_NKV * FA_SPLIT * MAXP * (DF_NH / DF_NKV) * DF_HD);
+constexpr size_t FA_ML_FLOATS = std::max((size_t) NKV * FA_SPLIT * MAXP * (NH / NKV) * 2, (size_t) DF_NKV * FA_SPLIT * MAXP * (DF_NH / DF_NKV) * 2);
 static bool g_legacy_attn_available = true;
 static int g_attn_version = 2;   // 1: per-(token, head) kernels, 2: split-KV tensor-core (faie2_set_attn_version)
 
-// enqueue one forward of nt tokens whose embeddings are already in e.x; positions come from d_pos0.
-// Each GEMV reads e.x16, which the previous kernel wrote; the output projections add into e.x directly.
-static void enqueue_forward(Engine & e, int nt, bool want_logits) {
+// L = 0: one stream of nt tokens (lane 0). L > 0: L lanes of LANE_ROWS rows each, nt = L * LANE_ROWS; the weight
+// reads are shared, the per-sequence kernels (conv, delta rule, rope, attention) take the lane from their grid.
+static void enqueue_forward(Engine & e, int nt, bool want_logits, int L = 0) {
     cudaStream_t s = e.stream;
     const int rows = (nt + 7) / 8 * 8;   // padded token rows (8 for a verify block, up to MAXP in prefill)
+    const int lb = L ? LANE_ROWS : 0, ny = L ? L : 1, snt = L ? LANE_ROWS : nt;   // snt: tokens per sequence
     launch(k_embed_q6k, dim3(nt), dim3(256), 0, s, e.d_tokens, e.tok_dev, e.x);
-    launch(k_img_inject, dim3(nt), dim3(256), 0, s, e.d_pos0, e.d_img_map, e.d_img, e.x);
+    if (!L) launch(k_img_inject, dim3(nt), dim3(256), 0, s, e.d_pos0, e.d_img_map, e.d_img, e.x);   // lanes are text-only
     int ir = 0, ia = 0, ifeat = 0;
     for (int il = 0; il < e.layer_limit; ++il) {
         const LayerW & w = e.L[il];
@@ -2983,10 +3149,10 @@ static void enqueue_forward(Engine & e, int nt, bool want_logits) {
             float * gh = e.g_hist + (size_t) ir * MAXP * NVH;
             float * bh = e.beta_hist + (size_t) ir * MAXP * NVH;
             gemv_seg(e, w.in_proj, {{CONVCH, qkvh}, {DINNER, e.big2}, {NVH, e.b_raw}, {NVH, e.a_raw}}, nt, false, s);
-            launch(k_gdn_conv, dim3((CONVCH + 255) / 256), dim3(256), 0, s, qkvh, e.conv_state + (size_t) ir * 3 * CONVCH, w.conv_w, coh, nt);
+            launch(k_gdn_conv, dim3((CONVCH + 255) / 256, ny), dim3(256), 0, s, qkvh, e.conv_state + (size_t) ir * 3 * CONVCH, w.conv_w, coh, snt);
             launch(k_l2norm_qk, dim3(nt, 2 * NKH), dim3(DS), 0, s, coh);
             launch(k_gdn_gates, dim3((nt * NVH + 255) / 256), dim3(256), 0, s, e.a_raw, e.b_raw, w.dt_bias, w.ssm_a, gh, bh, nt * NVH);
-            launch(k_gdn_recur, dim3(NVH), dim3(DS), 0, s, coh, gh, bh, e.ssm_state + (size_t) ir * NVH * DS * DS, e.o, nt);
+            launch(k_gdn_recur, dim3(NVH, ny), dim3(DS), 0, s, coh, gh, bh, e.ssm_state + (size_t) ir * NVH * DS * DS, e.o, snt);
             launch(k_gated_norm_h, dim3(rows, NVH), dim3(DS), 0, s, e.o, e.big2, w.ssm_norm, e.x16, nt);
             gemv_seg(e, w.out_proj, {{D, e.x}}, nt, true, s);
             ++ir;
@@ -2994,11 +3160,12 @@ static void enqueue_forward(Engine & e, int nt, bool want_logits) {
             gemv_seg(e, w.in_proj, {{NH * 2 * HD, e.big1}, {NKV * HD, e.kbuf}, {NKV * HD, e.vbuf}}, nt, false, s);
             __half * Kc = e.Kc + (size_t) ia * e.max_ctx * NKV * HD;
             __half * Vc = e.Vc + (size_t) ia * e.max_ctx * NKV * HD;
-            launch(k_qk_norm_rope, dim3(nt, NH + NKV), dim3(HD), 0, s, e.big1, e.kbuf, e.vbuf, w.q_norm, w.k_norm, e.qbuf, Kc, Vc, e.d_pos0, e.d_mrope);
+            launch(k_qk_norm_rope, dim3(nt, NH + NKV), dim3(HD), 0, s, e.big1, e.kbuf, e.vbuf, w.q_norm, w.k_norm, e.qbuf, Kc, Vc, e.d_pos0, e.d_mrope,
+                   lb, e.lane_kv);
             if (g_attn_version == 2) {
                 launch_attn(k_fa_split<HD, NH / NKV, false>, dim3(FA_SPLIT, NKV, rows * (NH / NKV) / 16), dim3(FA_W * 32), FaSmem<HD>::BYTES, s,
-                       e.qbuf, NH * HD, Kc, Vc, NKV, e.d_pos0, nt, rows, e.fa_o, e.fa_ml);
-                launch_attn(k_fa_combine<HD, NH / NKV, false>, dim3(rows, NH), dim3(HD), 0, s, e.fa_o, e.fa_ml, e.big1, e.x16, NH * HD, e.d_pos0, nt, rows);
+                       e.qbuf, NH * HD, Kc, Vc, NKV, e.d_pos0, nt, rows, e.fa_o, e.fa_ml, lb, e.lane_kv);
+                launch_attn(k_fa_combine<HD, NH / NKV, false>, dim3(rows, NH), dim3(HD), 0, s, e.fa_o, e.fa_ml, e.big1, e.x16, NH * HD, e.d_pos0, nt, rows, lb);
             } else {
                 launch(k_attn, dim3(rows, NH), dim3(256), attn_smem(e), s, e.qbuf, Kc, Vc, e.big1, e.x16, e.d_pos0, nt);
             }
@@ -3016,80 +3183,87 @@ static void enqueue_forward(Engine & e, int nt, bool want_logits) {
     }
 }
 
-// fold the first *d_ncommit tokens of the last forward into the recurrent state
-static void enqueue_commit(Engine & e) {
-    launch(k_conv_commit, dim3((CONVCH + 255) / 256, e.n_recr_run), dim3(256), 0, e.stream, e.conv_state, e.qkv_hist, e.d_ncommit);
-    launch(k_gdn_commit, dim3(NVH, e.n_recr_run), dim3(DS), 0, e.stream, e.co_hist, e.g_hist, e.beta_hist, e.ssm_state, e.d_ncommit);
+// fold the first d_ncommit[lane] tokens of the last forward into the recurrent state
+static void enqueue_commit(Engine & e, int L = 0) {
+    const int nz = L ? L : 1;
+    launch(k_conv_commit, dim3((CONVCH + 255) / 256, e.n_recr_run, nz), dim3(256), 0, e.stream, e.conv_state, e.qkv_hist, e.d_ncommit);
+    launch(k_gdn_commit, dim3(NVH, e.n_recr_run, nz), dim3(DS), 0, e.stream, e.co_hist, e.g_hist, e.beta_hist, e.ssm_state, e.d_ncommit);
 }
 
 // drafter KV for the committed rows: g = rmsnorm(fc(features)); per layer K = rope(knorm(Wk g)), V = Wv g
 // at positions d_pos0 .. d_pos0 + n_commit - 1 (no attn_norm on g, as in dflash.cpp's injection path)
-static void enqueue_inject(Engine & e, int rows = 8) {
+static void enqueue_inject(Engine & e, int rows = 8, int L = 0) {
     Drafter & d = *e.df;
     cudaStream_t s = e.stream;
+    const int lb = L ? LANE_ROWS : 0;
     gemv_q8(e, d.fc, d.feat16, {{D, d.genc}}, s, rows);
     launch(k_rmsnorm_fh, dim3(rows), dim3(1024), 0, s, d.genc, d.enc_norm, nullptr, e.x16, D);
     for (int l = 0; l < DF_L; ++l) {
         const DLayerW & w = d.L[l];
         gemv_q8(e, w.wkv, e.x16, {{DF_KD, d.k}, {DF_KD, d.v}}, s, rows);
         launch(k_df_qk, dim3(rows, DF_NH + DF_NKV), dim3(DF_HD), 0, s, nullptr, d.k, d.v, nullptr, w.k_norm, nullptr,
-               d.DK + (size_t) l * e.max_ctx * DF_KD, d.DV + (size_t) l * e.max_ctx * DF_KD, e.d_pos0, e.d_ncommit);
+               d.DK + (size_t) l * e.max_ctx * DF_KD, d.DV + (size_t) l * e.max_ctx * DF_KD, e.d_pos0, e.d_ncommit, lb, e.lane_dkv);
     }
 }
 
 // noise block [anchor, MASK x 7] at positions d_pos0 .. +7 -> logits -> top-16 lattice -> greedy walk.
 // Writes the verify block [anchor, d1..d7] into e.d_tokens. Block K/V go to scratch cache slots >= n_past.
-static void enqueue_draft(Engine & e) {
+// L lanes: one block per lane, R = 8 L rows through the same weight reads.
+static void enqueue_draft(Engine & e, int L = 0) {
     Drafter & d = *e.df;
     cudaStream_t s = e.stream;
-    const int ew = (8 * D + 255) / 256;
-    launch(k_df_noise_tokens, dim3(1), dim3(32), 0, s, e.d_anchor, d.tok);
-    launch(k_embed_q6k, dim3(8), dim3(256), 0, s, d.tok, e.tok_dev, d.x);
+    const int lb = L ? LANE_ROWS : 0, nl = L ? L : 1, R = 8 * nl;
+    const int ew = (R * D + 255) / 256;
+    launch(k_df_noise_tokens, dim3(nl), dim3(32), 0, s, e.d_anchor, d.tok);
+    launch(k_embed_q6k, dim3(R), dim3(256), 0, s, d.tok, e.tok_dev, d.x);
     for (int l = 0; l < DF_L; ++l) {
         const DLayerW & w = d.L[l];
         __half * DK = d.DK + (size_t) l * e.max_ctx * DF_KD;
         __half * DV = d.DV + (size_t) l * e.max_ctx * DF_KD;
-        launch(k_rmsnorm_fh, dim3(8), dim3(1024), 0, s, d.x, w.attn_norm, d.h, e.x16, D);
-        gemv_q8(e, w.attn_proj, e.x16, {{DF_PROJ, d.dyn}}, s);
-        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.h, d.dyn, w.attn_base, 0, e.x16, nullptr);
-        gemv_q8(e, w.wq, e.x16, {{DF_QD, d.q}}, s);
-        gemv_q8(e, w.wkv, e.x16, {{DF_KD, d.k}, {DF_KD, d.v}}, s);
-        launch(k_df_qk, dim3(8, DF_NH + DF_NKV), dim3(DF_HD), 0, s, d.q, d.k, d.v, w.q_norm, w.k_norm, d.qr, DK, DV, e.d_pos0, nullptr);
+        launch(k_rmsnorm_fh, dim3(R), dim3(1024), 0, s, d.x, w.attn_norm, d.h, e.x16, D);
+        gemv_q8(e, w.attn_proj, e.x16, {{DF_PROJ, d.dyn}}, s, R);
+        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.h, d.dyn, w.attn_base, 0, e.x16, nullptr, R);
+        gemv_q8(e, w.wq, e.x16, {{DF_QD, d.q}}, s, R);
+        gemv_q8(e, w.wkv, e.x16, {{DF_KD, d.k}, {DF_KD, d.v}}, s, R);
+        launch(k_df_qk, dim3(R, DF_NH + DF_NKV), dim3(DF_HD), 0, s, d.q, d.k, d.v, w.q_norm, w.k_norm, d.qr, DK, DV, e.d_pos0, nullptr,
+               lb, e.lane_dkv);
         if (g_attn_version == 2) {
-            launch_attn(k_fa_split<DF_HD, DF_NH / DF_NKV, true>, dim3(FA_SPLIT, DF_NKV, 8 * (DF_NH / DF_NKV) / 16), dim3(FA_W * 32),
-                   FaSmem<DF_HD>::BYTES, s, d.qr, DF_QD, DK, DV, DF_NKV, e.d_pos0, 8, 8, e.fa_o, e.fa_ml);
-            launch_attn(k_fa_combine<DF_HD, DF_NH / DF_NKV, true>, dim3(8, DF_NH), dim3(DF_HD), 0, s, e.fa_o, e.fa_ml, (const float *) nullptr,
-                   e.x16, DF_QD, e.d_pos0, 8, 8);
+            launch_attn(k_fa_split<DF_HD, DF_NH / DF_NKV, true>, dim3(FA_SPLIT, DF_NKV, R * (DF_NH / DF_NKV) / 16), dim3(FA_W * 32),
+                   FaSmem<DF_HD>::BYTES, s, d.qr, DF_QD, DK, DV, DF_NKV, e.d_pos0, R, R, e.fa_o, e.fa_ml, lb, e.lane_dkv);
+            launch_attn(k_fa_combine<DF_HD, DF_NH / DF_NKV, true>, dim3(R, DF_NH), dim3(DF_HD), 0, s, e.fa_o, e.fa_ml, (const float *) nullptr,
+                   e.x16, DF_QD, e.d_pos0, R, R, lb);
         } else {
             launch(k_df_attn, dim3(8, DF_NH), dim3(DF_HD), (DF_HD + DF_SWA + 8) * sizeof(float), s, d.qr, DK, DV, e.x16, e.d_pos0);
         }
-        gemv_q8(e, w.wo, e.x16, {{D, d.tmp}}, s);
-        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.tmp, d.dyn, w.attn_base, 1, nullptr, d.x);
-        launch(k_rmsnorm_fh, dim3(8), dim3(1024), 0, s, d.x, w.ffn_norm, d.h, e.x16, D);
-        gemv_q8(e, w.ffn_proj, e.x16, {{DF_PROJ, d.dyn}}, s);
-        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.h, d.dyn, w.ffn_base, 0, e.x16, nullptr);
-        gemv_q8(e, w.gate_up, e.x16, {{FF, d.g}, {FF, d.u}}, s);
-        launch(k_swiglu8_h, dim3((8 * FF + 255) / 256), dim3(256), 0, s, d.g, d.u, e.x16, FF);
-        gemv_q8(e, w.down, e.x16, {{D, d.tmp}}, s);
-        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.tmp, d.dyn, w.ffn_base, 1, nullptr, d.x);
+        gemv_q8(e, w.wo, e.x16, {{D, d.tmp}}, s, R);
+        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.tmp, d.dyn, w.attn_base, 1, nullptr, d.x, R);
+        launch(k_rmsnorm_fh, dim3(R), dim3(1024), 0, s, d.x, w.ffn_norm, d.h, e.x16, D);
+        gemv_q8(e, w.ffn_proj, e.x16, {{DF_PROJ, d.dyn}}, s, R);
+        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.h, d.dyn, w.ffn_base, 0, e.x16, nullptr, R);
+        gemv_q8(e, w.gate_up, e.x16, {{FF, d.g}, {FF, d.u}}, s, R);
+        launch(k_swiglu8_h, dim3((R * FF + 255) / 256), dim3(256), 0, s, d.g, d.u, e.x16, FF * nl);
+        gemv_q8(e, w.down, e.x16, {{D, d.tmp}}, s, R);
+        launch(k_df_conv, dim3(ew), dim3(256), 0, s, d.tmp, d.dyn, w.ffn_base, 1, nullptr, d.x, R);
     }
-    launch(k_rmsnorm_fh, dim3(8), dim3(1024), 0, s, d.x, d.out_norm, nullptr, e.x16, D);
-    gemv_seg(e, e.lm_head, {{VOCAB, e.logits}}, 8, false, s);   // the target's LM head
-    gemv_q8(e, d.sel_hidden, e.x16, {{DF_SEL_R, d.hid}}, s);
-    launch(k_topk_part, dim3(TOPK_PARTS, 8), dim3(256), 0, s, e.logits, d.tk_pv, d.tk_pi);
-    launch(k_topk_final, dim3(8), dim3(32), 0, s, d.tk_pv, d.tk_pi, d.cand, d.unary);
-    launch(k_df_scores, dim3(DF_TOPK, 8), dim3(256), 0, s, d.sel_prev, d.sel_next, d.hid, d.cand, d.unary, e.d_anchor, d.score);
-    launch(k_df_walk, dim3(1), dim3(32), 0, s, d.score, d.cand, e.d_anchor, e.d_tokens);
+    launch(k_rmsnorm_fh, dim3(R), dim3(1024), 0, s, d.x, d.out_norm, nullptr, e.x16, D);
+    gemv_seg(e, e.lm_head, {{VOCAB, e.logits}}, R, false, s);   // the target's LM head
+    gemv_q8(e, d.sel_hidden, e.x16, {{DF_SEL_R, d.hid}}, s, R);
+    launch(k_topk_part, dim3(TOPK_PARTS, R), dim3(256), 0, s, e.logits, d.tk_pv, d.tk_pi);
+    launch(k_topk_final, dim3(R), dim3(32), 0, s, d.tk_pv, d.tk_pi, d.cand, d.unary);
+    launch(k_df_scores, dim3(DF_TOPK, 8, nl), dim3(256), 0, s, d.sel_prev, d.sel_next, d.hid, d.cand, d.unary, e.d_anchor, d.score);
+    launch(k_df_walk, dim3(nl), dim3(32), 0, s, d.score, d.cand, e.d_anchor, e.d_tokens);
 }
 
 // forward + device-side greedy accept + commit of the accepted prefix (+ drafter KV inject, next anchor)
-static void enqueue_verify(Engine & e, int nt) {
-    enqueue_forward(e, nt, true);
+static void enqueue_verify(Engine & e, int nt, int L = 0) {
+    const int nl = L ? L : 1;
+    enqueue_forward(e, nt, true, L);
     launch(k_argmax_part, dim3(AM_PARTS, nt), dim3(256), 0, e.stream, e.logits, e.am_pv, e.am_pi);
-    launch(k_accept, dim3(1), dim3(64), 0, e.stream, e.am_pv, e.am_pi, e.d_tokens, nt, e.d_ncommit, e.d_out);
-    enqueue_commit(e);
-    if (e.df) enqueue_inject(e);
-    launch(k_next_anchor, dim3(1), dim3(1), 0, e.stream, e.d_out, e.d_anchor);
+    launch(k_accept, dim3(nl), dim3(64), 0, e.stream, e.am_pv, e.am_pi, e.d_tokens, L ? LANE_ROWS : nt, e.d_ncommit, e.d_out,
+           L ? (const int *) e.d_hold : (const int *) nullptr);
+    enqueue_commit(e, L);
+    if (e.df) enqueue_inject(e, L ? nt : 8, L);
+    launch(k_next_anchor, dim3(nl), dim3(32), 0, e.stream, e.d_out, e.d_anchor, L ? (const int *) e.d_hold : (const int *) nullptr);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -3102,12 +3276,24 @@ FAIE2_API void faie2_free() {
     g_eng = nullptr;
 }
 
+// Lanes for the next faie2_load: 1 (default) .. MAXL sequences decoded side by side, each with max_ctx positions.
+static int g_lanes = 1;
+FAIE2_API int faie2_set_lanes(int n) {
+    if (n < 1 || n > MAXL) FAIL("lanes must be 1..8");
+    if (g_eng) FAIL("set lanes before faie2_load");
+    g_lanes = n;
+    return 0;
+}
+
 FAIE2_API int faie2_load(const char * path, int max_ctx) {
     faie2_free();
     auto t0 = std::chrono::steady_clock::now();
     Engine * e = new Engine();
     g_eng = e;
     e->max_ctx = max_ctx;
+    e->lanes = e->active = g_lanes;
+    e->lane_kv = (size_t) N_ATTN * max_ctx * NKV * HD;
+    const size_t NLN = (size_t) e->lanes;
     if (gguf_open(e->gguf, path)) return -1;
 
     auto num = [&](const char * k) { auto it = e->gguf.nums.find(k); return it == e->gguf.nums.end() ? -1.0 : it->second; };
@@ -3165,15 +3351,15 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
         dalloc(*e, &e->b_raw, MAXP * NVH) || dalloc(*e, &e->g, MAXT * NVH) || dalloc(*e, &e->beta, MAXT * NVH) ||
         dalloc(*e, &e->o, MAXP * DINNER) || dalloc(*e, &e->o2, MAXT * DINNER) || dalloc(*e, &e->kbuf, MAXP * NKV * HD) ||
         dalloc(*e, &e->vbuf, MAXP * NKV * HD) || dalloc(*e, &e->qbuf, MAXP * NH * HD) ||
-        dalloc(*e, &e->attn_out, MAXT * NH * HD) || dalloc(*e, &e->logits, (size_t) MAXT * VOCAB) ||
-        dalloc(*e, &e->d_pos0, 1) || dalloc(*e, &e->conv_state, (size_t) N_RECR * 3 * CONVCH) ||
-        dalloc(*e, &e->ssm_state, (size_t) N_RECR * NVH * DS * DS) ||
-        dalloc(*e, &e->Kc, (size_t) N_ATTN * max_ctx * NKV * HD) || dalloc(*e, &e->Vc, (size_t) N_ATTN * max_ctx * NKV * HD) ||
+        dalloc(*e, &e->attn_out, MAXT * NH * HD) || dalloc(*e, &e->logits, (size_t) (NLN > 1 ? MAXP : MAXT) * VOCAB) ||
+        dalloc(*e, &e->d_pos0, MAXL) || dalloc(*e, &e->conv_state, NLN * LANE_CONV) ||
+        dalloc(*e, &e->ssm_state, NLN * LANE_SSM) || dalloc(*e, &e->d_hold, MAXL) ||
+        dalloc(*e, &e->Kc, NLN * e->lane_kv) || dalloc(*e, &e->Vc, NLN * e->lane_kv) ||
         dalloc(*e, &e->x16, (size_t) MAXP * FF) ||
         dalloc(*e, &e->qkv_hist, (size_t) N_RECR * MAXP * CONVCH) || dalloc(*e, &e->co_hist, (size_t) N_RECR * MAXP * CONVCH) ||
         dalloc(*e, &e->g_hist, (size_t) N_RECR * MAXP * NVH) || dalloc(*e, &e->beta_hist, (size_t) N_RECR * MAXP * NVH) ||
-        dalloc(*e, &e->d_tokens, MAXP) || dalloc(*e, &e->d_ncommit, 1) || dalloc(*e, &e->d_out, 1 + 2 * MAXT) ||
-        dalloc(*e, &e->am_pv, MAXT * AM_PARTS) || dalloc(*e, &e->am_pi, MAXT * AM_PARTS) || dalloc(*e, &e->d_anchor, 1) ||
+        dalloc(*e, &e->d_tokens, MAXP) || dalloc(*e, &e->d_ncommit, MAXL) || dalloc(*e, &e->d_out, MAXL * (1 + 2 * MAXT)) ||
+        dalloc(*e, &e->am_pv, MAXP * AM_PARTS) || dalloc(*e, &e->am_pi, MAXP * AM_PARTS) || dalloc(*e, &e->d_anchor, MAXL) ||
         dalloc(*e, &e->sk_partial, SK_PARTIAL_FLOATS) || dalloc(*e, &e->sk_counter, SK_TILES) ||
         dalloc(*e, &e->fa_o, FA_O_FLOATS) || dalloc(*e, &e->fa_ml, FA_ML_FLOATS)) {
         return -1;
@@ -3188,7 +3374,9 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
         CK(cudaMemcpy(e->d_mrope, tab.data(), tab.size() * sizeof(int), cudaMemcpyHostToDevice));
         CK(cudaMemset(e->d_img_map, 0xff, cells * sizeof(int)));
     }
-    if (dalloc(*e, &e->gr_partial, (size_t) 8 * MAXP * GR_MAX_ROWS)) return -1;
+    // lanes put MAXP rows through the LM head twice a step (draft, verify): 0.5 GB of partials buys the faster GEMM
+    g_gr_rows = e->lanes > 1 ? VOCAB : GR_MAX_ROWS;
+    if (dalloc(*e, &e->gr_partial, (size_t) 8 * MAXP * g_gr_rows)) return -1;
     g_gr_partial = e->gr_partial;
     if (gr_set_smem<2>() || gr_set_smem<3>() || gr_set_smem<4>() || gr_set_smem<5>() || gr_set_smem<6>() ||
         gr_set_smem<7>() || gr_set_smem<8>()) return -1;
@@ -3198,7 +3386,11 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
     e->stage_bytes = 0;
     CK(cudaMallocHost(&e->h_pos0, sizeof(int)));
     CK(cudaMallocHost(&e->h_tokens, MAXP * sizeof(int)));
-    CK(cudaMallocHost(&e->h_out, (1 + 2 * MAXT) * sizeof(int)));
+    CK(cudaMallocHost(&e->h_out, MAXL * (1 + 2 * MAXT) * sizeof(int)));
+    CK(cudaMallocHost(&e->h_lane, 4 * MAXL * sizeof(int)));
+    CK(cudaMemset(e->d_hold, 0, MAXL * sizeof(int)));
+    CK(cudaMemset(e->d_pos0, 0, MAXL * sizeof(int)));
+    CK(cudaMemset(e->d_ncommit, 0, MAXL * sizeof(int)));
     // Legacy attention stores one score per context token in shared memory.
     // The default split-KV path has fixed shared-memory requirements instead.
     int attn_device = 0, attn_shared_limit = 0;
@@ -3212,8 +3404,8 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
     }
     CK(cudaFuncSetAttribute(k_fa_split<HD, NH / NKV, false>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int) FaSmem<HD>::BYTES));
     CK(cudaFuncSetAttribute(k_fa_split<DF_HD, DF_NH / DF_NKV, true>, cudaFuncAttributeMaxDynamicSharedMemorySize, (int) FaSmem<DF_HD>::BYTES));
-    CK(cudaMemset(e->conv_state, 0, (size_t) N_RECR * 3 * CONVCH * sizeof(float)));
-    CK(cudaMemset(e->ssm_state, 0, (size_t) N_RECR * NVH * DS * DS * sizeof(float)));
+    CK(cudaMemset(e->conv_state, 0, NLN * LANE_CONV * sizeof(float)));
+    CK(cudaMemset(e->ssm_state, 0, NLN * LANE_SSM * sizeof(float)));
     CK(cudaDeviceSynchronize());
     e->n_past = 0;
     e->last_host_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
@@ -3355,6 +3547,13 @@ FAIE2_API int faie2_set_gemm_r(int on) {
 }
 
 // engine GEMV kernel: 3 (one 8-warp CTA per tile, default), 4 (split-K) or 5 (stream-K); graphs are rebuilt
+// drafter Q8 GEMM for blocks > 8 rows: 1 = residue CTAs (default), 0 = k_q8_mma_n; graphs are rebuilt
+FAIE2_API int faie2_set_q8_gemm_r(int on) {
+    g_q8_gemm_r = on != 0;
+    if (g_eng) g_eng->drop_graphs();
+    return 0;
+}
+
 FAIE2_API int faie2_set_gemv_version(int v) {
     if (v < 3 || v > 6) FAIL("gemv version must be 3..6");
     g_gemv_version = v;
@@ -3462,18 +3661,20 @@ FAIE2_API int faie2_load_drafter(const char * path) {
         load_raw(*e, gg, "selector_successor.weight", GGML_TYPE_Q8_0, &d->sel_next)) {
         return -1;
     }
-    if (dalloc(*e, &d->DK, (size_t) DF_L * e->max_ctx * DF_KD) || dalloc(*e, &d->DV, (size_t) DF_L * e->max_ctx * DF_KD) ||
-        dalloc(*e, &d->feat16, (size_t) MAXP * DF_FEAT) || dalloc(*e, &d->x, 8 * D) || dalloc(*e, &d->h, 8 * D) ||
-        dalloc(*e, &d->tmp, 8 * D) || dalloc(*e, &d->dyn, 8 * DF_PROJ) || dalloc(*e, &d->q, 8 * DF_QD) ||
-        dalloc(*e, &d->qr, 8 * DF_QD) || dalloc(*e, &d->k, MAXP * DF_KD) || dalloc(*e, &d->v, MAXP * DF_KD) ||
-        dalloc(*e, &d->g, (size_t) 8 * FF) || dalloc(*e, &d->u, (size_t) 8 * FF) || dalloc(*e, &d->genc, MAXP * D) ||
-        dalloc(*e, &d->hid, 8 * DF_SEL_R) || dalloc(*e, &d->unary, 8 * DF_TOPK) || dalloc(*e, &d->score, 8 * DF_TOPK * DF_TOPK) ||
-        dalloc(*e, &d->tk_pv, 8 * TOPK_PARTS * DF_TOPK) || dalloc(*e, &d->cand, 8 * DF_TOPK) ||
-        dalloc(*e, &d->tk_pi, 8 * TOPK_PARTS * DF_TOPK) || dalloc(*e, &d->tok, 8)) {
+    e->lane_dkv = (size_t) DF_L * e->max_ctx * DF_KD;
+    const size_t NLN = (size_t) e->lanes, R8 = 8 * NLN;   // drafter block rows: 8 per lane
+    if (dalloc(*e, &d->DK, NLN * e->lane_dkv) || dalloc(*e, &d->DV, NLN * e->lane_dkv) ||
+        dalloc(*e, &d->feat16, (size_t) MAXP * DF_FEAT) || dalloc(*e, &d->x, R8 * D) || dalloc(*e, &d->h, R8 * D) ||
+        dalloc(*e, &d->tmp, R8 * D) || dalloc(*e, &d->dyn, R8 * DF_PROJ) || dalloc(*e, &d->q, R8 * DF_QD) ||
+        dalloc(*e, &d->qr, R8 * DF_QD) || dalloc(*e, &d->k, MAXP * DF_KD) || dalloc(*e, &d->v, MAXP * DF_KD) ||
+        dalloc(*e, &d->g, R8 * FF) || dalloc(*e, &d->u, R8 * FF) || dalloc(*e, &d->genc, MAXP * D) ||
+        dalloc(*e, &d->hid, R8 * DF_SEL_R) || dalloc(*e, &d->unary, R8 * DF_TOPK) || dalloc(*e, &d->score, R8 * DF_TOPK * DF_TOPK) ||
+        dalloc(*e, &d->tk_pv, R8 * TOPK_PARTS * DF_TOPK) || dalloc(*e, &d->cand, R8 * DF_TOPK) ||
+        dalloc(*e, &d->tk_pi, R8 * TOPK_PARTS * DF_TOPK) || dalloc(*e, &d->tok, R8)) {
         return -1;
     }
     CK(cudaMemset(d->feat16, 0, (size_t) MAXP * DF_FEAT * sizeof(__half)));
-    CK(cudaMemset(d->score, 0, 8 * DF_TOPK * DF_TOPK * sizeof(float)));
+    CK(cudaMemset(d->score, 0, R8 * DF_TOPK * DF_TOPK * sizeof(float)));
     CK(cudaDeviceSynchronize());
     CK(cudaFree(e->stage));
     e->stage = nullptr;
@@ -3518,6 +3719,212 @@ FAIE2_API int faie2_spec_step(int * emit, int * n_emit, int * drafts) {
     if (drafts) for (int i = 0; i < 7; ++i) drafts[i] = e->h_tokens[1 + i];
     e->n_past += n;
     e->last_host_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    return 0;
+}
+
+// ---- lanes: several sequences through one forward ----
+// Loaded with faie2_set_lanes(L) the engine holds L sequences. Lane 0 is the sequence every call above works on
+// (prefill, snapshots, parking); the calls below move all L at once: 8 rows per lane, one weight read for all of them.
+// A lane's tokens are exactly what it would produce alone: rows never mix (the GEMMs are per column, the
+// per-sequence kernels read only their own lane's state), so lanes change the speed, not the text.
+
+FAIE2_API int faie2_lanes() { return g_eng ? g_eng->lanes : -1; }
+
+FAIE2_API int faie2_lane_npast(int lane) {
+    if (!g_eng || lane < 0 || lane >= g_eng->lanes) return -1;
+    return g_eng->np(lane);
+}
+
+// lane dst becomes a copy of lane src (state and caches up to src's n_past): fork a shared prefix into the lanes
+FAIE2_API int faie2_lane_copy(int src, int dst) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    if (src < 0 || src >= e->lanes || dst < 0 || dst >= e->lanes) FAIL("bad lane");
+    if (src == dst) return 0;
+    const int n = e->np(src);
+    cudaStream_t s = e->stream;
+    CK(cudaMemcpyAsync(e->conv_state + dst * LANE_CONV, e->conv_state + src * LANE_CONV, LANE_CONV * sizeof(float), cudaMemcpyDeviceToDevice, s));
+    CK(cudaMemcpyAsync(e->ssm_state + dst * LANE_SSM, e->ssm_state + src * LANE_SSM, LANE_SSM * sizeof(float), cudaMemcpyDeviceToDevice, s));
+    const size_t tk = (size_t) NKV * HD;
+    for (int l = 0; l < N_ATTN && n; ++l) {
+        const size_t off = (size_t) l * e->max_ctx * tk;
+        CK(cudaMemcpyAsync(e->Kc + dst * e->lane_kv + off, e->Kc + src * e->lane_kv + off, n * tk * sizeof(__half), cudaMemcpyDeviceToDevice, s));
+        CK(cudaMemcpyAsync(e->Vc + dst * e->lane_kv + off, e->Vc + src * e->lane_kv + off, n * tk * sizeof(__half), cudaMemcpyDeviceToDevice, s));
+    }
+    for (int l = 0; e->df && l < DF_L && n; ++l) {
+        const size_t off = (size_t) l * e->max_ctx * DF_KD;
+        CK(cudaMemcpyAsync(e->df->DK + dst * e->lane_dkv + off, e->df->DK + src * e->lane_dkv + off, (size_t) n * DF_KD * sizeof(__half), cudaMemcpyDeviceToDevice, s));
+        CK(cudaMemcpyAsync(e->df->DV + dst * e->lane_dkv + off, e->df->DV + src * e->lane_dkv + off, (size_t) n * DF_KD * sizeof(__half), cudaMemcpyDeviceToDevice, s));
+    }
+    CK(cudaMemcpyAsync(e->d_anchor + dst, e->d_anchor + src, sizeof(int), cudaMemcpyDeviceToDevice, s));
+    CK(cudaStreamSynchronize(s));
+    e->np(dst) = n;
+    return 0;
+}
+
+// Only the first n lanes run from here on (1..lanes). When a lane finishes, copy the last active lane over it
+// (faie2_lane_copy) and shrink: the forward then carries 8 rows per lane still writing, not per lane loaded.
+FAIE2_API int faie2_lanes_set_active(int n) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    if (n < 1 || n > e->lanes) FAIL("active lanes must be 1..lanes");
+    e->active = n;
+    return 0;
+}
+
+// lane back to an empty context
+FAIE2_API int faie2_lane_reset(int lane) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    if (lane < 0 || lane >= e->lanes) FAIL("bad lane");
+    CK(cudaMemsetAsync(e->conv_state + lane * LANE_CONV, 0, LANE_CONV * sizeof(float), e->stream));
+    CK(cudaMemsetAsync(e->ssm_state + lane * LANE_SSM, 0, LANE_SSM * sizeof(float), e->stream));
+    CK(cudaStreamSynchronize(e->stream));
+    e->np(lane) = 0;
+    return 0;
+}
+
+// positions (and hold flags) of every lane into pinned staging and on to the card
+static int lanes_stage(Engine & e, const int * hold) {
+    if (g_attn_version != 2) FAIL("lanes need the split-KV attention (attn version 2)");
+    for (int l = 0; l < e.active; ++l) {
+        if (e.np(l) + LANE_ROWS > e.max_ctx) FAIL("a lane's context is full");
+        e.h_lane[l] = e.np(l);
+        e.h_lane[2 * MAXL + l] = hold && hold[l] ? 1 : 0;
+    }
+    CK(cudaEventRecord(e.ev0, e.stream));
+    CK(cudaMemcpyAsync(e.d_pos0, e.h_lane, e.active * sizeof(int), cudaMemcpyHostToDevice, e.stream));
+    CK(cudaMemcpyAsync(e.d_hold, e.h_lane + 2 * MAXL, e.active * sizeof(int), cudaMemcpyHostToDevice, e.stream));
+    return 0;
+}
+
+// Forced tokens for every lane in one forward: tokens [lanes][8], lane l commits its first nt[l] (0..8) of them.
+// Prefill of different prompts side by side, 8 tokens per lane per call.
+FAIE2_API int faie2_lanes_forward(const int * tokens, const int * nt) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    auto t0 = std::chrono::steady_clock::now();
+    const int L = e->active;
+    for (int l = 0; l < L; ++l) {
+        if (nt[l] < 0 || nt[l] > LANE_ROWS) FAIL("nt per lane must be 0..8");
+        for (int t = 0; t < LANE_ROWS; ++t) {
+            const int id = t < nt[l] ? tokens[l * LANE_ROWS + t] : 0;
+            if (id < 0 || id >= VOCAB) FAIL("token id out of range");
+            e->h_tokens[l * LANE_ROWS + t] = id;
+        }
+        e->h_lane[MAXL + l] = nt[l];
+    }
+    if (lanes_stage(*e, nullptr)) return -1;
+    CK(cudaMemcpyAsync(e->d_tokens, e->h_tokens, L * LANE_ROWS * sizeof(int), cudaMemcpyHostToDevice, e->stream));
+    CK(cudaMemcpyAsync(e->d_ncommit, e->h_lane + MAXL, L * sizeof(int), cudaMemcpyHostToDevice, e->stream));
+    if (run_maybe_graph(*e, e->graph_lfwd[L], [&]() {
+            enqueue_forward(*e, L * LANE_ROWS, false, L);
+            enqueue_commit(*e, L);
+            if (e->df) enqueue_inject(*e, L * LANE_ROWS, L);
+        })) return -1;
+    CK(cudaEventRecord(e->ev1, e->stream));
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaEventElapsedTime(&e->last_ms, e->ev0, e->ev1));
+    for (int l = 0; l < L; ++l) e->np(l) += nt[l];
+    e->last_host_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    return 0;
+}
+
+// the next token to feed in every lane (anchors: [lanes])
+FAIE2_API int faie2_lanes_spec_begin(const int * anchors) {
+    Engine * e = g_eng;
+    if (!e) FAIL("not loaded");
+    for (int l = 0; l < e->lanes; ++l)
+        if (anchors[l] < 0 || anchors[l] >= VOCAB) FAIL("anchor out of range");
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaMemcpy(e->d_anchor, anchors, e->lanes * sizeof(int), cudaMemcpyHostToDevice));
+    return 0;
+}
+
+// One speculative step for every lane, one CUDA graph: draft 8 x lanes -> verify -> accept -> commit -> inject.
+// emit [lanes][8], n_emit [lanes] (1..8 each). hold (optional, [lanes]): 1 = that lane commits nothing and keeps
+// its anchor this step (finished or paused); its emit is what it would have produced.
+FAIE2_API int faie2_lanes_spec_step(int * emit, int * n_emit, const int * hold) {
+    Engine * e = g_eng;
+    if (!e || !e->df) FAIL("load the target and the drafter first");
+    auto t0 = std::chrono::steady_clock::now();
+    const int L = e->active, W = 1 + 2 * MAXT;
+    if (lanes_stage(*e, hold)) return -1;
+    if (run_maybe_graph(*e, e->graph_lspec[L], [&]() {
+            enqueue_draft(*e, L);
+            enqueue_verify(*e, L * LANE_ROWS, L);
+        })) return -1;
+    CK(cudaEventRecord(e->ev1, e->stream));
+    CK(cudaMemcpyAsync(e->h_out, e->d_out, L * W * sizeof(int), cudaMemcpyDeviceToHost, e->stream));
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaEventElapsedTime(&e->last_ms, e->ev0, e->ev1));
+    for (int l = 0; l < L; ++l) {
+        const int n = e->h_out[l * W];
+        if (n < 1 || n > 8) FAIL("accept produced an invalid count");
+        n_emit[l] = n;
+        for (int i = 0; i < n; ++i) emit[l * LANE_ROWS + i] = e->h_out[l * W + 1 + i];
+        if (!(hold && hold[l])) e->np(l) += n;
+    }
+    e->last_host_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    return 0;
+}
+
+// test hook: GPU ms of one part of a lanes step, no graph (reps runs, the mean). Scratch buffers are overwritten and
+// what = 9 replays a commit, so reset the lanes after profiling (bench/lanes_profile.py frees the engine).
+// what: 0 draft, 1 forward with logits, 2 forward without, 3 LM head only, 4 drafter KV inject, 5 argmax,
+// 6 / 7 per-sequence kernels of the recurrent / attention layers, 8 norms + swiglu, 9 commit
+FAIE2_API int faie2_lanes_time(int what, int reps, float * ms) {
+    Engine * e = g_eng;
+    if (!e || !e->df) FAIL("load the target and the drafter first");
+    const int L = e->active, R = L * LANE_ROWS;
+    if (lanes_stage(*e, nullptr)) return -1;
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaEventRecord(e->ev0, e->stream));
+    for (int r = 0; r < reps; ++r) {
+        if (what == 0) enqueue_draft(*e, L);
+        else if (what == 1) enqueue_forward(*e, R, true, L);
+        else if (what == 2) enqueue_forward(*e, R, false, L);
+        else if (what == 3) {
+            launch(k_rmsnorm_h, dim3(R), dim3(1024), 0, e->stream, e->x, e->out_norm, e->x16, D, R);
+            gemv_seg(*e, e->lm_head, {{VOCAB, e->logits}}, R, false, e->stream);
+        } else if (what == 4) enqueue_inject(*e, R, L);
+        else if (what == 6) {   // per-sequence kernels of the 48 recurrent layers (no GEMMs)
+            for (int ir = 0; ir < N_RECR; ++ir) {
+                float * qkvh = e->qkv_hist + (size_t) ir * MAXP * CONVCH, * coh = e->co_hist + (size_t) ir * MAXP * CONVCH;
+                float * gh = e->g_hist + (size_t) ir * MAXP * NVH, * bh = e->beta_hist + (size_t) ir * MAXP * NVH;
+                const LayerW & w = e->L[ir + ir / 3];
+                launch(k_gdn_conv, dim3((CONVCH + 255) / 256, L), dim3(256), 0, e->stream, qkvh, e->conv_state + (size_t) ir * 3 * CONVCH, w.conv_w, coh, LANE_ROWS);
+                launch(k_l2norm_qk, dim3(R, 2 * NKH), dim3(DS), 0, e->stream, coh);
+                launch(k_gdn_gates, dim3((R * NVH + 255) / 256), dim3(256), 0, e->stream, e->a_raw, e->b_raw, w.dt_bias, w.ssm_a, gh, bh, R * NVH);
+                launch(k_gdn_recur, dim3(NVH, L), dim3(DS), 0, e->stream, coh, gh, bh, e->ssm_state + (size_t) ir * NVH * DS * DS, e->o, LANE_ROWS);
+                launch(k_gated_norm_h, dim3(R, NVH), dim3(DS), 0, e->stream, e->o, e->big2, w.ssm_norm, e->x16, R);
+            }
+        } else if (what == 7) {   // per-sequence kernels of the 16 attention layers
+            for (int ia = 0; ia < N_ATTN; ++ia) {
+                const LayerW & w = e->L[ia * 4 + 3];
+                __half * Kc = e->Kc + (size_t) ia * e->max_ctx * NKV * HD, * Vc = e->Vc + (size_t) ia * e->max_ctx * NKV * HD;
+                launch(k_qk_norm_rope, dim3(R, NH + NKV), dim3(HD), 0, e->stream, e->big1, e->kbuf, e->vbuf, w.q_norm, w.k_norm, e->qbuf, Kc, Vc, e->d_pos0, e->d_mrope, LANE_ROWS, e->lane_kv);
+                launch_attn(k_fa_split<HD, NH / NKV, false>, dim3(FA_SPLIT, NKV, R * (NH / NKV) / 16), dim3(FA_W * 32), FaSmem<HD>::BYTES, e->stream,
+                       e->qbuf, NH * HD, Kc, Vc, NKV, e->d_pos0, R, R, e->fa_o, e->fa_ml, LANE_ROWS, e->lane_kv);
+                launch_attn(k_fa_combine<HD, NH / NKV, false>, dim3(R, NH), dim3(HD), 0, e->stream, e->fa_o, e->fa_ml, e->big1, e->x16, NH * HD, e->d_pos0, R, R, LANE_ROWS);
+            }
+        } else if (what == 8) {   // norms, swiglu, feature capture: the row-wise glue of all 64 layers
+            for (int il = 0; il < NL; ++il) {
+                launch(k_rmsnorm_h, dim3(R), dim3(1024), 0, e->stream, e->x, e->L[il].attn_norm, e->x16, D, R);
+                launch(k_rmsnorm_h, dim3(R), dim3(1024), 0, e->stream, e->x, e->L[il].post_norm, e->x16, D, R);
+                launch(k_swiglu_h, dim3((R * FF + 255) / 256), dim3(256), 0, e->stream, e->big1, e->big2, e->x16, FF, R, R);
+            }
+        } else if (what == 9) {   // commit replay of the last step's counts: this one DOES change the state, profile runs only
+            enqueue_commit(*e, L);
+        }
+        else launch(k_argmax_part, dim3(AM_PARTS, R), dim3(256), 0, e->stream, e->logits, e->am_pv, e->am_pi);
+    }
+    CK(cudaEventRecord(e->ev1, e->stream));
+    CK(cudaStreamSynchronize(e->stream));
+    CK(cudaGetLastError());
+    float t = 0.0f;
+    CK(cudaEventElapsedTime(&t, e->ev0, e->ev1));
+    *ms = t / reps;
     return 0;
 }
 

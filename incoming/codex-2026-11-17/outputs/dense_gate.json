@@ -1,0 +1,58 @@
+[
+  {
+    "model": "qwen3-1.7b-base",
+    "prompt": "The capital of France is",
+    "expected": "Paris",
+    "answer": " Paris. The capital of the United States",
+    "elapsed_s": 13.093237599998247,
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 8,
+      "total_tokens": 13
+    },
+    "resident": "qwen3-1.7b-base",
+    "pass": true
+  },
+  {
+    "model": "qwen3-1.7b-base",
+    "prompt": "The capital of Japan is",
+    "expected": "Tokyo",
+    "answer": " Tokyo, and the capital of the United",
+    "elapsed_s": 0.46555729999090545,
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 8,
+      "total_tokens": 13
+    },
+    "resident": "qwen3-1.7b-base",
+    "pass": true
+  },
+  {
+    "model": "qwen3-4b-base",
+    "prompt": "The capital of France is",
+    "expected": "Paris",
+    "answer": " Paris. This is a true statement.",
+    "elapsed_s": 10.757221299980301,
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 8,
+      "total_tokens": 13
+    },
+    "resident": "qwen3-4b-base",
+    "pass": true
+  },
+  {
+    "model": "qwen3-4b-base",
+    "prompt": "The capital of Japan is",
+    "expected": "Tokyo",
+    "answer": " Tokyo, which is also the largest city",
+    "elapsed_s": 0.3258788000093773,
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 8,
+      "total_tokens": 13
+    },
+    "resident": "qwen3-4b-base",
+    "pass": true
+  }
+]

@@ -70,6 +70,7 @@ foreach(_t ggml-cuda ggml-hip)
 endforeach()
 
 add_executable(maya-vision strata_vision.cpp)
+set_target_properties(maya-vision PROPERTIES OUTPUT_NAME faie-vision)   # FAIE's picture encoder (2026-11-09)
 target_link_libraries(maya-vision PRIVATE mtmd llama)
 target_compile_features(maya-vision PRIVATE cxx_std_17)
 set_target_properties(maya-vision PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)

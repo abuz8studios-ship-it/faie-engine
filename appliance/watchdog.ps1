@@ -51,7 +51,7 @@ function Booting {
 function AnyBrainUp {
     # The front door refuses to start with no backend ("NOT READY: no backend is available"), so reviving it before a
     # brain is up only burns the 600 s deadline. That ordering kept GLM down 10 min at 2026-11-07 01:27 and 02:22.
-    foreach ($bp in @($GlmPort, 8300, 8311, 8314)) {
+    foreach ($bp in @($GlmPort, 8300, 8311, 8314, 8315)) {
         if ((curl.exe -s -m 3 "http://127.0.0.1:$bp/health" 2>$null) -match '"status":\s*"ok"') { return $true }
     }
     return $false
@@ -149,6 +149,7 @@ function ReviveGlm {
 
 # Each brain behind the front door has its own expect flag. A deliberate GPU window removes the flag or holds the lock.
 $brains = @(
+    @{ Name = 'ds4'; Port = 8315; Launcher = (Join-Path $Root 'serve\serve_ds4.ps1'); Grace = 240 },
     @{ Name = 'faie2';  Port = 8300; Launcher = (Join-Path $Root 'serve\serve_faie2.ps1'); Grace = 180 },
     @{ Name = 'sparse'; Port = 8311; Launcher = (Join-Path $Root 'serve\serve_sparse.ps1'); Grace = 420 },
     @{ Name = 'gguf';   Port = 8314; Launcher = (Join-Path $Root 'serve\serve_gguf.ps1'); Grace = 1800 },

@@ -658,6 +658,8 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
 
   add_executable(maya src/program/generate.cpp)
   target_include_directories(maya PRIVATE ${_strata_gpu_include_directories})
+  # FAIE owns this engine (Ahmad 2026-11-09): the target keeps its source name, the program is FAIE's
+  set_target_properties(maya PROPERTIES OUTPUT_NAME faie)
   target_link_libraries(maya PRIVATE strata_engine strata_prefill strata_spec ${_strata_gpu_runtime_target})
 
   # DeepSeek-V4.1-Flash (EXL3, tools/ds4/pack.py; or a GGUF, tools/ds4/pack_gguf.py): its own engine over the kernel
@@ -676,6 +678,7 @@ if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)
       set_source_files_properties(src/ds4/ds4_lane_parity.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
     endif()
     target_include_directories(maya-ds4 PRIVATE ${_strata_gpu_include_directories} third_party/ggml)
+    set_target_properties(maya-ds4 PROPERTIES OUTPUT_NAME faie-ds4)   # FAIE's DeepSeek engine (2026-11-09)
     # the commit and the release `maya-ds4 --version` and --verbose name, written at every build (cmake/build_id.cmake:
     # git's commit, a source archive's BUILD_ID file, or -DMAYA_BUILD_ID=...; the release from VERSION)
     set(MAYA_BUILD_ID "" CACHE STRING "maya-ds4 --version's build id (empty: git's commit, or the BUILD_ID file)")

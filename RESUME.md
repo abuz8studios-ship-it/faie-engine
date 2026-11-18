@@ -1,0 +1,3 @@
+Resume FAIE at E:/ABU/FAIE2.
+Latest requested handoff: BATON_2026-11-17_REQUESTED_HANDOFF_EXCLUSIVE.md
+Read it first, then main FINISH.md and applicable instructions. User wants ONE SELECTED MODEL AT A TIME; simultaneous profiles are disabled. Current selector8350 via front8310/Studio8340 exposes Qwen/FN262144 and GLM/DS1048576 configured capacities. Allocation/switch/short answers verified twice; full-window quality, long output, agent-side limits and recovery remain unfinished. Preserve dirty main checkout, stable DLL and busy requests. Snapshot/PIDs/hashes are in the handoff verification JSON; recheck before acting. No commit/push or new external action authorized.

@@ -39,3 +39,30 @@ engine/core/third_party/llama.cpp/
 engine/core/third_party/wheels/
 engine/core/build/
 !docs/**
+
+# Codex incoming copy (2026-11-17)
+!incoming/
+!incoming/codex-2026-11-17/**
+**/__pycache__/
+# Safety: never track weights, binaries, env or keys, even under docs/ or incoming/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.dll
+*.exe
+*.lib
+*.pdb
+*.obj
+*.zip
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+**/secrets/
+**/*credential*
+
+tools/brainmap/

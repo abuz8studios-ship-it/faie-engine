@@ -48,7 +48,8 @@
   }
  },
  "env": {
-  "MAYA_GLM_PCIE_SHARE": "0.10"
+  "MAYA_GLM_PCIE_SHARE": "0.10",
+  "MAYA_GLM_COLD_CACHE": "1"
  },
  "vision": {
   "exe": "E:/ABU/FAIE2/engine/core/build-vision/bin/maya-vision.exe",

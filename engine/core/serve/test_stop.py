@@ -99,9 +99,16 @@ class Proc:
         return False
 
     def close(self):
+        # A killed server cannot end its engine itself: the engine ends when its input closes.  Wait for that, so the
+        # test's folder (the engine holds engine.log) is free on Windows, and an engine that stays is a failure.
+        kids = descendants(self.p.pid) if psutil is not None and self.p.poll() is None else []
         if self.p.poll() is None:
             self.p.kill()
         self.p.wait(timeout=30)
+        left = gone(kids) if kids else []
+        if left:
+            kill_all(left)
+            raise AssertionError(f"processes outlived the killed server: {left}")
         for f in (self.p.stdin, self.p.stdout):
             if f is not None:
                 try:

@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from serve import win_py_engine  # noqa: E402,F401  (Windows starts the .py engines below through Python)
 from serve.server import FairLock, StrataEngine  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]

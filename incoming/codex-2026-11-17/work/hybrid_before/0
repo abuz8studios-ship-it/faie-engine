@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "port": 8350,
+  "default_model": "deepseek-v4.1-flash",
+  "workers": [
+    {
+      "id": "qwen",
+      "port": 8300,
+      "model": "qwen3.8-27b-faie2",
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie2_server.py",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--ctx",
+        "262144",
+        "--snapshots",
+        "0",
+        "--lanes",
+        "1",
+        "--park-gb",
+        "0",
+        "--journal=",
+        "--alias",
+        "qwen3.8-27b-faie2"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23",
+        "FAIE2_DLL": "E:\\ABU\\FAIE2\\engine\\faie2_hostkv_experiment.dll",
+        "FAIE2_HOST_KV": "1"
+      },
+      "context": 262144,
+      "startup_timeout": 600
+    },
+    {
+      "id": "flashnext",
+      "port": 8311,
+      "model": "qwen3.8-flash-next-faie2fn",
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\fn_server.py",
+        "--port",
+        "8311",
+        "--brains",
+        "none",
+        "--config",
+        "E:\\ABU\\FAIE2\\registry\\exclusive_models\\flashnext.json"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23,GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      },
+      "context": 262144,
+      "startup_timeout": 600
+    },
+    {
+      "id": "glm",
+      "port": 8312,
+      "model": "glm-5.3-flash",
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\engine\\core\\serve\\server.py",
+        "--engine",
+        "maya",
+        "--config",
+        "E:\\ABU\\FAIE2\\registry\\exclusive_models\\glm.json",
+        "--port",
+        "8312"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\engine\\core",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23,GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      },
+      "context": 1048576,
+      "startup_timeout": 600
+    },
+    {
+      "id": "deepseek",
+      "port": 8315,
+      "model": "deepseek-v4.1-flash",
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\engine\\core\\serve\\server.py",
+        "--engine",
+        "maya",
+        "--config",
+        "E:\\ABU\\FAIE2\\registry\\exclusive_models\\deepseek.json",
+        "--port",
+        "8315"
+      ],
+      "cwd": "E:\\ABU\\FAIE2\\engine\\core",
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23,GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+      },
+      "context": 1048576,
+      "startup_timeout": 600
+    },
+    {
+      "id": "qwen3-1.7b-base",
+      "model": "qwen3-1.7b-base",
+      "context": 40960,
+      "port": 8316,
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "startup_timeout": 600,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie_dense_worker.py",
+        "--directory",
+        "E:\\ABU\\MODELS\\llm\\qwen3-1.7b-base",
+        "--alias",
+        "qwen3-1.7b-base",
+        "--port",
+        "8316"
+      ]
+    },
+    {
+      "id": "qwen3-4b-base",
+      "model": "qwen3-4b-base",
+      "context": 32768,
+      "port": 8316,
+      "cwd": "E:\\ABU\\FAIE2\\serve",
+      "startup_timeout": 600,
+      "argv": [
+        "C:\\Program Files\\Python311\\python.exe",
+        "E:\\ABU\\FAIE2\\serve\\faie_dense_worker.py",
+        "--directory",
+        "E:\\ABU\\MODELS\\hf_cache\\models--Qwen--Qwen3-4B-Base\\snapshots\\906bfd4b4dc7f14ee4320094d8b41684abff8539",
+        "--alias",
+        "qwen3-4b-base",
+        "--port",
+        "8316"
+      ]
+    }
+  ],
+  "log_dir": "C:\\Users\\wirec\\Documents\\Codex\\2026-11-17\\files-pasted-by-the-user-faie\\outputs\\exclusive_models"
+}

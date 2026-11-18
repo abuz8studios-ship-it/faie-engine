@@ -2767,8 +2767,14 @@ static bool pack_shard_mmap(const std::string& path, strata::core::Glm5Model::Sh
     s.base = (uint8_t*) v;
     s.path = path;
     s.data_start = data_start;
+    // FAIE cold tier: STRATA_GLM_COLD_CACHE=1 opens this handle BUFFERED, so the experts that live on the SSD are
+    // served from Windows' file cache (spare RAM: no pinning, no commit charge, given back under pressure) after
+    // their first read, instead of from the SSD every time.  Off (unset or 0): unbuffered as before.
+    const char* cold = getenv("STRATA_GLM_COLD_CACHE");
+    const bool cold_cache = cold != nullptr && std::atoi(cold) != 0;
     HANDLE hd = CreateFileA(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
-                            FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED | FILE_FLAG_RANDOM_ACCESS, nullptr);
+                            (cold_cache ? 0 : FILE_FLAG_NO_BUFFERING) | FILE_FLAG_OVERLAPPED | FILE_FLAG_RANDOM_ACCESS,
+                            nullptr);
     s.h_direct = hd == INVALID_HANDLE_VALUE ? nullptr : (void*) hd;
     return true;
 #else
