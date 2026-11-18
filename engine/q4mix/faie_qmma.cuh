@@ -275,8 +275,12 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
     if (threadIdx.x < 16) g_skv[threadIdx.x] = c_kv4[threadIdx.x];
     __syncthreads();
     const size_t row_bytes = (size_t) (cols / QK) * BB;
-    const uint8_t * Wt = W + (size_t) blockIdx.x * RT * row_bytes;
     uint8_t * my = stg + warp * SB;
+    const int ntiles = rows / RT;
+    // v9: a CTA may own several row tiles (tile, tile + gridDim.x, ...) so the grid fits in one resident wave;
+    // each tile is processed exactly as before, so every value is bit-identical to v8.
+    for (int tile = blockIdx.x; tile < ntiles; tile += gridDim.x) {
+    const uint8_t * Wt = W + (size_t) tile * RT * row_bytes;
     float acc[MT][NG][4];
 #pragma unroll
     for (int m = 0; m < MT; ++m)
@@ -288,7 +292,11 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #pragma unroll 2
         for (int u = lane; u < RT * (S / U); u += 32) {
             const int r = u / (S / U), o = (u % (S / U)) * U;
+#ifdef QM_EXP_TILEMAJOR   // timing experiment only (wrong values): read the same bytes as if tile-major (contiguous RT x S)
+            const uint8_t * src = Wt + (size_t) sb * RT * S + (size_t) r * S + o;
+#else
             const uint8_t * src = Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
+#endif
             if (U == 16) qm_cp16(d + r * S + o, src); else qm_cp8(d + r * S + o, src);
         }
         qm_commit();
@@ -324,8 +332,14 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
             for (int m = 0; m < MT; ++m) {
                 const uint8_t * b0 = bt + (m * 16 + g) * rs, * b1 = bt + (m * 16 + g + 8) * rs;
                 float v0[8], v1[8];
+#ifdef QM_EXP_NODEC   // timing experiment only (wrong values): keep the staged byte reads, drop the decode math
+                { const int o = ((w * 32 + 8 * q) % (S - 8)) & ~7; const uint2 r0 = *(const uint2 *) (b0 + o), r1 = *(const uint2 *) (b1 + o);
+#pragma unroll
+                  for (int k = 0; k < 4; ++k) { v0[k] = __uint_as_float(r0.x + k); v0[k + 4] = __uint_as_float(r0.y + k); v1[k] = __uint_as_float(r1.x + k); v1[k + 4] = __uint_as_float(r1.y + k); } }
+#else
                 if (QK == 256) { deqw<T>(b0, H[m][0], w, q, v0); deqw<T>(b1, H[m][1], w, q, v1); }
                 else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
+#endif
                 __half2 h0[4], h1[4];
 #pragma unroll
                 for (int k = 0; k < 4; ++k) { h0[k] = __floats2half2_rn(v0[2 * k], v0[2 * k + 1]); h1[k] = __floats2half2_rn(v1[2 * k], v1[2 * k + 1]); }
@@ -338,7 +352,13 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
                 const uint4 xv = __ldg((const uint4 *) (xb + (size_t) (j * 8 + g) * cols + w * 32));
                 const uint32_t bA[2] = {xv.x, xv.y}, bB[2] = {xv.z, xv.w};
 #pragma unroll
+#ifdef QM_EXP_NOMMA   // timing experiment only (wrong values): same fragments, FADD instead of the tensor-core op
+                for (int m = 0; m < MT; ++m)
+#pragma unroll
+                    for (int i = 0; i < 4; ++i) acc[m][j][i] += __uint_as_float((aA[m][i] ^ aB[m][i]) & 0x3FFFFFFFu) + __uint_as_float((bA[i & 1] ^ bB[i >> 1]) & 0x3FFFFFFFu);
+#else
                 for (int m = 0; m < MT; ++m) { qm_mma(acc[m][j], aA[m], bA); qm_mma(acc[m][j], aB[m], bB); }
+#endif
             }
         }
         if (STG) __syncwarp();                           // buffer (it & 1) is refilled two iterations later
@@ -356,11 +376,13 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
         float s = 0.0f;
 #pragma unroll
         for (int w = 0; w < QM_NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
-        const int row = blockIdx.x * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
+        const int row = tile * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
         if (t < nt) {
             float * dst = y + (size_t) t * rows + row;
             *dst = accumulate ? *dst + s : s;
         }
+    }
+    __syncthreads();                                     // partials read before the next tile restages
     }
 }
 
@@ -390,11 +412,27 @@ static inline int qm_block_info(int type, int & qk, int & bb) {
     }
 }
 
+// v9 grid: at most one resident wave. tiles per CTA R = ceil(ntiles / slots), grid = ceil(ntiles / R) (each CTA R or
+// R-1 tiles). Depends on the shape and the device only, never on nt-dependent values beyond the kernel's own occupancy.
+// Opt-in with QM_WAVE=1 (measured no gain on sm_120, 2026-11-18).
+static inline int qm_occ(const void * fn) {   // resident CTAs per SM x SMs (cached per kernel instance by the caller)
+    int occ = 0, dev = 0, nsm = 0;
+    if (cudaOccupancyMaxActiveBlocksPerMultiprocessor(&occ, fn, QM_NW * 32, 0) != cudaSuccess || occ < 1) occ = 1;
+    cudaGetDevice(&dev); cudaDeviceGetAttribute(&nsm, cudaDevAttrMultiProcessorCount, dev);
+    return occ * (nsm > 0 ? nsm : 1);
+}
+static inline int qm_grid(int ntiles, int slots) {
+    static const int wave_off = [] { const char * e = getenv("QM_WAVE"); return e && atoi(e) == 1 ? 0 : 1; }();   // v9 A/B: no gain, so off unless QM_WAVE=1
+    if (wave_off) return ntiles;
+    const int R = (ntiles + slots - 1) / slots;
+    return (ntiles + R - 1) / R;
+}
 template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, int cols, const __half * x16, float * y,
                                                   int nt, int acc, cudaStream_t s) {
-    const dim3 grid(rows / (16 * MT)), blk(QM_NW * 32);
+    const int ntiles = rows / (16 * MT);
     switch ((nt + 7) / 8) {
-#define QM_G(N) case N: k_qmma<T, N, MT><<<grid, blk, 0, s>>>(W, rows, cols, x16, y, nt, acc); break;
+#define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>); \
+        k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc); } break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
 #undef QM_G
     }
