@@ -1,0 +1,10 @@
+.venv-merge/
+models/
+merges/**/*.safetensors
+merges/**/*.gguf
+merges/**/tokenizer.json
+merges/**/merges.txt
+logs/
+runs/**/__pycache__/
+__pycache__/
+
