@@ -328,7 +328,9 @@ __global__ void __launch_bounds__(QNW<T>::v * 32) k_qmma(const uint8_t * __restr
             const uint8_t * src = Wt + (size_t) sb * RT * S + (size_t) r * S + o;
 #else
             // v11: tm = tile-major weights (qm_repack_tm): this warp's RT x S chunk is contiguous (coalesced); same bytes
-            const uint8_t * src = tm ? Wt + (size_t) sb * RT * S + (size_t) r * S + o : Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
+            // v16: tile-major is laid out per 16-row tile, so at MT 2 row r lives in sub-tile r >> 4 (MT 1: same address as v11)
+            const uint8_t * src = tm ? Wt + (size_t) (r >> 4) * 16 * row_bytes + (size_t) sb * 16 * S + (size_t) (r & 15) * S + o
+                                     : Wt + (size_t) r * row_bytes + (size_t) sb * S + o;
 #endif
             if (U == 16) qm_cp16(d + r * S + o, src); else qm_cp8(d + r * S + o, src);
         }
@@ -542,12 +544,20 @@ template <int T> static int qm_mt(int rows, int cols) {
     if (const char * e = getenv("QM_MT")) return atoi(e) == 2 && rows % 32 == 0 ? 2 : 1;   // A/B override (tests)
     return 1;   // v7 A/B: MT 2 measured slower (15.78 vs 14.65 ms/forward), so 1 by default
 }
+static inline int qm_mt_lanes() {
+    static const int v = [] { const char * e = getenv("FAIE2_QM_MT_LANES"); return e ? atoi(e) : 2; }();
+    return v;
+}
 template <int T> static void qm_launch_t(const uint8_t * W, int rows, int cols, const __half * x16, float * y, int nt,
                                          int acc, cudaStream_t s, int tm) {
     constexpr int S = Fmt<T>::QK == 256 ? Fmt<T>::BB : 8 * Fmt<T>::BB;
     if (!QStage<T>::on) tm = 0;                          // unstaged formats are never repacked
     if constexpr (!QStage<T>::on || 4 * QNW<T>::v * 16 * S <= 49152) {
         if (!tm && qm_mt<T>(rows, cols) == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s, 0); return; }
+        // v16 (lanes): more than 8 token rows -> 32-row CTAs, so each activation fragment feeds two weight tiles (half the
+        // L2 activation traffic, which is what bounds nt 64 at ~320 GB/s). Values are bit-identical (see k_qmma). nt <= 8 is
+        // untouched, so single-reply speed cannot change. FAIE2_QM_MT_LANES=1 turns it off for A/B.
+        if (nt > 8 && rows % 32 == 0 && qm_mt_lanes() == 2) { qm_launch_mt<T, 2>(W, rows, cols, x16, y, nt, acc, s, tm); return; }
     }
     qm_launch_mt<T, 1>(W, rows, cols, x16, y, nt, acc, s, tm);   // tile-major layout is built for 16-row tiles (MT 1)
 }
