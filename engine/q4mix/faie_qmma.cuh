@@ -9,6 +9,7 @@
 #include <cuda_fp16.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <cooperative_groups.h>
 
 enum { T_Q8_0 = 8, T_Q3_K = 11, T_Q4_K = 12, T_Q5_K = 13, T_Q6_K = 14, T_IQ2_XS = 17, T_IQ3_XXS = 18,
        T_IQ4_NL = 20, T_IQ3_S = 21, T_IQ2_S = 22, T_IQ4_XS = 23 };
@@ -263,7 +264,7 @@ template <int N> __device__ __forceinline__ void qm_wait() { asm volatile("cp.as
 template <int T, int NG, int MT>
 __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict__ W, int rows, int cols,
                                                      const __half * __restrict__ x16, float * __restrict__ y,
-                                                     int nt, int accumulate, int tm) {
+                                                     int nt, int accumulate, int tm, int ks) {
     constexpr int QK = Fmt<T>::QK, BB = Fmt<T>::BB;
     constexpr int S = QK == 256 ? BB : 8 * BB;           // bytes per row per 256 values
     constexpr bool STG = QStage<T>::on;
@@ -285,14 +286,17 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
     const int ntiles = rows / RT;
     // v9: a CTA may own several row tiles (tile, tile + gridDim.x, ...) so the grid fits in one resident wave;
     // each tile is processed exactly as before, so every value is bit-identical to v8.
-    for (int tile = blockIdx.x; tile < ntiles; tile += gridDim.x) {
+    // v12 split-K: ks CTAs (one thread-block cluster) share a row tile; CTA kp takes super-blocks [sb0, sb1). ks is
+    // chosen from the shape only, so values stay independent of nt. ks 1 is exactly v11.
+    const int kp = blockIdx.x % ks;
+    for (int tile = blockIdx.x / ks; tile < ntiles; tile += gridDim.x / ks) {
     const uint8_t * Wt = W + (size_t) tile * RT * row_bytes;
     float acc[MT][NG][4];
 #pragma unroll
     for (int m = 0; m < MT; ++m)
 #pragma unroll
         for (int j = 0; j < NG; ++j) acc[m][j][0] = acc[m][j][1] = acc[m][j][2] = acc[m][j][3] = 0.0f;
-    const int nsb = cols >> 8;
+    const int nsb = cols >> 8, sb0 = kp * nsb / ks, sb1 = (kp + 1) * nsb / ks;
     auto issue = [&](int sb, int buf) {
         uint8_t * d = my + buf * RT * S;
 #pragma unroll 2
@@ -309,20 +313,20 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
     };
     if (STG) {
 #pragma unroll
-        for (int p = 0; p < NS - 1; ++p) { if (warp + p * QM_NW < nsb) issue(warp + p * QM_NW, p); qm_commit(); }
+        for (int p = 0; p < NS - 1; ++p) { if (sb0 + warp + p * QM_NW < sb1) issue(sb0 + warp + p * QM_NW, p); qm_commit(); }
     }
     int it = 0;
-    for (int sb = warp; sb < nsb; sb += QM_NW, ++it) {
+    for (int sb = sb0 + warp; sb < sb1; sb += QM_NW, ++it) {
         const uint8_t * bt;                              // row 0 of this super-block (stride rs between rows)
         size_t rs;
         if (STG) {
-            if (sb + (NS - 1) * QM_NW < nsb) issue(sb + (NS - 1) * QM_NW, (it + NS - 1) % NS);
+            if (sb + (NS - 1) * QM_NW < sb1) issue(sb + (NS - 1) * QM_NW, (it + NS - 1) % NS);
             qm_commit();                                 // (possibly empty) group, so the wait count is uniform
             qm_wait<NS - 1>();
             __syncwarp();
             bt = my + (it % NS) * RT * S; rs = S;
         } else {
-            if (sb + QM_NW < nsb) {                      // L2 prefetch of the next super-block of this warp's rows
+            if (sb + QM_NW < sb1) {                      // L2 prefetch of the next super-block of this warp's rows
 #pragma unroll
                 for (int m = 0; m < MT; ++m) {
                     const uint8_t * np = Wt + (size_t) (m * 16 + (lane >> 1)) * row_bytes + (size_t) (sb + QM_NW) * S;
@@ -382,15 +386,46 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
 #pragma unroll
             for (int i = 0; i < 4; ++i) part[(((warp * MT + m) * NG + j) * 32 + lane) * 4 + i] = acc[m][j][i];
     __syncthreads();
-    for (int idx = threadIdx.x; idx < MT * NG * 128; idx += QM_NW * 32) {
-        const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
-        float s = 0.0f;
+    constexpr int NV = MT * NG * 128, NI = (NV + QM_NW * 32 - 1) / (QM_NW * 32);
+    float sv[NI];
 #pragma unroll
-        for (int w = 0; w < QM_NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
-        const int row = tile * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
-        if (t < nt) {
-            float * dst = y + (size_t) t * rows + row;
-            *dst = accumulate ? *dst + s : s;
+    for (int ii = 0; ii < NI; ++ii) {
+        const int idx = threadIdx.x + ii * QM_NW * 32;
+        float s = 0.0f;
+        if (idx < NV) {
+            const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
+#pragma unroll
+            for (int w = 0; w < QM_NW; ++w) s += part[(((w * MT + m) * NG + j) * 32 + ln) * 4 + i];
+        }
+        sv[ii] = s;
+    }
+    if (ks > 1) {                                        // cluster reduce in rank order: CTA0 + CTA1 + ... (deterministic)
+        namespace cg = cooperative_groups;
+        cg::cluster_group cl = cg::this_cluster();
+        __syncthreads();                                 // everyone done reading the warp partials
+#pragma unroll
+        for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * QM_NW * 32; if (idx < NV) part[idx] = sv[ii]; }
+        cl.sync();
+        if (kp == 0) {
+            for (int r = 1; r < ks; ++r) {
+                const float * rp = cl.map_shared_rank(part, r);
+#pragma unroll
+                for (int ii = 0; ii < NI; ++ii) { const int idx = threadIdx.x + ii * QM_NW * 32; if (idx < NV) sv[ii] += rp[idx]; }
+            }
+        }
+        cl.sync();                                       // peers keep their shared memory until rank 0 has read it
+    }
+    if (kp == 0) {
+#pragma unroll
+        for (int ii = 0; ii < NI; ++ii) {
+            const int idx = threadIdx.x + ii * QM_NW * 32;
+            if (idx >= NV) continue;
+            const int m = idx / (NG * 128), j = (idx >> 7) % NG, ln = (idx >> 2) & 31, i = idx & 3;
+            const int row = tile * RT + m * 16 + (ln >> 2) + (i >> 1) * 8, t = j * 8 + 2 * (ln & 3) + (i & 1);
+            if (t < nt) {
+                float * dst = y + (size_t) t * rows + row;
+                *dst = accumulate ? *dst + sv[ii] : sv[ii];
+            }
         }
     }
     __syncthreads();                                     // partials read before the next tile restages
@@ -443,12 +478,33 @@ static inline int qm_grid(int ntiles, int slots) {
     const int R = (ntiles + slots - 1) / slots;
     return (ntiles + R - 1) / R;
 }
+// v12 split-K factor from the shape and SM count only (never nt): double ks while the grid is under QM_KSF (default 3)
+// CTAs per SM and each CTA keeps >= 2 super-blocks; max 8 (portable cluster size). QM_KS=1/2/4/8 forces (A/B, tests).
+static inline int qm_nsm() { static const int n = [] { int d = 0, v = 0; cudaGetDevice(&d); cudaDeviceGetAttribute(&v, cudaDevAttrMultiProcessorCount, d); return v > 0 ? v : 1; }(); return n; }
+static inline int qm_ks(int ntiles, int nsb) {
+    static const int force = [] { const char * e = getenv("QM_KS"); return e ? atoi(e) : 0; }();
+    static const int f = [] { const char * e = getenv("QM_KSF"); return e ? atoi(e) : 3; }();
+    int ks = 1;
+    if (force == 1 || force == 2 || force == 4 || force == 8) ks = force;
+    else while (ks < 8 && ntiles * ks < f * qm_nsm() && nsb >= 4 * ks) ks *= 2;
+    while (ks > 1 && ks > nsb) ks >>= 1;
+    return ks;
+}
+template <typename K> static void qm_launch_ks(K kern, int ntiles, int ks, cudaStream_t s, const uint8_t * W, int rows, int cols,
+                                               const __half * x16, float * y, int nt, int acc, int tm) {
+    cudaLaunchConfig_t cfg = {}; cudaLaunchAttribute at[1];
+    cfg.gridDim = dim3(ntiles * ks); cfg.blockDim = dim3(QM_NW * 32); cfg.dynamicSmemBytes = 0; cfg.stream = s;
+    at[0].id = cudaLaunchAttributeClusterDimension; at[0].val.clusterDim.x = ks; at[0].val.clusterDim.y = 1; at[0].val.clusterDim.z = 1;
+    cfg.attrs = at; cfg.numAttrs = 1;
+    cudaLaunchKernelEx(&cfg, kern, W, rows, cols, x16, y, nt, acc, tm, ks);
+}
 template <int T, int MT> static void qm_launch_mt(const uint8_t * W, int rows, int cols, const __half * x16, float * y,
                                                   int nt, int acc, cudaStream_t s, int tm) {
-    const int ntiles = rows / (16 * MT);
+    const int ntiles = rows / (16 * MT), ks = qm_ks(rows / 16, cols >> 8);   // from 16-row tiles: MT 1 and 2 split K alike
     switch ((nt + 7) / 8) {
 #define QM_G(N) case N: { static const int slots = qm_occ((const void *) k_qmma<T, N, MT>); \
-        k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm); } break;
+        if (ks == 1) k_qmma<T, N, MT><<<qm_grid(ntiles, slots), QM_NW * 32, 0, s>>>(W, rows, cols, x16, y, nt, acc, tm, 1); \
+        else qm_launch_ks(k_qmma<T, N, MT>, ntiles, ks, s, W, rows, cols, x16, y, nt, acc, tm); } break;
         QM_G(1) QM_G(2) QM_G(3) QM_G(4) QM_G(5) QM_G(6) QM_G(7) QM_G(8)
 #undef QM_G
     }
