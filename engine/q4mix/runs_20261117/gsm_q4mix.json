@@ -1,0 +1,816 @@
+{
+ "date": "2026-11-18 03:30:12",
+ "dll": "E:\\ABU\\FAIE2\\engine\\faie2_q4mix.dll",
+ "model": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-abliterated\\Huihui-Qwen3.8-27B-abliterated-UD-DW-Q4_K_S.gguf",
+ "draft": "E:\\ABU\\MODELS\\llm\\qwen3.8-27b-dflash\\dflash-Qwen3.8-27B-Q8_0.gguf",
+ "n": 100,
+ "nmax": 768,
+ "gpu": "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0",
+ "items": [
+  {
+   "i": 0,
+   "ref": "18",
+   "pred": "18",
+   "ok": true,
+   "tokens": 74,
+   "tail": " breakfast and 4 for muffins, totaling 7 eggs consumed.\nRemaining eggs for sale: 16 - 7 = 9 eggs.\nRevenue per egg: $2.\nTotal daily revenue: 9 * 2 = 18.\n\n#### 18"
+  },
+  {
+   "i": 1,
+   "ref": "3",
+   "pred": "3",
+   "ok": true,
+   "tokens": 38,
+   "tail": "Blue fiber: 2 bolts.\nWhite fiber: half of 2 bolts = 1 bolt.\nTotal: 2 + 1 = 3 bolts.\n\n#### 3"
+  },
+  {
+   "i": 2,
+   "ref": "70000",
+   "pred": "70000",
+   "ok": true,
+   "tokens": 215,
+   "tail": "crease = $80,000 + $120,000 = $200,000.\n\n3.  **Calculate Profit:**\n    Profit = Final Value - Total Cost\n    Profit = $200,000 - $130,000 = $70,000.\n\n#### 70000"
+  },
+  {
+   "i": 3,
+   "ref": "540",
+   "pred": "540",
+   "ok": true,
+   "tokens": 79,
+   "tail": "r session = 3 sprints * 60 meters/sprint = 180 meters.\nHe runs 3 times a week.\nTotal distance per week = 3 sessions * 180 meters/session = 540 meters.\n\n#### 540"
+  },
+  {
+   "i": 4,
+   "ref": "20",
+   "pred": "20",
+   "ok": true,
+   "tokens": 175,
+   "tail": "ulate remaining feed for the final meal:**\n    Remaining feed = Total daily feed - Total given so far\n    Remaining feed = $60 - 40 = 20 \\text{ cups}$.\n\n#### 20"
+  },
+  {
+   "i": 5,
+   "ref": "64",
+   "pred": "64",
+   "ok": true,
+   "tokens": 209,
+   "tail": "imes $5 = $40$.\n\nCalculate the cost for the discounted glasses:\n$8 \\times $3 = $24$.\n\nAdd the two amounts together to find the total:\n$40 + $24 = $64$.\n\n#### 64"
+  },
+  {
+   "i": 6,
+   "ref": "260",
+   "pred": "260",
+   "ok": true,
+   "tokens": 86,
+   "tail": "as many as Seattle: $20 \\times 4 = 80$ sheep.\nToulouse has twice as many as Charleston: $80 \\times 2 = 160$ sheep.\nTotal sheep: $20 + 80 + 160 = 260$.\n\n#### 260"
+  },
+  {
+   "i": 7,
+   "ref": "160",
+   "pred": "160",
+   "ok": true,
+   "tokens": 274,
+   "tail": "ime:**\n    *   Total time = (Time for first attempt) + (Restart delay) + (Time for second attempt)\n    *   Total time = $40 + 20 + 100 = 160$ minutes.\n\n#### 160"
+  },
+  {
+   "i": 8,
+   "ref": "45",
+   "pred": "45",
+   "ok": true,
+   "tokens": 375,
+   "tail": "s 180 miles away from home. He has driven 135 miles back towards home.\nDistance from home = $180 \\text{ miles} - 135 \\text{ miles} = 45 \\text{ miles}$.\n\n#### 45"
+  },
+  {
+   "i": 9,
+   "ref": "460",
+   "pred": "460",
+   "ok": true,
+   "tokens": 138,
+   "tail": "me pay is 5 hours multiplied by $12 per hour, which equals $60. Her total earnings are the sum of her regular pay and overtime pay: $400 + $60 = $460.\n\n#### 460"
+  },
+  {
+   "i": 10,
+   "ref": "366",
+   "pred": "366",
+   "ok": true,
+   "tokens": 97,
+   "tail": "downloads.\nMonth 2: $60 \\times 3 = 180$ downloads.\nMonth 3: $180 \\times (1 - 0.30) = 180 \\times 0.70 = 126$ downloads.\n\nTotal: $60 + 180 + 126 = 366$.\n\n#### 366"
+  },
+  {
+   "i": 11,
+   "ref": "694",
+   "pred": "694",
+   "ok": true,
+   "tokens": 199,
+   "tail": "heesecakes:**\n    *   Quantity: 6 dozen\n    *   Cost per dozen: $55\n    *   Total cost: $6 \\times 55 = 330$\n\n**Total Cost:**\n$$204 + 160 + 330 = 694$$\n\n#### 694"
+  },
+  {
+   "i": 12,
+   "ref": "13",
+   "pred": "13",
+   "ok": true,
+   "tokens": 355,
+   "tail": ", he earns another $\\$7.50$, making his total profit $\\$97.50$, which is greater than the initial cost. Thus, he starts earning money in the 13th year.\n\n#### 13"
+  },
+  {
+   "i": 13,
+   "ref": "18",
+   "pred": "18",
+   "ok": true,
+   "tokens": 352,
+   "tail": "$. Left: $18 - 6 = 12$.\nRed house: sold 2. Left: $12 - 2 = 10$.\nOrange house: sold half of 10, which is 5. Left: $10 - 5 = 5$.\nMatches the final count.\n\n#### 18"
+  },
+  {
+   "i": 14,
+   "ref": "60",
+   "pred": "60",
+   "ok": true,
+   "tokens": 194,
+   "tail": " students in hip-hop.\n\nStep 5: Calculate the percentage of the entire class enrolled in hip-hop.\n(12 hip-hop students / 20 total students) * 100 = 60%.\n\n#### 60"
+  },
+  {
+   "i": 15,
+   "ref": "125",
+   "pred": "125",
+   "ok": true,
+   "tokens": 181,
+   "tail": "00 \\times 0.012 = $96\n\nComparing the two profits, $125 is greater than $96. Therefore, the merchant should choose the jewelry plan to maximize profit.\n\n#### 125"
+  },
+  {
+   "i": 16,
+   "ref": "230",
+   "pred": "230",
+   "ok": true,
+   "tokens": 60,
+   "tail": "tward on the first day and 150 miles northward on the second day. The total distance covered is the sum of these two segments: $80 + 150 = 230$ miles.\n\n#### 230"
+  },
+  {
+   "i": 17,
+   "ref": "57500",
+   "pred": "57500",
+   "ok": true,
+   "tokens": 93,
+   "tail": "rs/week * $20/hour * 50 weeks = $35,000\nCoach income: 15 hours/week * $30/hour * 50 weeks = $22,500\nTotal annual salary: $35,000 + $22,500 = $57,500\n\n#### 57500"
+  },
+  {
+   "i": 18,
+   "ref": "7",
+   "pred": "7",
+   "ok": true,
+   "tokens": 123,
+   "tail": "imes 3 \\text{ eggs/day} = 84 \\text{ eggs}$.\n3. Convert the total number of eggs to dozens: $84 \\text{ eggs} / 12 \\text{ eggs/dozen} = 7 \\text{ dozens}$.\n\n#### 7"
+  },
+  {
+   "i": 19,
+   "ref": "6",
+   "pred": "6",
+   "ok": true,
+   "tokens": 250,
+   "tail": "ining distance is:\n$$ \\text{Speed} = \\frac{\\text{Remaining Distance}}{\\text{Remaining Time}} = \\frac{6 \\text{ miles}}{1 \\text{ hour}} = 6 \\text{ mph} $$\n\n#### 6"
+  },
+  {
+   "i": 20,
+   "ref": "15",
+   "pred": "15",
+   "ok": true,
+   "tokens": 342,
+   "tail": "range) + 15 liters (pineapple) = 24 liters.\n    Total water = Water from remaining orange + Water from pineapple\n    Total water = $6 + 9 = 15$ liters.\n\n#### 15"
+  },
+  {
+   "i": 21,
+   "ref": "14",
+   "pred": "14",
+   "ok": true,
+   "tokens": 75,
+   "tail": "mantha.\nSamantha is currently 31, so Raymond is $31 + 6 = 37$ years old.\nRaymond had his son when he was 23.\nThe son was born $37 - 23 = 14$ years ago.\n\n#### 14"
+  },
+  {
+   "i": 22,
+   "ref": "7",
+   "pred": "7",
+   "ok": true,
+   "tokens": 111,
+   "tail": "culate the DVDs sold to the last group of customers: 3 customers $\\times$ 0 DVDs each = 0 DVDs.\n\nSumming these amounts gives the total: $3 + 4 + 0 = 7$.\n\n#### 7"
+  },
+  {
+   "i": 23,
+   "ref": "8",
+   "pred": "8",
+   "ok": true,
+   "tokens": 58,
+   "tail": "culate the duration of burning: From 1:00 PM to 5:00 PM is 4 hours.\n2.  Calculate the total length melted: 4 hours \u00d7 2 centimeters/hour = 8 centimeters.\n\n#### 8"
+  },
+  {
+   "i": 24,
+   "ref": "26",
+   "pred": "26",
+   "ok": true,
+   "tokens": 103,
+   "tail": "o the sale price is $100\\% - 25\\% = 75\\%$ of the original price.\n$0.75 \\times P = 19.50$\n$P = \\frac{19.50}{0.75}$\n$P = 26$\n\nThe original price was $26.\n\n#### 26"
+  },
+  {
+   "i": 25,
+   "ref": "2",
+   "pred": "2",
+   "ok": true,
+   "tokens": 147,
+   "tail": "unt paid to find the cost of the pizza: $50 - $33 = $17.\nDivide the remaining amount by the cost per box of pizza to find the quantity: $17 / $8.50 = 2.\n\n#### 2"
+  },
+  {
+   "i": 26,
+   "ref": "243",
+   "pred": "243",
+   "ok": true,
+   "tokens": 260,
+   "tail": "= 126.00$\n\n4.  **Total Cost:**\n    $49.50 + 67.50 + 126.00$\n    $49.50 + 67.50 = 117.00$\n    $117.00 + 126.00 = 243.00$\n\nMishka spent a total of $243.\n\n#### 243"
+  },
+  {
+   "i": 27,
+   "ref": "16",
+   "pred": "16",
+   "ok": true,
+   "tokens": 80,
+   "tail": "g 60 servings. Since each carton contains 15 servings, she needs $60 / 15 = 4$ cartons. At $4.00 per carton, the total cost is $4 \\times 4.00 = 16.00$.\n\n#### 16"
+  },
+  {
+   "i": 28,
+   "ref": "25",
+   "pred": "25",
+   "ok": true,
+   "tokens": 78,
+   "tail": "m the start.\nSecond stop location: 15 miles before the end, which is $60 - 15 = 45$ miles from the start.\nDistance between stops: $45 - 20 = 25$ miles.\n\n#### 25"
+  },
+  {
+   "i": 29,
+   "ref": "104",
+   "pred": "104",
+   "ok": true,
+   "tokens": 82,
+   "tail": "ch: $33 \\times 2 = $66.\nThe total cost of the two pairs of heels is $33 + $66 = $99.\nThe boots cost five dollars more than the heels: $99 + $5 = $104.\n\n#### 104"
+  },
+  {
+   "i": 30,
+   "ref": "109",
+   "pred": "109",
+   "ok": true,
+   "tokens": 140,
+   "tail": "e $18x = 162$.\nSolving for $x$: $x = 162 / 18 = 9$.\nAllen's current age is $11x = 11 \\times 9 = 99$.\nAllen's age 10 years from now is $99 + 10 = 109$.\n\n#### 109"
+  },
+  {
+   "i": 31,
+   "ref": "80",
+   "pred": "80",
+   "ok": true,
+   "tokens": 127,
+   "tail": " of 80 is 40. 40 + 20 = 60.\nThird guess: 25% more than 80. 25% of 80 is 20. 80 + 20 = 100.\n\nSum of guesses: 80 + 60 + 100 = 240.\nAverage: 240 / 3 = 80.\n\n#### 80"
+  },
+  {
+   "i": 32,
+   "ref": "35",
+   "pred": "35",
+   "ok": true,
+   "tokens": 37,
+   "tail": "10 dogs \u00d7 0.5 hours/day = 5 hours/day\n5 hours/day \u00d7 7 days/week = 35 hours/week\n\n#### 35"
+  },
+  {
+   "i": 33,
+   "ref": "70",
+   "pred": "70",
+   "ok": true,
+   "tokens": 160,
+   "tail": " (1):\n$(s + 30) + s = 110$\n$2s + 30 = 110$\n$2s = 80$\n$s = 40$\n\nNow, find the number of gold coins:\n$g = 40 + 30 = 70$\n\nCheck: $70 + 40 = 110$. Correct.\n\n#### 70"
+  },
+  {
+   "i": 34,
+   "ref": "23",
+   "pred": "23",
+   "ok": true,
+   "tokens": 91,
+   "tail": "re jewels than half of Raymond's jewels, so Aaron has $20 + 5 = 25$ jewels.\nSiobhan has 2 fewer jewels than Aaron, so Siobhan has $25 - 2 = 23$ jewels.\n\n#### 23"
+  },
+  {
+   "i": 35,
+   "ref": "9",
+   "pred": "9",
+   "ok": true,
+   "tokens": 65,
+   "tail": "First 20 minutes: 4 points.\nSecond 20 minutes: 25% more than 4 points.\n25% of 4 is 1.\n4 + 1 = 5 points.\nTotal points = 4 + 5 = 9.\n\n#### 9"
+  },
+  {
+   "i": 36,
+   "ref": "75",
+   "pred": "75",
+   "ok": true,
+   "tokens": 123,
+   "tail": "0 yogurts, determine how many sets of 4 are in 60:\n$60 / 4 = 15$ sets.\n\nMultiply the number of sets by the price per set:\n$15 \\times \\$5.00 = \\$75.00$.\n\n#### 75"
+  },
+  {
+   "i": 37,
+   "ref": "2",
+   "pred": "2",
+   "ok": true,
+   "tokens": 201,
+   "tail": "or $15 each.\n    $165 / 15 = 11$ sets sold.\n\n4.  **Calculate the remaining Lego sets:**\n    He started with 13 sets and sold 11.\n    $13 - 11 = 2$ sets.\n\n#### 2"
+  },
+  {
+   "i": 38,
+   "ref": "10",
+   "pred": "10",
+   "ok": true,
+   "tokens": 77,
+   "tail": "time = 3 hours (Day 1) + 1.5 hours (Day 2) + 1.5 hours (Day 3) = 6 hours.\nSpeed = Total distance / Total time = 60 miles / 6 hours = 10 miles per hour.\n\n#### 10"
+  },
+  {
+   "i": 39,
+   "ref": "18",
+   "pred": "18",
+   "ok": true,
+   "tokens": 288,
+   "tail": "6 \\times 2 = 12$ miles.\nDistance traveled walking $d_w = v_w \\times t_w = 1.5 \\times 4 = 6$ miles.\n\nTotal distance $D = d_r + d_w = 12 + 6 = 18$ miles.\n\n#### 18"
+  },
+  {
+   "i": 40,
+   "ref": "8",
+   "pred": "8",
+   "ok": true,
+   "tokens": 76,
+   "tail": "uzy's, so Ben's iPhone is $1 \\times 2 = 2$ years old.\nBrandon's iPhone is four times as old as Ben's, so Brandon's iPhone is $2 \\times 4 = 8$ years old.\n\n#### 8"
+  },
+  {
+   "i": 41,
+   "ref": "200",
+   "pred": "200",
+   "ok": true,
+   "tokens": 108,
+   "tail": "o find how far outside the reach of the flames she can stand, subtract the fire's range from her extended throwing distance: $1200 - 1000 = 200$ feet.\n\n#### 200"
+  },
+  {
+   "i": 42,
+   "ref": "26",
+   "pred": "26",
+   "ok": true,
+   "tokens": 48,
+   "tail": "Total pieces baked: 5 pies \u00d7 8 pieces/pie = 40 pieces.\nPieces remaining: 14.\nPieces taken: 40 - 14 = 26.\n\n#### 26"
+  },
+  {
+   "i": 43,
+   "ref": "48",
+   "pred": "48",
+   "ok": true,
+   "tokens": 186,
+   "tail": "{ cal} / (250\\text{ cal/serving}) = 0.8\\text{ servings}$.\n5. Convert servings to grams: $0.8\\text{ servings} \\times 60\\text{ g/serving} = 48\\text{ g}$.\n\n#### 48"
+  },
+  {
+   "i": 44,
+   "ref": "20",
+   "pred": "20",
+   "ok": true,
+   "tokens": 246,
+   "tail": "text{candle} = \\$40.00$.\n\n4.  **Calculate the net profit:**\n    Net Profit = Total Revenue - Total Cost\n    Net Profit = $\\$40.00 - \\$20.00 = \\$20.00$.\n\n#### 20"
+  },
+  {
+   "i": 45,
+   "ref": "104",
+   "pred": "44",
+   "ok": false,
+   "tokens": 154,
+   "tail": "les.\n4.  **Total Articles:** $5 + 2 + 4 = 11$ articles.\n5.  **Total Hours:** Each article takes 4 hours.\n    *   Calculation: $11 \\times 4 = 44$ hours.\n\n#### 44"
+  },
+  {
+   "i": 46,
+   "ref": "163",
+   "pred": "163",
+   "ok": true,
+   "tokens": 240,
+   "tail": " - 220 = 23 $$\n\nSolving for $x$:\n$$ 80 + x - 220 = 23 $$\n$$ x - 140 = 23 $$\n$$ x = 23 + 140 $$\n$$ x = 163 $$\n\nThe package contained 163 Post-it notes.\n\n#### 163"
+  },
+  {
+   "i": 47,
+   "ref": "800",
+   "pred": "800",
+   "ok": true,
+   "tokens": 270,
+   "tail": "mes 60 = 600 $$\n\n5.  **Calculate the total amount spent:**\n    $$ \\text{Total spent} = \\text{Blue tie cost} + \\text{Red tie cost} = 200 + 600 = 800 $$\n\n#### 800"
+  },
+  {
+   "i": 48,
+   "ref": "8",
+   "pred": "8",
+   "ok": true,
+   "tokens": 107,
+   "tail": "inches long.\n\nNext, divide the total length in inches by the length of each piece:\n$$48 \\text{ inches} / 6 \\text{ inches per piece} = 8 \\text{ pieces}$$\n\n#### 8"
+  },
+  {
+   "i": 49,
+   "ref": "30",
+   "pred": "30",
+   "ok": true,
+   "tokens": 67,
+   "tail": "Total units in the building: 15 floors \u00d7 8 units/floor = 120 units.\nOccupied units: 3/4 of 120 = 90 units.\nUnoccupied units: 120 - 90 = 30 units.\n\n#### 30"
+  },
+  {
+   "i": 50,
+   "ref": "294",
+   "pred": "294",
+   "ok": true,
+   "tokens": 118,
+   "tail": " *   Daily revenue: $21 \\times \\$2 = \\$42$\n\n2.  **Calculate weekly revenue:**\n    *   Days per week: 7\n    *   Weekly revenue: $\\$42 \\times 7 = \\$294$\n\n#### 294"
+  },
+  {
+   "i": 51,
+   "ref": "5",
+   "pred": "5",
+   "ok": true,
+   "tokens": 152,
+   "tail": " the same distance of 30 miles.\n    Return speed = 6 miles per hour.\n    Time = Distance / Speed = $30 \\text{ miles} / 6 \\text{ mph} = 5 \\text{ hours}$.\n\n#### 5"
+  },
+  {
+   "i": 52,
+   "ref": "15",
+   "pred": "15",
+   "ok": true,
+   "tokens": 154,
+   "tail": "he toys.\n\nFinally, calculate the number of toys needed. Each toy weighs 1/2 pound, so the number of toys is $7.5 \\div \\frac{1}{2} = 7.5 \\times 2 = 15$.\n\n#### 15"
+  },
+  {
+   "i": 53,
+   "ref": "40",
+   "pred": "40",
+   "ok": true,
+   "tokens": 134,
+   "tail": "tire = $0\n12 car tires * $40/tire = $480\nTotal Friday = $0 + $480 = $480\n\nThe day with higher revenue is Thursday ($520).\nDifference: $520 - $480 = $40\n\n#### 40"
+  },
+  {
+   "i": 54,
+   "ref": "40",
+   "pred": "40",
+   "ok": true,
+   "tokens": 178,
+   "tail": "ns:** Sum of the adopted kittens, Patchy's kittens, and Trixie's kittens.\n    *   Total = $7 + 21 + 12$.\n    *   $7 + 21 = 28$.\n    *   $28 + 12 = 40$.\n\n#### 40"
+  },
+  {
+   "i": 55,
+   "ref": "14",
+   "pred": "14",
+   "ok": true,
+   "tokens": 68,
+   "tail": "Jean starts with 30 lollipops.\nJean eats 2, leaving $30 - 2 = 28$ lollipops.\nJean packages 2 lollipops per bag.\nThe number of bags is $28 / 2 = 14$.\n\n#### 14"
+  },
+  {
+   "i": 56,
+   "ref": "3",
+   "pred": "3",
+   "ok": true,
+   "tokens": 48,
+   "tail": " movie outing costs $7 for the ticket plus $7 for popcorn, totaling $14 per visit. Dividing the total budget of $42 by the cost per visit ($14) gives 3.\n\n#### 3"
+  },
+  {
+   "i": 57,
+   "ref": "83",
+   "pred": "83",
+   "ok": true,
+   "tokens": 188,
+   "tail": "}{15}$.\n\n    Performing the division:\n    $1245 \\div 15 = 83$.\n\n    Since 83 is an integer, exactly 83 boxes can be loaded without exceeding the limit.\n\n#### 83"
+  },
+  {
+   "i": 58,
+   "ref": "57",
+   "pred": "57",
+   "ok": true,
+   "tokens": 170,
+   "tail": "iginal bill: $40.00\n    *   Vendor fee: $10.00\n    *   Delivery fee: $3.00\n    *   Tip: $4.00\n\n    Total = $40.00 + $10.00 + $3.00 + $4.00 = $57.00$\n\n#### 57.00"
+  },
+  {
+   "i": 59,
+   "ref": "187",
+   "pred": "187",
+   "ok": true,
+   "tokens": 61,
+   "tail": " of raspberries in the clusters: 6 clusters \u00d7 20 fruits/cluster = 120 raspberries.\n2. Add the individual scattered fruits: 120 + 67 = 187 raspberries.\n\n#### 187"
+  },
+  {
+   "i": 60,
+   "ref": "17",
+   "pred": "17",
+   "ok": true,
+   "tokens": 121,
+   "tail": "problems unless stated otherwise):\nGood oranges = Total - (Bad + Unripe + Sour)\nGood oranges = 25 - (1 + 5 + 2)\nGood oranges = 25 - 8\nGood oranges = 17\n\n#### 17"
+  },
+  {
+   "i": 61,
+   "ref": "1430",
+   "pred": "1430",
+   "ok": true,
+   "tokens": 130,
+   "tail": ":\n10% of $1,300 = 0.10 * $1,300 = $130.\n\nFinally, add the insurance cost to the previous total to find the total amount paid:\n$1,300 + $130 = $1,430.\n\n#### 1430"
+  },
+  {
+   "i": 62,
+   "ref": "25000",
+   "pred": "25000",
+   "ok": true,
+   "tokens": 274,
+   "tail": "ext{year} = 50\\%$.\n4.  **Calculate the annual pension:**\n    *   Pension = $50\\% \\times \\$50,000$\n    *   Pension = $0.50 \\times 50,000 = \\$25,000$.\n\n#### 25000"
+  },
+  {
+   "i": 63,
+   "ref": "1596",
+   "pred": "1596",
+   "ok": true,
+   "tokens": 210,
+   "tail": " 6 months * $126/month = $756.\n\nFinally, add the costs from both halves to find the total amount paid for the year.\nTotal cost = $840 + $756 = $1596.\n\n#### 1596"
+  },
+  {
+   "i": 64,
+   "ref": "300",
+   "pred": "300",
+   "ok": true,
+   "tokens": 129,
+   "tail": "ind the total distance on a full tank, multiply the MPG by the tank capacity: $25 \\text{ miles/gallon} \\times 12 \\text{ gallons} = 300 \\text{ miles}$.\n\n#### 300"
+  },
+  {
+   "i": 65,
+   "ref": "36",
+   "pred": "36",
+   "ok": true,
+   "tokens": 100,
+   "tail": " is $2 + 1 = 3$ hours.\nHe does this 3 times a week, so weekly total is $3 \\times 3 = 9$ hours.\nOver 4 weeks, the total time is $9 \\times 4 = 36$ hours.\n\n#### 36"
+  },
+  {
+   "i": 66,
+   "ref": "48",
+   "pred": "48",
+   "ok": true,
+   "tokens": 218,
+   "tail": "= 12 people.\n5.  **Total people for all schools:**\n    *   There are 4 schools.\n    *   Total people = 4 schools $\\times$ 12 people/school = 48 people.\n\n#### 48"
+  },
+  {
+   "i": 67,
+   "ref": "595",
+   "pred": "595",
+   "ok": true,
+   "tokens": 142,
+   "tail": "the number of emeralds as rubies.\n    $140 \\times 2 = 280$ emeralds.\n4.  **Total Gems**: Sum the counts of all gem types.\n    $175 + 140 + 280 = 595$.\n\n#### 595"
+  },
+  {
+   "i": 68,
+   "ref": "36",
+   "pred": "36",
+   "ok": true,
+   "tokens": 166,
+   "tail": "he number of teachers:**\n    There are 5 students for every 1 teacher.\n    $$ \\text{Teachers} = \\frac{\\text{Total Students}}{5} = \\frac{180}{5} = 36 $$\n\n#### 36"
+  },
+  {
+   "i": 69,
+   "ref": "60",
+   "pred": "60",
+   "ok": true,
+   "tokens": 54,
+   "tail": "Bailey received a total of $5 \\times 8 = $40 from her allowance.\nSince she ended with $100, the amount she started with is $100 - $40 = $60.\n\n#### 60"
+  },
+  {
+   "i": 70,
+   "ref": "7425",
+   "pred": "7425",
+   "ok": true,
+   "tokens": 306,
+   "tail": "nt.\n    *   Total earnings = $495 \\text{ students} \\times \\$15.00/\\text{student}$.\n    *   $495 \\times 15 = 7425$.\n\nJudy makes $7,425.00 in one week.\n\n#### 7425"
+  },
+  {
+   "i": 71,
+   "ref": "60",
+   "pred": "60",
+   "ok": true,
+   "tokens": 71,
+   "tail": " the first, which is $20 \\times 2 = 40$ instructions.\nThe total number of instructions is the sum of the instructions for both recipes: $20 + 40 = 60$.\n\n#### 60"
+  },
+  {
+   "i": 72,
+   "ref": "221",
+   "pred": "221",
+   "ok": true,
+   "tokens": 58,
+   "tail": "Brownies: 43 slices \u00d7 $3/slice = $129\nCheesecakes: 23 slices \u00d7 $4/slice = $92\nTotal: $129 + $92 = $221\n\n#### 221"
+  },
+  {
+   "i": 73,
+   "ref": "255",
+   "pred": "255",
+   "ok": true,
+   "tokens": 250,
+   "tail": "\\$15 = \\$765$\n\n4.  Calculate the monthly payment:\n    The total amount is paid over 3 months.\n    $\\$765 / 3 \\text{ months} = \\$255 \\text{ per month}$\n\n#### 255"
+  },
+  {
+   "i": 74,
+   "ref": "88",
+   "pred": "88",
+   "ok": true,
+   "tokens": 292,
+   "tail": "9 pots $\\times$ $2/pot = $18\n*   **Begonias:** 17 pots $\\times$ $2/pot = $34\n\nFinally, we sum the revenues:\n$36 + $18 + $34 = $88\n\nArtie will make $88.\n\n#### 88"
+  },
+  {
+   "i": 75,
+   "ref": "60",
+   "pred": "60",
+   "ok": true,
+   "tokens": 170,
+   "tail": "l 2: $32 \\times 2 = 64$\nLevel 1: $64 \\times 2 = 128$\n\nTotal square footage = $16 + 32 + 64 + 128 = 240$.\nAverage square footage = $\\frac{240}{4} = 60$.\n\n#### 60"
+  },
+  {
+   "i": 76,
+   "ref": "5",
+   "pred": "5",
+   "ok": true,
+   "tokens": 182,
+   "tail": "rst year:\n180 cups + 370 cups = 550 cups.\n\nFinally, calculate the number of bags required. Each bag contains 110 cups:\n550 cups / 110 cups/bag = 5 bags.\n\n#### 5"
+  },
+  {
+   "i": 77,
+   "ref": "100",
+   "pred": "100",
+   "ok": true,
+   "tokens": 95,
+   "tail": "unds.\nSarah does 4 times as much as David, so David does $400 / 4 = 100$ pounds.\nThe difference between Raymond and David is $200 - 100 = 100$ pounds.\n\n#### 100"
+  },
+  {
+   "i": 78,
+   "ref": "6",
+   "pred": "6",
+   "ok": true,
+   "tokens": 270,
+   "tail": "parison**\n*   Cost with Option 1: $\\$15.00$\n*   Cost with Option 2: $\\$9.00$\n*   The better price is Option 2.\n*   Savings: $\\$15.00 - \\$9.00 = \\$6.00$.\n\n#### 6"
+  },
+  {
+   "i": 79,
+   "ref": "70",
+   "pred": "70",
+   "ok": true,
+   "tokens": 44,
+   "tail": "Original cost: $100\nDiscount: 30% of $100 = $30\nFinal cost: $100 - $30 = $70\n\n#### 70"
+  },
+  {
+   "i": 80,
+   "ref": "10",
+   "pred": "10",
+   "ok": true,
+   "tokens": 82,
+   "tail": " received a total of 4 + 4 = 8 liters.\nThe boy received 6 liters.\nTotal water distributed is 8 + 6 = 14 liters.\nWater remaining is 24 - 14 = 10 liters.\n\n#### 10"
+  },
+  {
+   "i": 81,
+   "ref": "17",
+   "pred": "17",
+   "ok": true,
+   "tokens": 143,
+   "tail": "*   Gave to sister: -9\n    *   Used for card: -28\n    *   Total subtracted: $9 + 28 = 37$ stickers.\n4.  **Final calculation:** $54 - 37 = 17$ stickers.\n\n#### 17"
+  },
+  {
+   "i": 82,
+   "ref": "623",
+   "pred": "623",
+   "ok": true,
+   "tokens": 83,
+   "tail": "nds.\nAlex's weight is 2 pounds less than 4 times Grace's weight:\n$4 \\times 125 - 2 = 500 - 2 = 498$ pounds.\nCombined weight:\n$125 + 498 = 623$ pounds.\n\n#### 623"
+  },
+  {
+   "i": 83,
+   "ref": "600",
+   "pred": "600",
+   "ok": true,
+   "tokens": 39,
+   "tail": "3 rose bushes \u00d7 25 roses/bush = 75 roses\n75 roses \u00d7 8 thorns/rose = 600 thorns\n\n#### 600"
+  },
+  {
+   "i": 84,
+   "ref": "15",
+   "pred": "15",
+   "ok": true,
+   "tokens": 151,
+   "tail": "he second equation into the first:\n$(L + 8) + L = 22$\n$2L + 8 = 22$\n$2L = 14$\n$L = 7$\n\nNow, calculate the wins:\n$W = 7 + 8 = 15$\n\nCheck: $15 + 7 = 22$.\n\n#### 15"
+  },
+  {
+   "i": 85,
+   "ref": "44",
+   "pred": "48",
+   "ok": false,
+   "tokens": 136,
+   "tail": "blocks is the number of years multiplied by the number of vacations per year.\n\n$$12 \\text{ years} \\times 4 \\text{ vacations/year} = 48 \\text{ blocks}$$\n\n#### 48"
+  },
+  {
+   "i": 86,
+   "ref": "22",
+   "pred": "22",
+   "ok": true,
+   "tokens": 137,
+   "tail": "long as the second. $12 / 2 = 6$ times.\n\nTo find the total number of times the alarm rang, sum the counts from all three occurrences:\n$4 + 12 + 6 = 22$\n\n#### 22"
+  },
+  {
+   "i": 87,
+   "ref": "9360",
+   "pred": "864",
+   "ok": false,
+   "tokens": 768,
+   "tail": " December, she is entering her 6th year.\nYear 6 (1st year after 5): Salary = $7,200 + $720 = $7,920.\nYear 7 (2nd year after 5): Salary = $7,200 + 2*$720 = $8,64"
+  },
+  {
+   "i": 88,
+   "ref": "8000",
+   "pred": "8000",
+   "ok": true,
+   "tokens": 102,
+   "tail": " copies Harald sold.\nMarilyn sold $10H$ copies.\nThe total is $H + 10H = 11H$.\nGiven the total is 88,000:\n$11H = 88,000$\n$H = 88,000 / 11$\n$H = 8,000$\n\n#### 8000"
+  },
+  {
+   "i": 89,
+   "ref": "24",
+   "pred": "24",
+   "ok": true,
+   "tokens": 108,
+   "tail": " $16 \\times 0.75 = 12$ bags.\n\n2.  **Calculate the total cost:**\n    Each bag costs $2.\n    Total cost = $12 \\text{ bags} \\times \\$2/\\text{bag} = \\$24$.\n\n#### 24"
+  },
+  {
+   "i": 90,
+   "ref": "225",
+   "pred": "225",
+   "ok": true,
+   "tokens": 75,
+   "tail": "Adults: 20 adults \u00d7 10 lbs/adult = 200 lbs\nChildren: 5 children \u00d7 (10 lbs / 2) = 5 children \u00d7 5 lbs/child = 25 lbs\nTotal: 200 lbs + 25 lbs = 225 lbs\n\n#### 225"
+  },
+  {
+   "i": 91,
+   "ref": "28",
+   "pred": "28",
+   "ok": true,
+   "tokens": 75,
+   "tail": "ets.\nMarcia has 2 more pets than Cindy: 4 + 2 = 6 pets.\nJan has three times the number of pets as Marcia: 3 * 6 = 18 pets.\nTotal pets: 4 + 6 + 18 = 28.\n\n#### 28"
+  },
+  {
+   "i": 92,
+   "ref": "4",
+   "pred": "4",
+   "ok": true,
+   "tokens": 90,
+   "tail": " years old.\nAmy is 2 years younger than Corey, so Amy is $11 - 2 = 9$ years old.\nAmy is 5 years older than Jackson, so Jackson is $9 - 5 = 4$ years old.\n\n#### 4"
+  },
+  {
+   "i": 93,
+   "ref": "36",
+   "pred": "36.36",
+   "ok": false,
+   "tokens": 541,
+   "tail": "\n\nGerald's speed improved by 10%.\nNew Time = Old Time / 1.10\nNew Time = $40 / 1.1 = 36.3636...$\n\nRounding to two decimal places is standard.\n$36.36$\n\n#### 36.36"
+  },
+  {
+   "i": 94,
+   "ref": "348",
+   "pred": "348",
+   "ok": true,
+   "tokens": 196,
+   "tail": " total number of pets:**\n    Total pets = Dogs + Cats + Rabbits\n    Total pets = $60 + 120 + 168$\n    Total pets = $180 + 168$\n    Total pets = $348$.\n\n#### 348"
+  },
+  {
+   "i": 95,
+   "ref": "40",
+   "pred": "40",
+   "ok": true,
+   "tokens": 88,
+   "tail": "Total students = 200.\nBoys = 2/5 of 200 = 80.\nGirls = 200 - 80 = 120.\nGirls in girl scout = 2/3 of 120 = 80.\nGirls not in girl scout = 120 - 80 = 40.\n\n#### 40"
+  },
+  {
+   "i": 96,
+   "ref": "3",
+   "pred": "3",
+   "ok": true,
+   "tokens": 38,
+   "tail": "James slept $9 \\times \\frac{2}{3} = 6$ hours.\nThe difference is $9 - 6 = 3$ hours.\n\n#### 3"
+  },
+  {
+   "i": 97,
+   "ref": "12",
+   "pred": "12",
+   "ok": true,
+   "tokens": 120,
+   "tail": " of cans used = 64 ounces / 16 ounces per can = 4 cans.\n\nEach can contains 3 tomatoes.\nTotal tomatoes used = 4 cans * 3 tomatoes per can = 12 tomatoes.\n\n#### 12"
+  },
+  {
+   "i": 98,
+   "ref": "5",
+   "pred": "5",
+   "ok": true,
+   "tokens": 135,
+   "tail": "on the motorway is 30.\n\nThe sum of these groups equals the total number of cars:\n$x + 20 + 5 = 30$\n\nSolving for $x$:\n$x + 25 = 30$\n$x = 30 - 25$\n$x = 5$\n\n#### 5"
+  },
+  {
+   "i": 99,
+   "ref": "58",
+   "pred": "58",
+   "ok": true,
+   "tokens": 146,
+   "tail": "ay = 40 ledges * 1 plant/ledge = 40 plants.\n\nRemaining plants = Total plants after receiving - Total plants given away\nRemaining plants = 98 - 40 = 58.\n\n#### 58"
+  }
+ ],
+ "correct": 96,
+ "accuracy": 0.96,
+ "gen_tokens": 15520,
+ "wall_s": 90.1,
+ "rendered_example": "ecute. That is the entire relationship.<|im_end|>\n<|im_start|>user\nQ<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}

@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-11-18T03:33:54",
+  "worker_state": "running",
+  "smoke_prompt": "What is 17 times 23? Answer with just the number.",
+  "selector_pid": 42364,
+  "interruption_start": "2026-11-18T03:23:15-05:00",
+  "studio_pid": 36400,
+  "selector_state": "ready",
+  "smoke_answer": "391",
+  "timezone": "America/New_York",
+  "restored": "2026-11-18T03:32:52-05:00",
+  "selector_parent_pid": 36400,
+  "worker_error": null,
+  "active_model": "deepseek-v4.1-flash",
+  "frontdoor_port": 8310
+}

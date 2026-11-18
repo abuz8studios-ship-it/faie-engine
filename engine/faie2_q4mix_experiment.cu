@@ -209,7 +209,12 @@ static int gguf_open(Gguf & g, const char * path) {
         if (t.type == GGML_TYPE_F32) t.nbytes = n * 4;
         else if (t.type == GGML_TYPE_Q6_K) t.nbytes = n / 256 * Q6K_BYTES;
         else if (t.type == GGML_TYPE_Q8_0) t.nbytes = n / 32 * Q80_BYTES;
-        else t.nbytes = 0;  // unsupported types are only an error if a needed tensor uses them
+        else {   // q4mix: the other GGUF block formats the mixed kernels decode (type: values per block, bytes)
+            static const int QB[][3] = {{11, 256, 110}, {12, 256, 144}, {13, 256, 176}, {17, 256, 74}, {18, 256, 98},
+                                        {20, 32, 18}, {21, 256, 110}, {22, 256, 82}, {23, 256, 136}};
+            t.nbytes = 0;   // unsupported types are only an error if a needed tensor uses them
+            for (const auto & qb : QB) if ((int) t.type == qb[0]) t.nbytes = n / qb[1] * qb[2];
+        }
         t.host = g.base + data_start + t.offset;
         if (data_start + t.offset + t.nbytes > g.size) FAIL("tensor " + name + " runs past end of file");
         g.tensors[name] = t;
