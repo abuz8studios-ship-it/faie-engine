@@ -1,0 +1,157 @@
+{"fmt": "Q5_K", "rows": 6144, "cols": 5120, "nt": 1, "count": 3, "MB": 21.63, "util_before": 0, "us": [18.0, 18.0], "GBps": [1202.6, 1200.4]}
+{"fmt": "Q5_K", "rows": 6144, "cols": 5120, "nt": 8, "count": 3, "MB": 21.63, "util_before": 74, "us": [18.0, 17.9], "GBps": [1200.4, 1206.9]}
+{"fmt": "Q5_K", "rows": 6144, "cols": 5120, "nt": 16, "count": 3, "MB": 21.63, "util_before": 75, "us": [20.5, 20.5], "GBps": [1056.0, 1056.0]}
+{"fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "nt": 1, "count": 21, "MB": 27.85, "util_before": 75, "us": [23.9, 24.1], "GBps": [1166.8, 1157.4]}
+{"fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "nt": 8, "count": 21, "MB": 27.85, "util_before": 75, "us": [24.0, 24.0], "GBps": [1162.1, 1159.0]}
+{"fmt": "IQ4_XS", "rows": 10240, "cols": 5120, "nt": 16, "count": 21, "MB": 27.85, "util_before": 75, "us": [32.4, 31.7], "GBps": [860.9, 877.4]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 17408, "nt": 1, "count": 7, "MB": 47.35, "util_before": 75, "us": [37.9, 36.9], "GBps": [1248.7, 1284.4]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 17408, "nt": 8, "count": 7, "MB": 47.35, "util_before": 75, "us": [36.8, 36.8], "GBps": [1285.6, 1285.6]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 17408, "nt": 16, "count": 7, "MB": 47.35, "util_before": 49, "us": [44.3, 44.3], "GBps": [1069.9, 1069.9]}
+{"fmt": "IQ2_XS", "rows": 17408, "cols": 5120, "nt": 1, "count": 1, "MB": 25.76, "util_before": 50, "us": [66.6, 40.4], "GBps": [387.1, 637.0]}
+{"fmt": "IQ2_XS", "rows": 17408, "cols": 5120, "nt": 8, "count": 1, "MB": 25.76, "util_before": 76, "us": [66.8, 40.2], "GBps": [385.8, 641.5]}
+{"fmt": "IQ2_XS", "rows": 17408, "cols": 5120, "nt": 16, "count": 1, "MB": 25.76, "util_before": 76, "us": [245.3, 98.3], "GBps": [105.0, 262.1]}
+{"fmt": "IQ2_S", "rows": 17408, "cols": 5120, "nt": 1, "count": 1, "MB": 28.55, "util_before": 80, "us": [88.1, 65.5], "GBps": [324.2, 436.1]}
+{"fmt": "IQ2_S", "rows": 17408, "cols": 5120, "nt": 8, "count": 1, "MB": 28.55, "util_before": 59, "us": [90.0, 65.5], "GBps": [317.2, 435.8]}
+{"fmt": "IQ2_S", "rows": 17408, "cols": 5120, "nt": 16, "count": 1, "MB": 28.55, "util_before": 64, "us": [280.0, 107.0], "GBps": [102.0, 266.8]}
+{"fmt": "Q8_0", "rows": 48, "cols": 5120, "nt": 1, "count": 96, "MB": 0.26, "util_before": 79, "us": [3.7, 3.8], "GBps": [69.7, 69.2]}
+{"fmt": "Q8_0", "rows": 48, "cols": 5120, "nt": 8, "count": 96, "MB": 0.26, "util_before": 37, "us": [3.8, 3.8], "GBps": [69.2, 69.2]}
+{"fmt": "Q8_0", "rows": 48, "cols": 5120, "nt": 16, "count": 96, "MB": 0.26, "util_before": 37, "us": [4.5, 4.7], "GBps": [58.3, 55.1]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 6144, "nt": 1, "count": 25, "MB": 21.63, "util_before": 37, "us": [17.5, 17.3], "GBps": [1233.3, 1246.9]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 6144, "nt": 8, "count": 25, "MB": 21.63, "util_before": 74, "us": [17.5, 17.6], "GBps": [1233.3, 1226.6]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 6144, "nt": 16, "count": 25, "MB": 21.63, "util_before": 73, "us": [19.3, 19.5], "GBps": [1120.8, 1111.6]}
+{"fmt": "Q4_K", "rows": 6144, "cols": 5120, "nt": 1, "count": 20, "MB": 17.69, "util_before": 68, "us": [16.4, 16.4], "GBps": [1080.0, 1080.0]}
+{"fmt": "Q4_K", "rows": 6144, "cols": 5120, "nt": 8, "count": 20, "MB": 17.69, "util_before": 69, "us": [15.8, 15.8], "GBps": [1121.6, 1117.1]}
+{"fmt": "Q4_K", "rows": 6144, "cols": 5120, "nt": 16, "count": 20, "MB": 17.69, "util_before": 72, "us": [19.6, 19.4], "GBps": [903.5, 912.5]}
+{"fmt": "Q4_K", "rows": 10240, "cols": 5120, "nt": 1, "count": 25, "MB": 29.49, "util_before": 70, "us": [24.1, 23.8], "GBps": [1223.9, 1237.0]}
+{"fmt": "Q4_K", "rows": 10240, "cols": 5120, "nt": 8, "count": 25, "MB": 29.49, "util_before": 73, "us": [24.1, 24.1], "GBps": [1223.9, 1225.5]}
+{"fmt": "Q4_K", "rows": 10240, "cols": 5120, "nt": 16, "count": 25, "MB": 29.49, "util_before": 74, "us": [25.9, 26.1], "GBps": [1137.8, 1129.4]}
+{"fmt": "IQ3_S", "rows": 17408, "cols": 5120, "nt": 1, "count": 9, "MB": 38.3, "util_before": 71, "us": [79.5, 67.6], "GBps": [481.8, 566.9]}
+{"fmt": "IQ3_S", "rows": 17408, "cols": 5120, "nt": 8, "count": 9, "MB": 38.3, "util_before": 73, "us": [79.8, 67.6], "GBps": [479.7, 566.7]}
+{"fmt": "IQ3_S", "rows": 17408, "cols": 5120, "nt": 16, "count": 9, "MB": 38.3, "util_before": 77, "us": [286.7, 130.1], "GBps": [133.6, 294.4]}
+{"fmt": "Q3_K", "rows": 17408, "cols": 5120, "nt": 1, "count": 11, "MB": 38.3, "util_before": 82, "us": [44.6, 44.6], "GBps": [857.9, 857.9]}
+{"fmt": "Q3_K", "rows": 17408, "cols": 5120, "nt": 8, "count": 11, "MB": 38.3, "util_before": 78, "us": [44.1, 44.5], "GBps": [867.9, 860.4]}
+{"fmt": "Q3_K", "rows": 17408, "cols": 5120, "nt": 16, "count": 11, "MB": 38.3, "util_before": 75, "us": [54.9, 54.7], "GBps": [697.4, 699.9]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 6144, "nt": 1, "count": 2, "MB": 25.8, "util_before": 79, "us": [24.1, 24.1], "GBps": [1069.5, 1069.5]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 6144, "nt": 8, "count": 2, "MB": 25.8, "util_before": 75, "us": [24.0, 24.0], "GBps": [1073.8, 1076.6]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 6144, "nt": 16, "count": 2, "MB": 25.8, "util_before": 76, "us": [26.6, 26.2], "GBps": [970.4, 985.8]}
+{"fmt": "IQ4_XS", "rows": 17408, "cols": 5120, "nt": 1, "count": 69, "MB": 47.35, "util_before": 76, "us": [38.1, 38.4], "GBps": [1243.4, 1232.0]}
+{"fmt": "IQ4_XS", "rows": 17408, "cols": 5120, "nt": 8, "count": 69, "MB": 47.35, "util_before": 82, "us": [38.3, 37.9], "GBps": [1235.1, 1248.7]}
+{"fmt": "IQ4_XS", "rows": 17408, "cols": 5120, "nt": 16, "count": 69, "MB": 47.35, "util_before": 80, "us": [56.7, 56.9], "GBps": [835.0, 832.2]}
+{"fmt": "Q4_K", "rows": 1024, "cols": 5120, "nt": 1, "count": 4, "MB": 2.95, "util_before": 80, "us": [7.5, 7.5], "GBps": [395.5, 393.8]}
+{"fmt": "Q4_K", "rows": 1024, "cols": 5120, "nt": 8, "count": 4, "MB": 2.95, "util_before": 43, "us": [7.7, 7.4], "GBps": [384.0, 397.2]}
+{"fmt": "Q4_K", "rows": 1024, "cols": 5120, "nt": 16, "count": 4, "MB": 2.95, "util_before": 41, "us": [9.2, 9.1], "GBps": [320.0, 323.4]}
+{"fmt": "IQ4_NL", "rows": 12288, "cols": 5120, "nt": 1, "count": 1, "MB": 35.39, "util_before": 44, "us": [30.2, 29.9], "GBps": [1171.5, 1182.8]}
+{"fmt": "IQ4_NL", "rows": 12288, "cols": 5120, "nt": 8, "count": 1, "MB": 35.39, "util_before": 78, "us": [29.9, 30.2], "GBps": [1182.8, 1171.5]}
+{"fmt": "IQ4_NL", "rows": 12288, "cols": 5120, "nt": 16, "count": 1, "MB": 35.39, "util_before": 77, "us": [34.3, 34.4], "GBps": [1032.6, 1028.8]}
+{"fmt": "Q5_K", "rows": 1024, "cols": 5120, "nt": 1, "count": 18, "MB": 3.6, "util_before": 79, "us": [7.6, 7.5], "GBps": [477.3, 479.3]}
+{"fmt": "Q5_K", "rows": 1024, "cols": 5120, "nt": 8, "count": 18, "MB": 3.6, "util_before": 48, "us": [7.6, 7.6], "GBps": [477.3, 477.3]}
+{"fmt": "Q5_K", "rows": 1024, "cols": 5120, "nt": 16, "count": 18, "MB": 3.6, "util_before": 48, "us": [9.2, 9.3], "GBps": [389.8, 388.4]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 17408, "nt": 1, "count": 1, "MB": 50.14, "util_before": 47, "us": [38.2, 36.8], "GBps": [1311.1, 1361.2]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 17408, "nt": 8, "count": 1, "MB": 50.14, "util_before": 81, "us": [37.6, 38.4], "GBps": [1333.4, 1305.6]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 17408, "nt": 16, "count": 1, "MB": 50.14, "util_before": 80, "us": [42.6, 42.6], "GBps": [1178.0, 1178.0]}
+{"fmt": "Q4_K", "rows": 17408, "cols": 5120, "nt": 1, "count": 17, "MB": 50.14, "util_before": 82, "us": [40.1, 39.2], "GBps": [1250.4, 1279.0]}
+{"fmt": "Q4_K", "rows": 17408, "cols": 5120, "nt": 8, "count": 17, "MB": 50.14, "util_before": 80, "us": [40.4, 38.9], "GBps": [1239.5, 1287.4]}
+{"fmt": "Q4_K", "rows": 17408, "cols": 5120, "nt": 16, "count": 17, "MB": 50.14, "util_before": 81, "us": [46.8, 46.7], "GBps": [1071.6, 1073.8]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 17408, "nt": 1, "count": 26, "MB": 50.14, "util_before": 81, "us": [36.4, 36.4], "GBps": [1377.9, 1377.9]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 17408, "nt": 8, "count": 26, "MB": 50.14, "util_before": 78, "us": [36.0, 36.4], "GBps": [1391.4, 1376.7]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 17408, "nt": 16, "count": 26, "MB": 50.14, "util_before": 76, "us": [40.4, 40.2], "GBps": [1241.5, 1246.4]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 6144, "nt": 1, "count": 2, "MB": 17.69, "util_before": 76, "us": [15.7, 15.7], "GBps": [1128.5, 1123.9]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 6144, "nt": 8, "count": 2, "MB": 17.69, "util_before": 64, "us": [16.0, 15.8], "GBps": [1108.1, 1117.1]}
+{"fmt": "IQ4_NL", "rows": 5120, "cols": 6144, "nt": 16, "count": 2, "MB": 17.69, "util_before": 44, "us": [17.9, 17.8], "GBps": [987.4, 994.5]}
+{"fmt": "Q4_K", "rows": 12288, "cols": 5120, "nt": 1, "count": 4, "MB": 35.39, "util_before": 43, "us": [28.2, 28.1], "GBps": [1256.7, 1258.2]}
+{"fmt": "Q4_K", "rows": 12288, "cols": 5120, "nt": 8, "count": 4, "MB": 35.39, "util_before": 41, "us": [28.2, 28.3], "GBps": [1253.9, 1252.5]}
+{"fmt": "Q4_K", "rows": 12288, "cols": 5120, "nt": 16, "count": 4, "MB": 35.39, "util_before": 78, "us": [30.3, 30.3], "GBps": [1166.6, 1167.8]}
+{"fmt": "IQ4_XS", "rows": 6144, "cols": 5120, "nt": 1, "count": 25, "MB": 16.71, "util_before": 76, "us": [17.3, 17.5], "GBps": [965.3, 956.5]}
+{"fmt": "IQ4_XS", "rows": 6144, "cols": 5120, "nt": 8, "count": 25, "MB": 16.71, "util_before": 71, "us": [17.3, 17.6], "GBps": [965.3, 951.3]}
+{"fmt": "IQ4_XS", "rows": 6144, "cols": 5120, "nt": 16, "count": 25, "MB": 16.71, "util_before": 73, "us": [19.9, 19.8], "GBps": [838.3, 845.0]}
+{"fmt": "IQ3_S", "rows": 5120, "cols": 17408, "nt": 1, "count": 6, "MB": 38.3, "util_before": 71, "us": [75.0, 65.5], "GBps": [510.8, 584.4]}
+{"fmt": "IQ3_S", "rows": 5120, "cols": 17408, "nt": 8, "count": 6, "MB": 38.3, "util_before": 77, "us": [75.0, 65.5], "GBps": [510.8, 584.4]}
+{"fmt": "IQ3_S", "rows": 5120, "cols": 17408, "nt": 16, "count": 6, "MB": 38.3, "util_before": 78, "us": [206.8, 83.6], "GBps": [185.2, 458.4]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 6144, "nt": 1, "count": 8, "MB": 16.71, "util_before": 83, "us": [16.0, 16.0], "GBps": [1042.4, 1046.6]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 6144, "nt": 8, "count": 8, "MB": 16.71, "util_before": 72, "us": [16.0, 16.1], "GBps": [1046.6, 1040.3]}
+{"fmt": "IQ4_XS", "rows": 5120, "cols": 6144, "nt": 16, "count": 8, "MB": 16.71, "util_before": 72, "us": [18.0, 18.0], "GBps": [926.0, 927.6]}
+{"fmt": "IQ3_XXS", "rows": 17408, "cols": 5120, "nt": 1, "count": 4, "MB": 34.12, "util_before": 73, "us": [69.5, 62.9], "GBps": [490.7, 542.1]}
+{"fmt": "IQ3_XXS", "rows": 17408, "cols": 5120, "nt": 8, "count": 4, "MB": 34.12, "util_before": 78, "us": [69.6, 63.0], "GBps": [490.0, 541.8]}
+{"fmt": "IQ3_XXS", "rows": 17408, "cols": 5120, "nt": 16, "count": 4, "MB": 34.12, "util_before": 80, "us": [243.3, 132.6], "GBps": [140.2, 257.3]}
+{"fmt": "Q6_K", "rows": 1024, "cols": 5120, "nt": 1, "count": 9, "MB": 4.3, "util_before": 83, "us": [12.3, 12.3], "GBps": [350.0, 350.0]}
+{"fmt": "Q6_K", "rows": 1024, "cols": 5120, "nt": 8, "count": 9, "MB": 4.3, "util_before": 52, "us": [12.3, 12.3], "GBps": [350.9, 350.0]}
+{"fmt": "Q6_K", "rows": 1024, "cols": 5120, "nt": 16, "count": 9, "MB": 4.3, "util_before": 55, "us": [12.3, 12.3], "GBps": [350.9, 350.9]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 6144, "nt": 1, "count": 28, "MB": 17.69, "util_before": 46, "us": [15.4, 15.5], "GBps": [1149.6, 1142.5]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 6144, "nt": 8, "count": 28, "MB": 17.69, "util_before": 42, "us": [15.6, 15.3], "GBps": [1135.4, 1159.2]}
+{"fmt": "Q4_K", "rows": 5120, "cols": 6144, "nt": 16, "count": 28, "MB": 17.69, "util_before": 36, "us": [17.1, 17.2], "GBps": [1035.5, 1027.8]}
+{"fmt": "IQ4_XS", "rows": 12288, "cols": 5120, "nt": 1, "count": 11, "MB": 33.42, "util_before": 46, "us": [28.6, 28.7], "GBps": [1167.0, 1165.7]}
+{"fmt": "IQ4_XS", "rows": 12288, "cols": 5120, "nt": 8, "count": 11, "MB": 33.42, "util_before": 60, "us": [28.7, 28.7], "GBps": [1165.7, 1165.7]}
+{"fmt": "IQ4_XS", "rows": 12288, "cols": 5120, "nt": 16, "count": 11, "MB": 33.42, "util_before": 79, "us": [40.2, 40.5], "GBps": [832.3, 824.4]}
+{"fmt": "Q3_K", "rows": 5120, "cols": 17408, "nt": 1, "count": 1, "MB": 38.3, "util_before": 80, "us": [46.3, 46.7], "GBps": [827.1, 820.9]}
+{"fmt": "Q3_K", "rows": 5120, "cols": 17408, "nt": 8, "count": 1, "MB": 38.3, "util_before": 80, "us": [46.2, 46.3], "GBps": [828.2, 827.1]}
+{"fmt": "Q3_K", "rows": 5120, "cols": 17408, "nt": 16, "count": 1, "MB": 38.3, "util_before": 80, "us": [50.8, 50.8], "GBps": [754.1, 754.1]}
+{"fmt": "IQ3_XXS", "rows": 5120, "cols": 17408, "nt": 1, "count": 1, "MB": 34.12, "util_before": 81, "us": [54.9, 58.9], "GBps": [621.7, 579.5]}
+{"fmt": "IQ3_XXS", "rows": 5120, "cols": 17408, "nt": 8, "count": 1, "MB": 34.12, "util_before": 79, "us": [55.3, 59.0], "GBps": [617.0, 577.9]}
+{"fmt": "IQ3_XXS", "rows": 5120, "cols": 17408, "nt": 16, "count": 1, "MB": 34.12, "util_before": 79, "us": [149.1, 85.9], "GBps": [228.9, 397.3]}
+{"fmt": "IQ4_NL", "rows": 10240, "cols": 5120, "nt": 1, "count": 2, "MB": 29.49, "util_before": 80, "us": [25.8, 25.5], "GBps": [1142.0, 1157.8]}
+{"fmt": "IQ4_NL", "rows": 10240, "cols": 5120, "nt": 8, "count": 2, "MB": 29.49, "util_before": 77, "us": [26.1, 25.9], "GBps": [1128.0, 1137.8]}
+{"fmt": "IQ4_NL", "rows": 10240, "cols": 5120, "nt": 16, "count": 2, "MB": 29.49, "util_before": 78, "us": [28.4, 28.3], "GBps": [1039.0, 1043.7]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 17408, "nt": 1, "count": 12, "MB": 73.11, "util_before": 78, "us": [54.9, 54.9], "GBps": [1332.2, 1332.2]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 17408, "nt": 8, "count": 12, "MB": 73.11, "util_before": 82, "us": [54.8, 54.9], "GBps": [1333.0, 1332.2]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 17408, "nt": 16, "count": 12, "MB": 73.11, "util_before": 83, "us": [63.5, 63.5], "GBps": [1152.2, 1152.2]}
+{"fmt": "IQ4_NL", "rows": 17408, "cols": 5120, "nt": 1, "count": 1, "MB": 50.14, "util_before": 83, "us": [40.9, 40.9], "GBps": [1225.0, 1225.0]}
+{"fmt": "IQ4_NL", "rows": 17408, "cols": 5120, "nt": 8, "count": 1, "MB": 50.14, "util_before": 53, "us": [40.5, 40.9], "GBps": [1236.6, 1226.9]}
+{"fmt": "IQ4_NL", "rows": 17408, "cols": 5120, "nt": 16, "count": 1, "MB": 50.14, "util_before": 49, "us": [48.6, 49.2], "GBps": [1030.7, 1020.0]}
+{"fmt": "Q8_0", "rows": 1024, "cols": 5120, "nt": 1, "count": 3, "MB": 5.57, "util_before": 34, "us": [8.2, 8.2], "GBps": [680.0, 680.0]}
+{"fmt": "Q8_0", "rows": 1024, "cols": 5120, "nt": 8, "count": 3, "MB": 5.57, "util_before": 46, "us": [8.7, 9.0], "GBps": [640.0, 619.5]}
+{"fmt": "Q8_0", "rows": 1024, "cols": 5120, "nt": 16, "count": 3, "MB": 5.57, "util_before": 57, "us": [9.5, 9.6], "GBps": [584.2, 580.3]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 17408, "nt": 1, "count": 11, "MB": 61.28, "util_before": 56, "us": [42.9, 43.0], "GBps": [1427.9, 1425.8]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 17408, "nt": 8, "count": 11, "MB": 61.28, "util_before": 80, "us": [42.6, 43.0], "GBps": [1438.7, 1424.8]}
+{"fmt": "Q5_K", "rows": 5120, "cols": 17408, "nt": 16, "count": 11, "MB": 61.28, "util_before": 81, "us": [45.1, 45.0], "GBps": [1359.0, 1361.0]}
+{"fmt": "Q5_K", "rows": 17408, "cols": 5120, "nt": 1, "count": 14, "MB": 61.28, "util_before": 79, "us": [42.5, 42.6], "GBps": [1440.8, 1438.7]}
+{"fmt": "Q5_K", "rows": 17408, "cols": 5120, "nt": 8, "count": 14, "MB": 61.28, "util_before": 81, "us": [42.6, 42.6], "GBps": [1438.7, 1438.7]}
+{"fmt": "Q5_K", "rows": 17408, "cols": 5120, "nt": 16, "count": 14, "MB": 61.28, "util_before": 84, "us": [50.1, 49.1], "GBps": [1222.0, 1247.5]}
+{"fmt": "Q6_K", "rows": 17408, "cols": 5120, "nt": 1, "count": 3, "MB": 73.11, "util_before": 84, "us": [66.6, 65.5], "GBps": [1098.5, 1115.6]}
+{"fmt": "Q6_K", "rows": 17408, "cols": 5120, "nt": 8, "count": 3, "MB": 73.11, "util_before": 78, "us": [65.6, 65.2], "GBps": [1115.1, 1122.2]}
+{"fmt": "Q6_K", "rows": 17408, "cols": 5120, "nt": 16, "count": 3, "MB": 73.11, "util_before": 70, "us": [87.6, 87.6], "GBps": [834.2, 834.8]}
+{"fmt": "Q6_K", "rows": 12288, "cols": 5120, "nt": 1, "count": 1, "MB": 51.61, "util_before": 43, "us": [47.1, 47.0], "GBps": [1096.4, 1097.1]}
+{"fmt": "Q6_K", "rows": 12288, "cols": 5120, "nt": 8, "count": 1, "MB": 51.61, "util_before": 37, "us": [47.1, 47.1], "GBps": [1096.4, 1096.4]}
+{"fmt": "Q6_K", "rows": 12288, "cols": 5120, "nt": 16, "count": 1, "MB": 51.61, "util_before": 42, "us": [67.6, 68.6], "GBps": [763.3, 752.2]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 10240, "nt": 1, "count": 1, "MB": 43.01, "util_before": 54, "us": [34.7, 34.0], "GBps": [1238.7, 1263.2]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 10240, "nt": 8, "count": 1, "MB": 43.01, "util_before": 45, "us": [34.8, 34.4], "GBps": [1236.4, 1250.2]}
+{"fmt": "Q6_K", "rows": 5120, "cols": 10240, "nt": 16, "count": 1, "MB": 43.01, "util_before": 81, "us": [40.2, 40.4], "GBps": [1070.1, 1063.3]}
+dlls: ['v13ref\\qmma_v13ref.dll', 'qmma_test_v15final.dll'] util samples min/med/max 0 75 84
+-- nt 1
+IQ4_XS     5.10 GB  ms [4.27, 4.295]  GB/s [1194.9, 1188.0]
+Q4_K       3.90 GB  ms [3.131, 3.112]  GB/s [1244.2, 1251.8]
+Q5_K       2.20 GB  ms [1.696, 1.692]  GB/s [1298.8, 1301.6]
+Q6_K       1.28 GB  ms [1.099, 1.095]  GB/s [1166.3, 1170.3]
+IQ3_S      0.57 GB  ms [1.165, 1.001]  GB/s [493.0, 573.8]
+Q3_K       0.46 GB  ms [0.537, 0.538]  GB/s [855.3, 854.7]
+IQ4_NL     0.23 GB  ms [0.192, 0.19]  GB/s [1195.7, 1210.0]
+IQ3_XXS    0.17 GB  ms [0.333, 0.311]  GB/s [512.3, 549.2]
+Q8_0       0.04 GB  ms [0.384, 0.387]  GB/s [108.8, 107.9]
+IQ2_S      0.03 GB  ms [0.088, 0.065]  GB/s [324.2, 436.1]
+IQ2_XS     0.03 GB  ms [0.067, 0.04]  GB/s [387.1, 637.0]
+TOTAL ms/forward [12.963, 12.727]
+-- nt 8
+IQ4_XS     5.10 GB  ms [4.282, 4.262]  GB/s [1191.6, 1197.2]
+Q4_K       3.90 GB  ms [3.122, 3.097]  GB/s [1247.7, 1257.8]
+Q5_K       2.20 GB  ms [1.693, 1.7]  GB/s [1300.7, 1295.6]
+Q6_K       1.28 GB  ms [1.095, 1.094]  GB/s [1170.3, 1171.5]
+IQ3_S      0.57 GB  ms [1.168, 1.001]  GB/s [491.7, 573.6]
+Q3_K       0.46 GB  ms [0.532, 0.536]  GB/s [864.4, 857.5]
+IQ4_NL     0.23 GB  ms [0.192, 0.193]  GB/s [1196.3, 1191.9]
+IQ3_XXS    0.17 GB  ms [0.334, 0.311]  GB/s [511.0, 548.6]
+Q8_0       0.04 GB  ms [0.389, 0.389]  GB/s [107.5, 107.3]
+IQ2_S      0.03 GB  ms [0.09, 0.066]  GB/s [317.2, 435.8]
+IQ2_XS     0.03 GB  ms [0.067, 0.04]  GB/s [385.8, 641.5]
+TOTAL ms/forward [12.964, 12.69]
+-- nt 16
+IQ4_XS     5.10 GB  ms [5.986, 5.987]  GB/s [852.4, 852.3]
+Q4_K       3.90 GB  ms [3.522, 3.52]  GB/s [1106.2, 1106.8]
+Q5_K       2.20 GB  ms [1.908, 1.898]  GB/s [1154.1, 1160.5]
+Q6_K       1.28 GB  ms [1.296, 1.296]  GB/s [989.1, 989.0]
+IQ3_S      0.57 GB  ms [3.821, 1.672]  GB/s [150.3, 343.6]
+Q3_K       0.46 GB  ms [0.655, 0.653]  GB/s [701.8, 704.1]
+IQ4_NL     0.23 GB  ms [0.218, 0.218]  GB/s [1054.8, 1054.2]
+IQ3_XXS    0.17 GB  ms [1.122, 0.616]  GB/s [152.0, 276.8]
+Q8_0       0.04 GB  ms [0.459, 0.483]  GB/s [91.1, 86.4]
+IQ2_S      0.03 GB  ms [0.28, 0.107]  GB/s [102.0, 266.8]
+IQ2_XS     0.03 GB  ms [0.245, 0.098]  GB/s [105.0, 262.1]
+TOTAL ms/forward [19.512, 16.548]
