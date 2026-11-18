@@ -358,7 +358,11 @@ __global__ void __launch_bounds__(QNW<T>::v * 32) k_qmma(const uint8_t * __restr
             }
             bt = Wt + (size_t) sb * S; rs = row_bytes;
         }
+#ifdef QM_EXP_XFIX   // timing experiment only (wrong values): every super-block reads the activations of super-block 0
+        const __half * xb = x16 + 8 * q;
+#else
         const __half * xb = x16 + (size_t) sb * 256 + 8 * q;
+#endif
         QHdr<T> H[MT][2];
 #pragma unroll
         for (int m = 0; m < MT; ++m) { load_hdr<T>(bt + (m * 16 + g) * rs, q, H[m][0]); load_hdr<T>(bt + (m * 16 + g + 8) * rs, q, H[m][1]); }
