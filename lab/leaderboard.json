@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-18 06:33:44 Eastern Standard Time",
+ "generated": "2026-11-18 06:34:28 Eastern Standard Time",
  "suites": {
   "gsm8k": "GSM8K test (openai/gsm8k), first N, greedy, '#### <n>' answer",
   "mmlu_pro": "MMLU-Pro (TIGER-Lab) fixed 280-item subset, 20/category, 10 options, round-robin over categories",
@@ -424,6 +424,28 @@
      0.2039
     ],
     "ts": "2026-11-18 06:33:31"
+   },
+   "ifeval": {
+    "score": 0.14,
+    "n": 50,
+    "correct": 7,
+    "metric": "prompt_strict",
+    "ci": [
+     0.0695,
+     0.2619
+    ],
+    "ts": "2026-11-18 06:28:31"
+   },
+   "mmlu_pro": {
+    "score": 0.0,
+    "n": 70,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.052
+    ],
+    "ts": "2026-11-18 06:29:24"
    }
   }
  ],
@@ -1185,6 +1207,44 @@
    "gen_tokens": 12588,
    "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_062929_abuz8-olive-0.63b-frankenmerge-v2\\aime.json",
    "extra": "{\"errors\": 0, \"max_tokens\": 1536, \"workers\": 2}"
+  },
+  {
+   "id": 40,
+   "ts": "2026-11-18 06:28:31",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "ingested from 20261118_054935_abuz8-olive-0.63b-frankenmerge-v2",
+   "suite": "ifeval",
+   "n": 50,
+   "correct": 7,
+   "score": 0.14,
+   "metric": "prompt_strict",
+   "ci_lo": 0.0695,
+   "ci_hi": 0.2619,
+   "wall_s": null,
+   "gen_tokens": 21437,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054935_abuz8-olive-0.63b-frankenmerge-v2\\ifeval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1024, \"workers\": 2, \"inst_strict\": 0.2237}"
+  },
+  {
+   "id": 41,
+   "ts": "2026-11-18 06:29:24",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "ingested from 20261118_062839_abuz8-olive-0.63b-frankenmerge-v2",
+   "suite": "mmlu_pro",
+   "n": 70,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.052,
+   "wall_s": null,
+   "gen_tokens": 280,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_062839_abuz8-olive-0.63b-frankenmerge-v2\\mmlu_pro.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
   }
  ]
 }

@@ -261,7 +261,7 @@ ITEM = dict(gsm8k=item_gsm8k, mmlu_pro=item_mmlu_pro, humaneval=item_humaneval, 
 
 # ------------------------------------------------------------------------------------------------ db
 def db():
-    c = sqlite3.connect(DB)
+    c = sqlite3.connect(DB, timeout=120)  # several runs write at once
     c.executescript("""
     create table if not exists runs(id integer primary key, ts text, model text, label text, base_url text, route text,
         suite text, n integer, correct integer, score real, metric text, ci_lo real, ci_hi real, wall_s real,
@@ -415,6 +415,22 @@ def cmd_board(args):
         print(f"{r['label'][:40]:40s} " + " ".join(cells) + f" {sp if sp else '-':>8} {el if el else '-':>6}")
 
 
+def cmd_ingest(args):
+    """Record suite results that were measured and saved to lab\runs\ but never reached the DB (e.g. a locked DB)."""
+    c = db(); have = {r[0] for r in c.execute("select details from runs")}; added = 0
+    for f in sorted(RUNS.glob("*/*.json")):
+        if f.name == "speed.json" or str(f) in have:
+            continue
+        j = json.loads(f.read_text(encoding="utf-8")); items = j["items"]; k = sum(i["ok"] for i in items); lo, hi = wilson(k, len(items))
+        c.execute("insert into runs(ts,model,label,base_url,route,suite,n,correct,score,metric,ci_lo,ci_hi,wall_s,gen_tokens,details,extra)"
+                  " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                  (time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(f.stat().st_mtime)), j["model"], j["label"], j["base_url"],
+                   "ingested from " + f.parent.name, j["suite"], len(items), k, round(k / len(items), 4) if items else None,
+                   SUITES[j["suite"]]["metric"], lo, hi, None, sum(i.get("tokens", 0) for i in items), str(f), json.dumps(j.get("extra", {}))))
+        added += 1; print("ingested", f)
+    c.commit(); export(); print("added", added)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -427,13 +443,13 @@ def main():
     e.add_argument("--base-url", default=DOOR); e.add_argument("--judge-url"); e.add_argument("--prompts", type=int, default=12)
     e.add_argument("--max-tokens", type=int, default=400); e.add_argument("--allow-switch", action="store_true")
     b = sp.add_parser("board"); b.add_argument("--json", action="store_true")
-    sp.add_parser("suites")
+    sp.add_parser("suites"); sp.add_parser("ingest")
     args = ap.parse_args()
     if args.cmd == "suites":
         for k, v in SUITES.items():
             print(f"{k:10s} default n={v['n']:<4d} {v['about']}")
         return
-    dict(run=cmd_run, elo=cmd_elo, board=cmd_board)[args.cmd](args)
+    dict(run=cmd_run, elo=cmd_elo, board=cmd_board, ingest=cmd_ingest)[args.cmd](args)
 
 
 if __name__ == "__main__":
