@@ -1,0 +1,210 @@
+{
+ "tag": "before_profile_as_262k_id",
+ "model": "qwen3.8-27b-faie2-262k",
+ "date": "2026-11-17 22:29:04 Eastern Standard Time",
+ "path": "client -> :8319 fn_server (live fn_backends.brains.json) -> :8350 live selector (live selector.json) -> owned worker",
+ "mode": "single reply (1 stream decoding at a time; selector serialises), greedy, max_tokens 512, 8 code prompts, 3 queued client requests",
+ "health_before": {
+  "active_model": "qwen3.8-27b-faie2",
+  "state": "ready",
+  "busy": false,
+  "model_pid": 38452
+ },
+ "warmup": {
+  "wall_s": 12.8,
+  "health": {
+   "active_model": "qwen3.8-27b-faie2-262k",
+   "state": "ready",
+   "busy": false,
+   "model_pid": 48616
+  }
+ },
+ "runs": [
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 225.8,
+     "e2e_tok_s": 200.6,
+     "prompt_ms": 285.4,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.36,
+     "match_ref": true
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 225.9,
+     "e2e_tok_s": 200.4,
+     "prompt_ms": 288.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.92,
+     "match_ref": true
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 205.3,
+     "e2e_tok_s": 184.2,
+     "prompt_ms": 284.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 2.78,
+     "match_ref": true
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 226.2,
+     "e2e_tok_s": 200.5,
+     "prompt_ms": 289.5,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.71,
+     "match_ref": true
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 236.8,
+     "e2e_tok_s": 209.1,
+     "prompt_ms": 286.3,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.59,
+     "match_ref": true
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 240.9,
+     "e2e_tok_s": 212.0,
+     "prompt_ms": 290.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.46,
+     "match_ref": true
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 202.9,
+     "e2e_tok_s": 182.5,
+     "prompt_ms": 282.2,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.7,
+     "match_ref": true
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 263.9,
+     "e2e_tok_s": 230.0,
+     "prompt_ms": 285.2,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.47,
+     "match_ref": true
+    }
+   },
+   "mean_decode_tok_s": 228.5,
+   "mean_e2e_tok_s": 202.4,
+   "all_match": true,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2-262k",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 48616
+   }
+  },
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 226.0,
+     "e2e_tok_s": 200.8,
+     "prompt_ms": 284.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 2.55,
+     "match_ref": true
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 225.7,
+     "e2e_tok_s": 200.6,
+     "prompt_ms": 284.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.91,
+     "match_ref": true
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 205.2,
+     "e2e_tok_s": 184.1,
+     "prompt_ms": 285.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.36,
+     "match_ref": true
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 226.3,
+     "e2e_tok_s": 200.9,
+     "prompt_ms": 286.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.93,
+     "match_ref": true
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 236.9,
+     "e2e_tok_s": 209.1,
+     "prompt_ms": 287.4,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.59,
+     "match_ref": true
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 240.0,
+     "e2e_tok_s": 211.5,
+     "prompt_ms": 287.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.48,
+     "match_ref": true
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 202.8,
+     "e2e_tok_s": 182.6,
+     "prompt_ms": 279.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.72,
+     "match_ref": true
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 263.6,
+     "e2e_tok_s": 229.8,
+     "prompt_ms": 285.6,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 7.5,
+     "match_ref": true
+    }
+   },
+   "mean_decode_tok_s": 228.3,
+   "mean_e2e_tok_s": 202.4,
+   "all_match": true,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2-262k",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 48616
+   }
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 16710,
+   "n": 256,
+   "decode_tok_s": 38.5,
+   "prompt_ms": 136522.3,
+   "wall_s": 143.2,
+   "text_head": "```c\n#include <stdatomic.h>\n#include <pthread.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n\n#define BUF_SIZE 1024\n\ntypedef struct {\n    _Atomic(int) head;\n    _Atomic(int) tail;\n    i"
+  }
+ ],
+ "health_end": {
+  "active_model": "qwen3.8-27b-faie2-262k",
+  "state": "ready",
+  "busy": false,
+  "model_pid": 48616
+ }
+}

@@ -1,0 +1,1 @@
+22:14:47 warmup (incl. load) 512.4 s {'active_model': 'qwen3.8-27b-faie2', 'state': 'switching', 'busy': True, 'model_pid': 16332}

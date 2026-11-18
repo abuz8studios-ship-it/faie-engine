@@ -1,0 +1,21 @@
+22:29:16 warmup (incl. load) 12.8 s {'active_model': 'qwen3.8-27b-faie2-262k', 'state': 'ready', 'busy': False, 'model_pid': 48616}
+22:29:22   run1 js_terrain n=512 decode=225.8 e2e(server)=200.6 wall=5.4 match=True
+22:29:25   run1 js_daycycle n=512 decode=225.9 e2e(server)=200.4 wall=7.9 match=True
+22:29:25   run1 js_player  n=512 decode=205.3 e2e(server)=184.2 wall=2.8 match=True
+22:29:27   run1 js_trees   n=512 decode=226.2 e2e(server)=200.5 wall=7.7 match=True
+22:29:30   run1 py_lru     n=512 decode=236.8 e2e(server)=209.1 wall=7.6 match=True
+22:29:32   run1 py_csv     n=512 decode=240.9 e2e(server)=212.0 wall=7.5 match=True
+22:29:35   run1 ts_queue   n=512 decode=202.9 e2e(server)=182.5 wall=7.7 match=True
+22:29:37   run1 c_ring     n=512 decode=263.9 e2e(server)=230.0 wall=7.5 match=True
+22:29:37 RUN1 mean decode 228.5 e2e 202.4 all_match True
+22:29:40   run2 js_terrain n=512 decode=226.0 e2e(server)=200.8 wall=2.6 match=True
+22:29:45   run2 js_daycycle n=512 decode=225.7 e2e(server)=200.6 wall=7.9 match=True
+22:29:45   run2 js_player  n=512 decode=205.2 e2e(server)=184.1 wall=5.4 match=True
+22:29:48   run2 js_trees   n=512 decode=226.3 e2e(server)=200.9 wall=7.9 match=True
+22:29:50   run2 py_lru     n=512 decode=236.9 e2e(server)=209.1 wall=7.6 match=True
+22:29:53   run2 py_csv     n=512 decode=240.0 e2e(server)=211.5 wall=7.5 match=True
+22:29:56   run2 ts_queue   n=512 decode=202.8 e2e(server)=182.6 wall=7.7 match=True
+22:29:58   run2 c_ring     n=512 decode=263.6 e2e(server)=229.8 wall=7.5 match=True
+22:29:58 RUN2 mean decode 228.3 e2e 202.4 all_match True
+22:32:21 LONG 16710 decode 38.5 prompt_ms 136522.3 wall 143.2
+22:32:21 DONE {'active_model': 'qwen3.8-27b-faie2-262k', 'state': 'ready', 'busy': False, 'model_pid': 48616}

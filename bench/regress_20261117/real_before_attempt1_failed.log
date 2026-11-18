@@ -1,0 +1,20 @@
+22:04:45 warmup (incl. load) 335.0 s {'active_model': 'qwen3.8-27b-faie2', 'state': 'switching', 'busy': True, 'model_pid': 48408}
+Traceback (most recent call last):
+  File "E:\ABU\FAIE2\bench\regress_20261117\real_path.py", line 33, in <module>
+    s, dd = post(port, "/detokenize", {"tokens": REF["cases"][name]["out"]}); refs[name] = dd.get("content", "")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\ABU\FAIE2\bench\regress_20261117\real_path.py", line 14, in post
+    r = c.getresponse(); d = r.read(); c.close()
+        ^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Program Files\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\http\client.py", line 286, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\socket.py", line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

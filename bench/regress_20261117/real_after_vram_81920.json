@@ -1,0 +1,218 @@
+{
+ "tag": "after_vram_81920",
+ "model": "qwen3.8-27b-faie2",
+ "date": "2026-11-17 22:27:37 Eastern Standard Time",
+ "path": "client -> :8319 fn_server (live fn_backends.brains.json) -> :8350 live selector (live selector.json) -> owned worker",
+ "mode": "single reply (1 stream decoding at a time; selector serialises), greedy, max_tokens 512, 8 code prompts, 3 queued client requests",
+ "health_before": {
+  "active_model": "deepseek-v4.1-flash",
+  "state": "loading",
+  "busy": true,
+  "model_pid": 36172
+ },
+ "warmup": {
+  "wall_s": 15.8,
+  "health": {
+   "active_model": "qwen3.8-27b-faie2",
+   "state": "ready",
+   "busy": false,
+   "model_pid": 38452
+  }
+ },
+ "runs": [
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 295.6,
+     "e2e_tok_s": 263.8,
+     "prompt_ms": 208.5,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 3.92,
+     "match_ref": true
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 292.6,
+     "e2e_tok_s": 261.0,
+     "prompt_ms": 212.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 1.97,
+     "match_ref": true
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 267.8,
+     "e2e_tok_s": 241.5,
+     "prompt_ms": 208.2,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 6.06,
+     "match_ref": true
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 295.6,
+     "e2e_tok_s": 263.2,
+     "prompt_ms": 213.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 6.05,
+     "match_ref": true
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 309.2,
+     "e2e_tok_s": 274.5,
+     "prompt_ms": 209.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.98,
+     "match_ref": true
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 312.6,
+     "e2e_tok_s": 276.8,
+     "prompt_ms": 212.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.71,
+     "match_ref": true
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 264.7,
+     "e2e_tok_s": 238.9,
+     "prompt_ms": 208.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.91,
+     "match_ref": true
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 343.6,
+     "e2e_tok_s": 301.5,
+     "prompt_ms": 208.1,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.75,
+     "match_ref": true
+    }
+   },
+   "mean_decode_tok_s": 297.7,
+   "mean_e2e_tok_s": 265.1,
+   "all_match": true,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 38452
+   }
+  },
+  {
+   "cases": {
+    "js_terrain": {
+     "n": 512,
+     "decode_tok_s": 296.1,
+     "e2e_tok_s": 264.2,
+     "prompt_ms": 208.8,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 3.91,
+     "match_ref": true
+    },
+    "js_daycycle": {
+     "n": 512,
+     "decode_tok_s": 293.0,
+     "e2e_tok_s": 261.9,
+     "prompt_ms": 208.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 1.97,
+     "match_ref": true
+    },
+    "js_player": {
+     "n": 512,
+     "decode_tok_s": 267.6,
+     "e2e_tok_s": 241.3,
+     "prompt_ms": 208.7,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 6.05,
+     "match_ref": true
+    },
+    "js_trees": {
+     "n": 512,
+     "decode_tok_s": 296.1,
+     "e2e_tok_s": 264.1,
+     "prompt_ms": 208.9,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 6.05,
+     "match_ref": true
+    },
+    "py_lru": {
+     "n": 512,
+     "decode_tok_s": 309.3,
+     "e2e_tok_s": 274.6,
+     "prompt_ms": 209.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.99,
+     "match_ref": true
+    },
+    "py_csv": {
+     "n": 512,
+     "decode_tok_s": 312.7,
+     "e2e_tok_s": 277.3,
+     "prompt_ms": 209.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.71,
+     "match_ref": true
+    },
+    "ts_queue": {
+     "n": 512,
+     "decode_tok_s": 264.9,
+     "e2e_tok_s": 239.5,
+     "prompt_ms": 205.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.9,
+     "match_ref": true
+    },
+    "c_ring": {
+     "n": 512,
+     "decode_tok_s": 343.2,
+     "e2e_tok_s": 301.0,
+     "prompt_ms": 209.0,
+     "cached_n": 0,
+     "client_wall_s_incl_queue": 5.74,
+     "match_ref": true
+    }
+   },
+   "mean_decode_tok_s": 297.9,
+   "mean_e2e_tok_s": 265.5,
+   "all_match": true,
+   "health_after": {
+    "active_model": "qwen3.8-27b-faie2",
+    "state": "ready",
+    "busy": false,
+    "model_pid": 38452
+   }
+  }
+ ],
+ "long": [
+  {
+   "prompt_tokens": 16710,
+   "n": 256,
+   "decode_tok_s": 273.6,
+   "prompt_ms": 10568.0,
+   "wall_s": 11.6,
+   "text_head": "```c\n#include <stdatomic.h>\n#include <pthread.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n\n#define BUF_SIZE 1024\n\ntypedef struct {\n    _Atomic(int) head;\n    _Atomic(int) tail;\n    i"
+  },
+  {
+   "prompt_tokens": 16710,
+   "n": 256,
+   "decode_tok_s": 273.2,
+   "prompt_ms": 10580.0,
+   "wall_s": 11.6,
+   "text_head": "```c\n#include <stdatomic.h>\n#include <pthread.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdio.h>\n\n#define BUF_SIZE 1024\n\ntypedef struct {\n    _Atomic(int) head;\n    _Atomic(int) tail;\n    i"
+  }
+ ],
+ "health_end": {
+  "active_model": "qwen3.8-27b-faie2",
+  "state": "ready",
+  "busy": false,
+  "model_pid": 38452
+ }
+}

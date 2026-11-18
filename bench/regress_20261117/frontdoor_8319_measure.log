@@ -1,0 +1,45 @@
+backend glm              openai   UP   glm-5.3-flash
+backend faie2            openai   UP   qwen3.8-27b-faie2, qwen3.8-27b-faie2-262k
+backend faie2fn          openai   UP   qwen3.8-flash-next-faie2fn
+backend deepseek         openai   UP   deepseek-v4.1-flash
+backend faie-dense       openai   UP   qwen3-1.7b-base, qwen3-4b-base, qwen3.5-4b-q4_k_m, qwen3.6-27b-fable-fus-711-unheretic-nm-dau-neo-max-neo-mtp-q4_k_m, huihui-qwen3.8-27b-abliterated-ud-dw-q4_k_s
+FAIE2-FN server ready on http://127.0.0.1:8319/v1  models: glm-5.3-flash, qwen3.8-27b-faie2, qwen3.8-27b-faie2-262k, qwen3.8-flash-next-faie2fn, deepseek-v4.1-flash, qwen3-1.7b-base, qwen3-4b-base, qwen3.5-4b-q4_k_m, qwen3.6-27b-fable-fus-711-unheretic-nm-dau-neo-max-neo-mtp-q4_k_m, huihui-qwen3.8-27b-abliterated-ud-dw-q4_k_s, ternary-bonsai-27b-q2_0, bonsai-27b-ternary-crack-q2_0, deepseek-v4.1-flash-1017-gsq-rco-iq2_xxs, gemma-4-e2b-it-q4_k_m, gemma-4-e4b-it-q4_k_m, glm-5.3-flash-uncensored-q3_k_m, lfm2.5-2.6b-q4_k_m, minimax-video-prompt-enhancer-2.6b-q4_k_m, muse-glimmer-30b-ud-q5_k_l, nvidia-nemotron-3.5-lightning-30b-a3b-ud-iq4_nl, nomic-embed-text-v1.5.f16, ornith-1.5-35b-a3b, dflash-qwen3.8-27b-q8_0, mtp-qwen3.8-flash-next-q8_0, deepseek-v4.1-flash-1017, glm-5.3-flash-maya-l-iq3_s, muse-glimmer-30b-hf  (start 0.1 s)
+[22:27:37] "GET /v1/models HTTP/1.1" 200 -
+[22:27:53] "POST /v1/completions HTTP/1.1" 200 -
+[22:27:56] "POST /v1/completions HTTP/1.1" 200 -
+[22:27:58] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:00] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:02] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:03] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:05] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:08] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:09] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:11] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:13] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:15] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:17] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:19] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:21] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:23] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:25] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:36] "POST /v1/completions HTTP/1.1" 200 -
+[22:28:48] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:16] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:20] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:22] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:25] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:27] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:30] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:32] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:35] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:37] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:40] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:43] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:45] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:48] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:50] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:53] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:56] "POST /v1/completions HTTP/1.1" 200 -
+[22:29:58] "POST /v1/completions HTTP/1.1" 200 -
+[22:32:21] "POST /v1/completions HTTP/1.1" 200 -
+[22:33:09] "POST /v1/completions HTTP/1.1" 404 -
