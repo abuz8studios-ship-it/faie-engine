@@ -1,4 +1,10 @@
-# FAIE2 watchdog: probes /health every 10 s; revives a dead engine within 30 s.
+﻿# FAIE2 watchdog: probes /health every 10 s; revives a dead engine within 30 s.
+# v4 (2026-11-18 Grok Bot, Ahmad 12:57 ET): (a) no automatic GLM revival unless -GlmRevive (GLM loads on demand via
+# the selector); (b) :8310 revived headless via bench\window\frontdoor_8310.cmd, logs rotated by rename (serve_fn.ps1
+# not used: it deletes old logs); (c) Studio + selector + DeepSeek revived through bench\window\restore.ps1 (headless),
+# ComfyUI :8188 asked to /free its VRAM first; (d) watch-only while a GPU test window holds bench\window\WINDOW.lock or a
+# window watchdog's run dir lacks RESTORED; (e) children inherit this headless console (-NoNewWindow), watchdog.log
+# rotates by rename at 5 MB, nothing is deleted. Backup: watchdog.ps1.bak_20261118_1258.
 # Stage 2 (2026-10-31): also adopts the GLM backend (:8312) with the same
 # kill-detect-revive guard. GLM has its own expect flag + banner; the FN
 # logic is untouched.
@@ -9,8 +15,21 @@
 # -GlmOnly: manage GLM only (kill-proof testing without touching the FN loop).
 param([int]$Port = 8310, [string]$Root = '', [string]$Config = 'fn_backends.brains.json',
       [int]$GlmPort = 8312, [int]$GlmNgl = 2, [int]$GlmCtx = 2048,
-      [switch]$NoGlm, [switch]$GlmOnly, [switch]$Once)
+      [switch]$NoGlm, [switch]$GlmOnly, [switch]$Once, [switch]$GlmRevive, [int]$StudioMiss = 3, [switch]$Headless)
 $ErrorActionPreference = 'Continue'
+# v4: the scheduled task (admin-owned, cannot be edited unelevated) starts powershell.exe in a VISIBLE Windows Terminal
+# window, which can be closed by hand (the 10:27 and 12:31 deaths). So hand over to a windowless copy and exit at once:
+# conhost --headless, created through WMI (outside the task, so the task's 72 h limit does not apply either).
+if (-not $Headless -and -not $Once) {
+    $mine = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match 'appliance\\watchdog\.ps1' -and $_.CommandLine -match '-Headless' }
+    if (-not $mine) {
+        $fwd = @(); foreach ($k in $PSBoundParameters.Keys) { $v = $PSBoundParameters[$k]; if ($v -is [switch]) { if ($v) { $fwd += "-$k" } } else { $fwd += "-$k", "`"$v`"" } }
+        $cl = "conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Headless $($fwd -join ' ')"
+        [void](Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = $cl; CurrentDirectory = $PSScriptRoot})
+    }
+    exit 0
+}
 if (-not $Root) { $Root = Split-Path $PSScriptRoot -Parent }
 $logs = Join-Path $Root 'serve\logs'
 $flagUp = Join-Path $logs 'watchdog.expect_up'
@@ -22,6 +41,7 @@ $glmPid = Join-Path $logs 'glm_server.pid'
 
 function Say($m) {
     $line = "{0:yyyy-MM-dd HH:mm:ss} {1}" -f (Get-Date), $m
+    if ((Test-Path $log) -and (Get-Item $log).Length -gt 5MB) { Move-Item $log ($log -replace '\.log$', ".$(Get-Date -Format yyyyMMdd_HHmmss).log") }
     Add-Content $log $line
     Write-Output $line
 }
@@ -51,7 +71,7 @@ function Booting {
 function AnyBrainUp {
     # The front door refuses to start with no backend ("NOT READY: no backend is available"), so reviving it before a
     # brain is up only burns the 600 s deadline. That ordering kept GLM down 10 min at 2026-11-07 01:27 and 02:22.
-    foreach ($bp in @($GlmPort, 8300, 8311, 8314, 8315)) {
+    foreach ($bp in @(8350, $GlmPort, 8300, 8311, 8314, 8315)) {
         if ((curl.exe -s -m 3 "http://127.0.0.1:$bp/health" 2>$null) -match '"status":\s*"ok"') { return $true }
     }
     return $false
@@ -60,7 +80,7 @@ function AnyBrainUp {
 function GpuGuardOk($who) {
     # serve\gpu_guard.ps1: refuse a boot while a foreign process holds VRAM; it logs the pid and name
     $g = Start-Process powershell -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-        (Join-Path $Root 'serve\gpu_guard.ps1'), '-Who', "watchdog-$who") -WindowStyle Hidden -Wait -PassThru
+        (Join-Path $Root 'serve\gpu_guard.ps1'), '-Who', "watchdog-$who") -NoNewWindow -Wait -PassThru
     # Say writes to the output stream: un-voided, its line joins the return value and a refusal reads as $true
     if ($g.ExitCode -ne 0) { [void](Say "GPU GUARD refused $who boot (see serve\\logs\\gpu_guard.log)"); return $false }
     return $true
@@ -75,19 +95,17 @@ function Revive {
     $t0 = Get-Date
     Say "DOWN detected -> relaunching engine"
     "DOWN $(Get-Date -Format o) -- relaunching" | Set-Content $banner
-    $cfgArg = @()
-    $cfg = if (InGlmMode) { 'fn_backends.brains.json' } else { $Config }   # GLM mode: multi-brain front door (GLM default; faie2 :8300 / FN :8311 when loaded; serve\BRAINS.md). Was glmfast.json until 2026-11-03
-    if ($cfg) {
-        $cfgPath = if ([System.IO.Path]::IsPathRooted($cfg)) { $cfg } else { Join-Path $Root "serve\$cfg" }
-        $cfgArg = @('-Config', $cfgPath)
-    }
-    $launcher = Start-Process powershell -ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
-        (Join-Path $Root 'serve\serve_fn.ps1'), '-Port', "$Port") + $cfgArg) -WindowStyle Hidden -PassThru
+    # v4: same arguments as serve_fn.ps1 + fn_backends.brains.json, via bench\window\frontdoor_8310.cmd under a headless
+    # conhost (no window to close); the previous logs are renamed, never deleted.
+    $st = Get-Date -Format yyyyMMdd_HHmmss
+    foreach ($n in 'fn_server.out.log', 'fn_server.err.log') { $f = Join-Path $logs $n; if (Test-Path $f) { Move-Item $f ($f -replace '\.log$', ".$st.log") } }
+    $fr = Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = "conhost.exe --headless cmd.exe /c `"$(Join-Path $Root 'bench\window\frontdoor_8310.cmd')`""; CurrentDirectory = (Join-Path $Root 'serve')}
+    $launcher = Get-Process -Id $fr.ProcessId -ErrorAction SilentlyContinue
     $deadline = (Get-Date).AddSeconds(600)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep 2
         if (Healthy) { break }
-        if ($launcher.HasExited) { Start-Sleep 2; break }
+        if (-not $launcher -or $launcher.HasExited) { Start-Sleep 2; break }
     }
     $dt = ((Get-Date) - $t0).TotalSeconds
     if (Healthy) {
@@ -147,6 +165,49 @@ function ReviveGlm {
     return $false
 }
 
+function WindowActive {
+    # v4: a GPU test window owns the GPUs; never revive anything while it runs (its own restore brings everything back)
+    $lk = Join-Path $Root 'bench\window\WINDOW.lock'
+    if (Test-Path $lk) {
+        $t = (Get-Content $lk -Raw)
+        if ($t -match '^held\s+(\S+)' -and -not (Test-Path (Join-Path $Matches[1] 'RESTORED'))) { return $true }
+    }
+    $w = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -match 'bench\\window\\watchdog\.ps1' -and $_.CommandLine -match '-RunDir\s+"([^"]+)"' } |
+        Where-Object { -not (Test-Path ([regex]::Match($_.CommandLine, '-RunDir\s+"([^"]+)"').Groups[1].Value + '\RESTORED')) }
+    return [bool]$w
+}
+
+function FreeComfy {
+    if (Get-NetTCPConnection -State Listen -LocalPort 8188 -ErrorAction SilentlyContinue) {
+        $r = try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8188/free -Method Post -ContentType 'application/json' -Body '{"unload_models":true,"free_memory":true}' -TimeoutSec 20).StatusCode } catch { "err $($_.Exception.Message)" }
+        [void](Say "ComfyUI :8188 /free -> HTTP $r")
+        Start-Sleep 5
+    }
+}
+
+$script:studioMiss = 0
+function SuperviseStudio {
+    # v4: Studio (:8340) owns the selector (:8350) and DeepSeek. If Studio is gone for $StudioMiss ticks, run the
+    # headless restore.ps1 with the canonical recorded Studio command line in a fresh run dir (evidence kept).
+    if (Get-NetTCPConnection -State Listen -LocalPort 8340 -ErrorAction SilentlyContinue) { $script:studioMiss = 0; return }
+    $script:studioMiss++
+    if ($script:studioMiss -lt $StudioMiss) { return }
+    $script:studioMiss = 0
+    $canon = Join-Path $Root 'bench\window\studio_cmdline.canonical.json'
+    if (-not (Test-Path $canon)) { [void](Say "STUDIO DOWN but $canon missing - cannot revive"); return }
+    FreeComfy
+    $rd = Join-Path $Root ("bench\window\runs\{0:yyyyMMdd_HHmmss}_watchdog" -f (Get-Date))
+    New-Item -ItemType Directory -Force $rd | Out-Null
+    Copy-Item $canon (Join-Path $rd 'studio_cmdline.json')
+    [void](Say "STUDIO DOWN on :8340 -> restore.ps1 (run dir $rd)")
+    $p = Start-Process powershell -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Root 'bench\window\restore.ps1'),
+        '-RunDir', "`"$rd`"", '-Why', 'faie2-watchdog') -NoNewWindow -PassThru
+    if (-not $p.WaitForExit(600000)) { [void](Say 'restore.ps1 over 10 min - left running') }
+    $ok = Test-Path (Join-Path $rd 'RESTORED')
+    [void](Say "STUDIO restore ok=$ok")
+}
+
 # Each brain behind the front door has its own expect flag. A deliberate GPU window removes the flag or holds the lock.
 $brains = @(
     @{ Name = 'ds4'; Port = 8315; Launcher = (Join-Path $Root 'serve\serve_ds4.ps1'); Grace = 240 },
@@ -178,7 +239,7 @@ function SuperviseBrains {
         Say "BRAIN $($b.Name) DOWN on :$($b.Port) -> relaunching"
         $brainStart[$b.Name] = Get-Date
         $brainMiss[$b.Name] = 0
-        Start-Process powershell -WindowStyle Hidden -ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $b.Launcher) + @($b.Extra | Where-Object { $_ }))
+        Start-Process powershell -NoNewWindow -ArgumentList (@('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $b.Launcher) + @($b.Extra | Where-Object { $_ }))
     }
 }
 
@@ -187,10 +248,19 @@ if (-not (Test-Path $flagUp)) {
 }
 $script:glmRefusedAt = $null
 $doorWaitSaid = $false
+if (-not $GlmRevive) { [void](Say 'v4 start: GLM auto-revival OFF (GLM loads on demand through the selector); Studio/DeepSeek via restore.ps1; :8310 via frontdoor_8310.cmd') }
+$windowSaid = $false
 do {
+    if (WindowActive) {
+        if (-not $windowSaid) { [void](Say 'GPU test window active (WINDOW.lock) -> watching only'); $windowSaid = $true }
+        if ($Once) { break }
+        Start-Sleep 10; continue
+    }
+    if ($windowSaid) { [void](Say 'GPU test window over -> supervising again'); $windowSaid = $false }
+    if (-not $GlmOnly) { SuperviseStudio }
     # 2026-11-07: brains first, then the front door. The door cannot start without a backend, and Revive used to
     # hold the loop 600 s on it before GLM was even tried.
-    if (-not $NoGlm) {
+    if ($GlmRevive -and -not $NoGlm) {
         $glmExpected = Test-Path $glmFlag
         if ($glmExpected -and -not (Test-Path (Join-Path $Root 'engine\glm\GPU_EXCLUSIVE.lock')) -and -not (HealthyGlm) -and -not (BootingGlm)) {
             [void](ReviveGlm)
