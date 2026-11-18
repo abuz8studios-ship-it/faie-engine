@@ -1,0 +1,4 @@
+{
+    "cwd":  "C:\\Program Files\\Python311",
+    "cmd":  "\"C:\\Program Files\\Python311\\python.exe\" C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\serve\\faie_control_server.py --port 8340 --dist C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\studio\\dist --registry C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\registry\\gpu_profiles.json --memory-cli C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\tools\\faie_memory.py --memory-checkpoint C:\\Users\\wirec\\Documents\\Codex\\2026-11-16\\re\\outputs\\FAIE-Studio\\registry\\semantic_memory\\demo"
+}

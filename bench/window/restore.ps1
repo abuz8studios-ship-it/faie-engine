@@ -14,13 +14,21 @@ if (-not $studio) {
   Get-CimInstance Win32_Process | ? { $_.CommandLine -match 'selector_window\.json' } | % { taskkill /PID $_.ProcessId /T /F | Out-Null }
   Start-Sleep 3
   $j = Get-Content "$RunDir\studio_cmdline.json" -Raw | ConvertFrom-Json
-  $r = Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = $j.cmd; CurrentDirectory = $j.cwd}
+  # 12:55 fix: under conhost --headless (no Windows Terminal window to close; a closed/Ctrl+C'd console killed :8310 at 12:31:59)
+  $r = Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = "conhost.exe --headless $($j.cmd)"; CurrentDirectory = $j.cwd}
   L "Studio relaunched pid $($r.ProcessId) rc $($r.ReturnValue)"; $studioPid = $r.ProcessId
 } else { $studioPid = $studio[0].OwningProcess; L "Studio already up pid $studioPid" }
 $h = $null; $end = (Get-Date).AddMinutes(6)
 do { Start-Sleep 5; try { $h = (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8350/health -TimeoutSec 5).Content | ConvertFrom-Json } catch { $h = $null } } until (($h -and $h.state -eq 'ready' -and $h.active_model) -or (Get-Date) -gt $end)
 L "selector: $($h.state) $($h.active_model) pid $($h.model_pid)"; $ready = Get-Date -Format o
 $body = '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"What is 17 times 23? Answer with just the number."}],"max_tokens":64,"temperature":0}'
+# front door :8310 (not part of the Studio tree): start it headless if it is down; logs rotated by rename, never deleted
+if (-not (Get-NetTCPConnection -State Listen -LocalPort 8310 -ErrorAction SilentlyContinue)) {
+  $st = Get-Date -Format yyyyMMdd_HHmmss
+  foreach ($n in 'fn_server.out.log', 'fn_server.err.log') { $f = "E:\ABU\FAIE2\serve\logs\$n"; if (Test-Path $f) { Move-Item $f ($f -replace '\.log$', ".$st.log") } }
+  $fr = Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine = 'conhost.exe --headless cmd.exe /c E:\ABU\FAIE2\bench\window\frontdoor_8310.cmd'; CurrentDirectory = 'E:\ABU\FAIE2\serve'}
+  L "front door :8310 was down - started headless (conhost pid $($fr.ProcessId))"; Start-Sleep 5
+}
 $ans = $null; for ($i = 0; $i -lt 3 -and -not $ans; $i++) { try { $resp = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8310/v1/chat/completions -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 240; $ans = ($resp.Content | ConvertFrom-Json).choices[0].message.content } catch { L "smoke err $_"; Start-Sleep 10 } }
 $smokeAt = Get-Date -Format o; L "DeepSeek via :8310 answered '$ans'"
 $wk = $null; try { $wk = ((Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8340/api/studio/gpu-control -TimeoutSec 10).Content | ConvertFrom-Json).workers } catch { L "studio status err $_" }

@@ -1,0 +1,29 @@
+{
+    "why":  "after_1231_frontdoor_drop_b",
+    "studio_pid":  37768,
+    "selector_pid":  16524,
+    "selector_parent_pid":  37768,
+    "selector_ready":  "2026-11-18T12:51:24.4747366-05:00",
+    "active_model":  "deepseek-v4.1-flash",
+    "smoke_answer":  "391",
+    "smoke_at":  "2026-11-18T12:51:29.6519068-05:00",
+    "worker":  [
+                   {
+                       "id":  "78ed50fa8ab44f5c9323c6382d56e069",
+                       "profile_id":  "faie-model-selector",
+                       "pid":  16524,
+                       "gpu_uuids":  [
+                                         "GPU-fb33697c-5dda-d5b2-8e4d-81c9931a4b23",
+                                         "GPU-4fe3e37b-ed5d-e408-ccdf-df9057d77ae0"
+                                     ],
+                       "reserve_mib":  30000,
+                       "state":  "running",
+                       "started_at":  1795024188.203509,
+                       "error":  null,
+                       "endpoint_port":  8350,
+                       "model_id":  "deepseek-v4.1-flash",
+                       "label":  "FAIE selected model — exclusive resources"
+                   }
+               ],
+    "ok":  true
+}
