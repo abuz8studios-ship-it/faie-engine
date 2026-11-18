@@ -1,0 +1,1190 @@
+{
+ "generated": "2026-11-18 06:33:44 Eastern Standard Time",
+ "suites": {
+  "gsm8k": "GSM8K test (openai/gsm8k), first N, greedy, '#### <n>' answer",
+  "mmlu_pro": "MMLU-Pro (TIGER-Lab) fixed 280-item subset, 20/category, 10 options, round-robin over categories",
+  "humaneval": "HumanEval (openai), greedy pass@1, run against the official tests",
+  "mbpp": "MBPP sanitized test (google), greedy pass@1, run against the listed asserts",
+  "ifeval": "IFEval (google), lm-eval's official instruction checkers, strict",
+  "aime": "AIME 2024 + 2025 (HuggingFaceH4, MathArena), integer answer",
+  "speed": "single-stream decode tok/s, TTFT, prefill tok/s (~2k-token prompt), lanes 1/4/8 aggregate"
+ },
+ "board": [
+  {
+   "label": "smoke-test",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "gsm8k": {
+    "score": 0.0,
+    "n": 3,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.5615
+    ],
+    "ts": "2026-11-18 05:37:15"
+   },
+   "mmlu_pro": {
+    "score": 0.3333,
+    "n": 3,
+    "correct": 1,
+    "metric": "accuracy",
+    "ci": [
+     0.0615,
+     0.7923
+    ],
+    "ts": "2026-11-18 05:37:17"
+   },
+   "humaneval": {
+    "score": 0.6667,
+    "n": 3,
+    "correct": 2,
+    "metric": "pass@1",
+    "ci": [
+     0.2077,
+     0.9385
+    ],
+    "ts": "2026-11-18 05:37:22"
+   },
+   "mbpp": {
+    "score": 0.6667,
+    "n": 3,
+    "correct": 2,
+    "metric": "pass@1",
+    "ci": [
+     0.2077,
+     0.9385
+    ],
+    "ts": "2026-11-18 05:37:24"
+   },
+   "ifeval": {
+    "score": 0.3333,
+    "n": 3,
+    "correct": 1,
+    "metric": "prompt_strict",
+    "ci": [
+     0.0615,
+     0.7923
+    ],
+    "ts": "2026-11-18 05:37:41"
+   },
+   "aime": {
+    "score": 0.0,
+    "n": 3,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.5615
+    ],
+    "ts": "2026-11-18 05:37:54"
+   },
+   "speed": {
+    "single_decode_tps": 52.4,
+    "ttft_s": 0.039,
+    "prefill_tps": 356.6,
+    "lanes": {
+     "1": 19.08,
+     "4": 33.91
+    }
+   }
+  },
+  {
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "gsm8k": {
+    "score": 0.04,
+    "n": 50,
+    "correct": 2,
+    "metric": "accuracy",
+    "ci": [
+     0.011,
+     0.1346
+    ],
+    "ts": "2026-11-18 05:42:51"
+   },
+   "humaneval": {
+    "score": 0.62,
+    "n": 50,
+    "correct": 31,
+    "metric": "pass@1",
+    "ci": [
+     0.4815,
+     0.7414
+    ],
+    "ts": "2026-11-18 05:46:21"
+   },
+   "mbpp": {
+    "score": 0.54,
+    "n": 50,
+    "correct": 27,
+    "metric": "pass@1",
+    "ci": [
+     0.404,
+     0.6703
+    ],
+    "ts": "2026-11-18 05:47:45"
+   },
+   "ifeval": {
+    "score": 0.3,
+    "n": 50,
+    "correct": 15,
+    "metric": "prompt_strict",
+    "ci": [
+     0.191,
+     0.4375
+    ],
+    "ts": "2026-11-18 06:03:12"
+   },
+   "mmlu_pro": {
+    "score": 0.1,
+    "n": 70,
+    "correct": 7,
+    "metric": "accuracy",
+    "ci": [
+     0.0493,
+     0.1923
+    ],
+    "ts": "2026-11-18 06:05:07"
+   },
+   "aime": {
+    "score": 0.0,
+    "n": 15,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.2039
+    ],
+    "ts": "2026-11-18 06:13:19"
+   },
+   "speed": {
+    "single_decode_tps": 50.69,
+    "ttft_s": 0.109,
+    "prefill_tps": 579.5,
+    "lanes": {
+     "1": 51.16,
+     "4": 95.02
+    }
+   },
+   "elo": {
+    "rating": 993,
+    "games": 24
+   }
+  },
+  {
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "gsm8k": {
+    "score": 0.38,
+    "n": 50,
+    "correct": 19,
+    "metric": "accuracy",
+    "ci": [
+     0.2586,
+     0.5185
+    ],
+    "ts": "2026-11-18 05:45:47"
+   },
+   "humaneval": {
+    "score": 0.22,
+    "n": 50,
+    "correct": 11,
+    "metric": "pass@1",
+    "ci": [
+     0.1275,
+     0.3524
+    ],
+    "ts": "2026-11-18 05:48:00"
+   },
+   "mbpp": {
+    "score": 0.48,
+    "n": 50,
+    "correct": 24,
+    "metric": "pass@1",
+    "ci": [
+     0.348,
+     0.6149
+    ],
+    "ts": "2026-11-18 05:49:29"
+   },
+   "ifeval": {
+    "score": 0.28,
+    "n": 50,
+    "correct": 14,
+    "metric": "prompt_strict",
+    "ci": [
+     0.1747,
+     0.4167
+    ],
+    "ts": "2026-11-18 05:56:30"
+   },
+   "mmlu_pro": {
+    "score": 0.0714,
+    "n": 70,
+    "correct": 5,
+    "metric": "accuracy",
+    "ci": [
+     0.0309,
+     0.1566
+    ],
+    "ts": "2026-11-18 06:03:49"
+   },
+   "aime": {
+    "score": 0.0,
+    "n": 15,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.2039
+    ],
+    "ts": "2026-11-18 06:11:44"
+   },
+   "speed": {
+    "single_decode_tps": 52.88,
+    "ttft_s": 0.099,
+    "prefill_tps": 551.0,
+    "lanes": {
+     "1": 49.28,
+     "4": 96.06
+    }
+   },
+   "elo": {
+    "rating": 1022,
+    "games": 24
+   }
+  },
+  {
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "gsm8k": {
+    "score": 0.32,
+    "n": 50,
+    "correct": 16,
+    "metric": "accuracy",
+    "ci": [
+     0.2076,
+     0.4581
+    ],
+    "ts": "2026-11-18 05:46:16"
+   },
+   "humaneval": {
+    "score": 0.58,
+    "n": 50,
+    "correct": 29,
+    "metric": "pass@1",
+    "ci": [
+     0.4423,
+     0.7063
+    ],
+    "ts": "2026-11-18 05:50:49"
+   },
+   "mbpp": {
+    "score": 0.54,
+    "n": 50,
+    "correct": 27,
+    "metric": "pass@1",
+    "ci": [
+     0.404,
+     0.6703
+    ],
+    "ts": "2026-11-18 05:56:14"
+   },
+   "ifeval": {
+    "score": 0.2,
+    "n": 50,
+    "correct": 10,
+    "metric": "prompt_strict",
+    "ci": [
+     0.1124,
+     0.3304
+    ],
+    "ts": "2026-11-18 06:09:05"
+   },
+   "mmlu_pro": {
+    "score": 0.1429,
+    "n": 70,
+    "correct": 10,
+    "metric": "accuracy",
+    "ci": [
+     0.0795,
+     0.2434
+    ],
+    "ts": "2026-11-18 06:15:07"
+   },
+   "aime": {
+    "score": 0.0,
+    "n": 15,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.2039
+    ],
+    "ts": "2026-11-18 06:24:52"
+   },
+   "speed": {
+    "single_decode_tps": 51.6,
+    "ttft_s": 0.107,
+    "prefill_tps": 572.1,
+    "lanes": {
+     "1": 50.97,
+     "4": 95.66
+    }
+   },
+   "elo": {
+    "rating": 986,
+    "games": 24
+   }
+  },
+  {
+   "label": "abuz8-olive-0.5b-hammer-slerp [FAIE engine]",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "route": "FAIE dense worker CPU (faie_qwen35_gguf qwen2 path) (direct endpoint)",
+   "gsm8k": {
+    "score": 0.0,
+    "n": 20,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.1611
+    ],
+    "ts": "2026-11-18 05:51:53"
+   },
+   "mbpp": {
+    "score": 0.65,
+    "n": 20,
+    "correct": 13,
+    "metric": "pass@1",
+    "ci": [
+     0.4329,
+     0.8188
+    ],
+    "ts": "2026-11-18 05:54:15"
+   },
+   "speed": {
+    "single_decode_tps": 8.04,
+    "ttft_s": null,
+    "prefill_tps": null,
+    "lanes": {
+     "1": 7.59
+    }
+   }
+  },
+  {
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "gsm8k": {
+    "score": 0.06,
+    "n": 50,
+    "correct": 3,
+    "metric": "accuracy",
+    "ci": [
+     0.0206,
+     0.1622
+    ],
+    "ts": "2026-11-18 05:58:11"
+   },
+   "humaneval": {
+    "score": 0.24,
+    "n": 50,
+    "correct": 12,
+    "metric": "pass@1",
+    "ci": [
+     0.143,
+     0.3741
+    ],
+    "ts": "2026-11-18 06:10:48"
+   },
+   "mbpp": {
+    "score": 0.14,
+    "n": 50,
+    "correct": 7,
+    "metric": "pass@1",
+    "ci": [
+     0.0695,
+     0.2619
+    ],
+    "ts": "2026-11-18 06:13:41"
+   },
+   "aime": {
+    "score": 0.0,
+    "n": 15,
+    "correct": 0,
+    "metric": "accuracy",
+    "ci": [
+     0.0,
+     0.2039
+    ],
+    "ts": "2026-11-18 06:33:31"
+   }
+  }
+ ],
+ "elo": [
+  {
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "rating": 1022,
+   "games": 24
+  },
+  {
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "rating": 993,
+   "games": 24
+  },
+  {
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "rating": 986,
+   "games": 24
+  }
+ ],
+ "runs": [
+  {
+   "id": 1,
+   "ts": "2026-11-18 05:37:15",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 3,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.5615,
+   "wall_s": 2.4,
+   "gen_tokens": 161,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3}"
+  },
+  {
+   "id": 2,
+   "ts": "2026-11-18 05:37:17",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "mmlu_pro",
+   "n": 3,
+   "correct": 1,
+   "score": 0.3333,
+   "metric": "accuracy",
+   "ci_lo": 0.0615,
+   "ci_hi": 0.7923,
+   "wall_s": 1.5,
+   "gen_tokens": 55,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\mmlu_pro.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3}"
+  },
+  {
+   "id": 3,
+   "ts": "2026-11-18 05:37:22",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "humaneval",
+   "n": 3,
+   "correct": 2,
+   "score": 0.6667,
+   "metric": "pass@1",
+   "ci_lo": 0.2077,
+   "ci_hi": 0.9385,
+   "wall_s": 5.0,
+   "gen_tokens": 462,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\humaneval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3}"
+  },
+  {
+   "id": 4,
+   "ts": "2026-11-18 05:37:24",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "mbpp",
+   "n": 3,
+   "correct": 2,
+   "score": 0.6667,
+   "metric": "pass@1",
+   "ci_lo": 0.2077,
+   "ci_hi": 0.9385,
+   "wall_s": 2.5,
+   "gen_tokens": 176,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3}"
+  },
+  {
+   "id": 5,
+   "ts": "2026-11-18 05:37:41",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "ifeval",
+   "n": 3,
+   "correct": 1,
+   "score": 0.3333,
+   "metric": "prompt_strict",
+   "ci_lo": 0.0615,
+   "ci_hi": 0.7923,
+   "wall_s": 17.0,
+   "gen_tokens": 1513,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\ifeval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3, \"inst_strict\": 0.6}"
+  },
+  {
+   "id": 6,
+   "ts": "2026-11-18 05:37:54",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "aime",
+   "n": 3,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.5615,
+   "wall_s": 13.0,
+   "gen_tokens": 1506,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053713_smoke-test\\aime.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 3}"
+  },
+  {
+   "id": 7,
+   "ts": "2026-11-18 05:39:41",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "smoke-test",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 52.4,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 61.5,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_053839_smoke-test\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.04269500001100823, \"decode_tps\": 72.0626663731864, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 3.581517500017071, \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.03444979997584596, \"decode_tps\": 32.73593504070197, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 7.824699299992062, \"token_count_source\": \"usage\"}], \"single_decode_tps\": 52.4, \"ttft_short_s\": 0.039, \"prefill\": {\"ttft_s\": 5.40665680001257, \"decode_tps\": 15.289254344996882, \"completion_tokens\": 16, \"prompt_tokens\": 1928, \"wall_s\": 6.3883632000070065, \"token_count_source\": \"usage\"}, \"prefill_tps\": 356.6, \"lanes\": {\"1\": {\"aggregate_tps\": 19.08, \"wall_s\": 13.42, \"per_lane_decode_tps\": [19.2]}, \"4\": {\"aggregate_tps\": 33.91, \"wall_s\": 30.2, \"per_lane_decode_tps\": [8.5, 8.5, 8.5, 8.5]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 8,
+   "ts": "2026-11-18 05:42:51",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 50,
+   "correct": 2,
+   "score": 0.04,
+   "metric": "accuracy",
+   "ci_lo": 0.011,
+   "ci_hi": 0.1346,
+   "wall_s": 151.6,
+   "gen_tokens": 5840,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_abuz8-olive-0.5b-hammer-slerp\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 9,
+   "ts": "2026-11-18 05:45:47",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 50,
+   "correct": 19,
+   "score": 0.38,
+   "metric": "accuracy",
+   "ci_lo": 0.2586,
+   "ci_hi": 0.5185,
+   "wall_s": 327.1,
+   "gen_tokens": 11656,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_MadeAgents__Hammer2.0-0.5b\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 10,
+   "ts": "2026-11-18 05:46:16",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 50,
+   "correct": 16,
+   "score": 0.32,
+   "metric": "accuracy",
+   "ci_lo": 0.2076,
+   "ci_hi": 0.4581,
+   "wall_s": 356.3,
+   "gen_tokens": 12670,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_Qwen__Qwen2.5-0.5B-Instruct\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 11,
+   "ts": "2026-11-18 05:46:21",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "humaneval",
+   "n": 50,
+   "correct": 31,
+   "score": 0.62,
+   "metric": "pass@1",
+   "ci_lo": 0.4815,
+   "ci_hi": 0.7414,
+   "wall_s": 210.0,
+   "gen_tokens": 7413,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_abuz8-olive-0.5b-hammer-slerp\\humaneval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 12,
+   "ts": "2026-11-18 05:47:45",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mbpp",
+   "n": 50,
+   "correct": 27,
+   "score": 0.54,
+   "metric": "pass@1",
+   "ci_lo": 0.404,
+   "ci_hi": 0.6703,
+   "wall_s": 83.9,
+   "gen_tokens": 3438,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_abuz8-olive-0.5b-hammer-slerp\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 13,
+   "ts": "2026-11-18 05:48:00",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "humaneval",
+   "n": 50,
+   "correct": 11,
+   "score": 0.22,
+   "metric": "pass@1",
+   "ci_lo": 0.1275,
+   "ci_hi": 0.3524,
+   "wall_s": 133.2,
+   "gen_tokens": 5598,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_MadeAgents__Hammer2.0-0.5b\\humaneval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 14,
+   "ts": "2026-11-18 05:49:29",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mbpp",
+   "n": 50,
+   "correct": 24,
+   "score": 0.48,
+   "metric": "pass@1",
+   "ci_lo": 0.348,
+   "ci_hi": 0.6149,
+   "wall_s": 89.6,
+   "gen_tokens": 3026,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_MadeAgents__Hammer2.0-0.5b\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 15,
+   "ts": "2026-11-18 05:50:49",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "humaneval",
+   "n": 50,
+   "correct": 29,
+   "score": 0.58,
+   "metric": "pass@1",
+   "ci_lo": 0.4423,
+   "ci_hi": 0.7063,
+   "wall_s": 272.8,
+   "gen_tokens": 9234,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_Qwen__Qwen2.5-0.5B-Instruct\\humaneval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 16,
+   "ts": "2026-11-18 05:51:53",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp [FAIE engine]",
+   "base_url": "http://127.0.0.1:8393/v1",
+   "route": "FAIE dense worker CPU (faie_qwen35_gguf qwen2 path) (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 20,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.1611,
+   "wall_s": 147.9,
+   "gen_tokens": 1181,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054925_abuz8-olive-0.5b-hammer-slerp_FAIE_engine_\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 1}"
+  },
+  {
+   "id": 17,
+   "ts": "2026-11-18 05:54:15",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp [FAIE engine]",
+   "base_url": "http://127.0.0.1:8393/v1",
+   "route": "FAIE dense worker CPU (faie_qwen35_gguf qwen2 path) (direct endpoint)",
+   "suite": "mbpp",
+   "n": 20,
+   "correct": 13,
+   "score": 0.65,
+   "metric": "pass@1",
+   "ci_lo": 0.4329,
+   "ci_hi": 0.8188,
+   "wall_s": 142.3,
+   "gen_tokens": 1143,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054925_abuz8-olive-0.5b-hammer-slerp_FAIE_engine_\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 1}"
+  },
+  {
+   "id": 18,
+   "ts": "2026-11-18 05:56:14",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mbpp",
+   "n": 50,
+   "correct": 27,
+   "score": 0.54,
+   "metric": "pass@1",
+   "ci_lo": 0.404,
+   "ci_hi": 0.6703,
+   "wall_s": 325.0,
+   "gen_tokens": 6050,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_Qwen__Qwen2.5-0.5B-Instruct\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 19,
+   "ts": "2026-11-18 05:56:30",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "ifeval",
+   "n": 50,
+   "correct": 14,
+   "score": 0.28,
+   "metric": "prompt_strict",
+   "ci_lo": 0.1747,
+   "ci_hi": 0.4167,
+   "wall_s": 420.9,
+   "gen_tokens": 8349,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_MadeAgents__Hammer2.0-0.5b\\ifeval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1024, \"workers\": 2, \"inst_strict\": 0.3684}"
+  },
+  {
+   "id": 20,
+   "ts": "2026-11-18 05:58:11",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "gsm8k",
+   "n": 50,
+   "correct": 3,
+   "score": 0.06,
+   "metric": "accuracy",
+   "ci_lo": 0.0206,
+   "ci_hi": 0.1622,
+   "wall_s": 516.5,
+   "gen_tokens": 7619,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054935_abuz8-olive-0.63b-frankenmerge-v2\\gsm8k.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 21,
+   "ts": "2026-11-18 06:03:02",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp [FAIE engine]",
+   "base_url": "http://127.0.0.1:8393/v1",
+   "route": "FAIE dense worker CPU (faie_qwen35_gguf qwen2 path) (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 0.0,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 179.3,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060003_abuz8-olive-0.5b-hammer-slerp_FAIE_engine_\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 81.44077429999015, \"decode_tps\": null, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 81.44213789998321, \"token_count_source\": \"usage\"}, {\"ttft_s\": 53.43542360002175, \"decode_tps\": null, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 53.43637210002635, \"token_count_source\": \"usage\"}], \"single_decode_tps\": 0.0, \"ttft_short_s\": 67.438, \"prefill\": {\"ttft_s\": 9.649688900011824, \"decode_tps\": null, \"completion_tokens\": 16, \"prompt_tokens\": 1928, \"wall_s\": 9.650814499997068, \"token_count_source\": \"usage\"}, \"prefill_tps\": 199.8, \"lanes\": {\"1\": {\"aggregate_tps\": 6.79, \"wall_s\": 32.39, \"per_lane_decode_tps\": [0]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 22,
+   "ts": "2026-11-18 06:03:12",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "ifeval",
+   "n": 50,
+   "correct": 15,
+   "score": 0.3,
+   "metric": "prompt_strict",
+   "ci_lo": 0.191,
+   "ci_hi": 0.4375,
+   "wall_s": 927.0,
+   "gen_tokens": 20072,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_abuz8-olive-0.5b-hammer-slerp\\ifeval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1024, \"workers\": 2, \"inst_strict\": 0.4079}"
+  },
+  {
+   "id": 23,
+   "ts": "2026-11-18 06:03:49",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mmlu_pro",
+   "n": 70,
+   "correct": 5,
+   "score": 0.0714,
+   "metric": "accuracy",
+   "ci_lo": 0.0309,
+   "ci_hi": 0.1566,
+   "wall_s": 435.7,
+   "gen_tokens": 5254,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_055633_MadeAgents__Hammer2.0-0.5b\\mmlu_pro.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 24,
+   "ts": "2026-11-18 06:05:05",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp [FAIE engine]",
+   "base_url": "http://127.0.0.1:8393/v1",
+   "route": "FAIE dense worker CPU (faie_qwen35_gguf qwen2 path) (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 8.04,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 103.5,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060321_abuz8-olive-0.5b-hammer-slerp_FAIE_engine_\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": null, \"decode_tps\": 8.488511333757803, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 30.158409399999073, \"streamed\": false, \"rate_kind\": \"end-to-end (server does not stream)\", \"token_count_source\": \"usage\"}, {\"ttft_s\": null, \"decode_tps\": 7.588139095974911, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 33.73686179998913, \"streamed\": false, \"rate_kind\": \"end-to-end (server does not stream)\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 8.04, \"ttft_short_s\": null, \"rate_kind\": \"end-to-end (server does not stream)\", \"prefill\": {\"ttft_s\": null, \"decode_tps\": 1.6951339696138403, \"completion_tokens\": 16, \"prompt_tokens\": 1928, \"wall_s\": 9.438782000011997, \"streamed\": false, \"rate_kind\": \"end-to-end (server does not stream)\", \"token_count_source\": \"usage\"}, \"prefill_tps\": null, \"lanes\": {\"1\": {\"aggregate_tps\": 7.59, \"wall_s\": 28.98, \"per_lane_decode_tps\": [7.6]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 25,
+   "ts": "2026-11-18 06:05:07",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mmlu_pro",
+   "n": 70,
+   "correct": 7,
+   "score": 0.1,
+   "metric": "accuracy",
+   "ci_lo": 0.0493,
+   "ci_hi": 0.1923,
+   "wall_s": 113.7,
+   "gen_tokens": 1790,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060314_abuz8-olive-0.5b-hammer-slerp\\mmlu_pro.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 26,
+   "ts": "2026-11-18 06:09:05",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "ifeval",
+   "n": 50,
+   "correct": 10,
+   "score": 0.2,
+   "metric": "prompt_strict",
+   "ci_lo": 0.1124,
+   "ci_hi": 0.3304,
+   "wall_s": 771.4,
+   "gen_tokens": 13085,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054020_Qwen__Qwen2.5-0.5B-Instruct\\ifeval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1024, \"workers\": 2, \"inst_strict\": 0.3158}"
+  },
+  {
+   "id": 27,
+   "ts": "2026-11-18 06:10:48",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "humaneval",
+   "n": 50,
+   "correct": 12,
+   "score": 0.24,
+   "metric": "pass@1",
+   "ci_lo": 0.143,
+   "ci_hi": 0.3741,
+   "wall_s": 756.3,
+   "gen_tokens": 12127,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054935_abuz8-olive-0.63b-frankenmerge-v2\\humaneval.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 768, \"workers\": 2}"
+  },
+  {
+   "id": 28,
+   "ts": "2026-11-18 06:11:44",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "aime",
+   "n": 15,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.2039,
+   "wall_s": 474.7,
+   "gen_tokens": 11530,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060349_MadeAgents__Hammer2.0-0.5b\\aime.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1536, \"workers\": 2}"
+  },
+  {
+   "id": 29,
+   "ts": "2026-11-18 06:13:19",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "aime",
+   "n": 15,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.2039,
+   "wall_s": 491.6,
+   "gen_tokens": 14587,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060508_abuz8-olive-0.5b-hammer-slerp\\aime.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1536, \"workers\": 2}"
+  },
+  {
+   "id": 30,
+   "ts": "2026-11-18 06:13:41",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mbpp",
+   "n": 50,
+   "correct": 7,
+   "score": 0.14,
+   "metric": "pass@1",
+   "ci_lo": 0.0695,
+   "ci_hi": 0.2619,
+   "wall_s": 173.4,
+   "gen_tokens": 5120,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_054935_abuz8-olive-0.63b-frankenmerge-v2\\mbpp.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 31,
+   "ts": "2026-11-18 06:15:07",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "mmlu_pro",
+   "n": 70,
+   "correct": 10,
+   "score": 0.1429,
+   "metric": "accuracy",
+   "ci_lo": 0.0795,
+   "ci_hi": 0.2434,
+   "wall_s": 359.8,
+   "gen_tokens": 13365,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_060907_Qwen__Qwen2.5-0.5B-Instruct\\mmlu_pro.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 512, \"workers\": 2}"
+  },
+  {
+   "id": 32,
+   "ts": "2026-11-18 06:20:16",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 14.3,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 95.6,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_061840_abuz8-olive-0.5b-hammer-slerp\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.23977619997458532, \"decode_tps\": 14.419643693994807, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 17.92508249997627, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.07897740000043996, \"decode_tps\": 14.180852403586037, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 18.062371100008022, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 14.3, \"ttft_short_s\": 0.159, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 0.11678509999183007, \"decode_tps\": 11.768030466182015, \"completion_tokens\": 16, \"prompt_tokens\": 1928, \"wall_s\": 1.3920797999890056, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 16509.0, \"lanes\": {\"1\": {\"aggregate_tps\": 13.9, \"wall_s\": 18.42, \"per_lane_decode_tps\": [14.0]}, \"4\": {\"aggregate_tps\": 26.25, \"wall_s\": 39.01, \"per_lane_decode_tps\": [6.6, 6.6, 6.6, 6.6]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 33,
+   "ts": "2026-11-18 06:22:09",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 12.33,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 112.8,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_062016_MadeAgents__Hammer2.0-0.5b\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.19073520001256838, \"decode_tps\": 12.212140863145102, \"completion_tokens\": 256, \"prompt_tokens\": 37, \"wall_s\": 21.072380300000077, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.11484979998203926, \"decode_tps\": 12.440754201253018, \"completion_tokens\": 256, \"prompt_tokens\": 37, \"wall_s\": 20.61367550000432, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 12.33, \"ttft_short_s\": 0.153, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 7.542117100005271, \"decode_tps\": 10.65958377606002, \"completion_tokens\": 16, \"prompt_tokens\": 1918, \"wall_s\": 8.950249499990605, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 254.3, \"lanes\": {\"1\": {\"aggregate_tps\": 12.39, \"wall_s\": 20.67, \"per_lane_decode_tps\": [12.4]}, \"4\": {\"aggregate_tps\": 25.16, \"wall_s\": 40.7, \"per_lane_decode_tps\": [6.3, 6.3, 6.3, 6.3]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 34,
+   "ts": "2026-11-18 06:23:10",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 30.05,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 50.5,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_062219_abuz8-olive-0.5b-hammer-slerp\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.13386510001146235, \"decode_tps\": 31.56727978915354, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 8.212362099991878, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.16576619999250397, \"decode_tps\": 28.537905405746525, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 9.101487599982647, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 30.05, \"ttft_short_s\": 0.15, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 4.936523699987447, \"decode_tps\": 24.667457998203815, \"completion_tokens\": 16, \"prompt_tokens\": 1951, \"wall_s\": 5.54495899999165, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 395.2, \"lanes\": {\"1\": {\"aggregate_tps\": 28.13, \"wall_s\": 9.1, \"per_lane_decode_tps\": [28.5]}, \"4\": {\"aggregate_tps\": 56.56, \"wall_s\": 18.1, \"per_lane_decode_tps\": [14.4, 14.4, 14.4, 14.4]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 35,
+   "ts": "2026-11-18 06:24:52",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "aime",
+   "n": 15,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.2039,
+   "wall_s": 585.5,
+   "gen_tokens": 12789,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_061507_Qwen__Qwen2.5-0.5B-Instruct\\aime.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1536, \"workers\": 2}"
+  },
+  {
+   "id": 36,
+   "ts": "2026-11-18 06:32:09",
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "label": "Qwen__Qwen2.5-0.5B-Instruct",
+   "base_url": "http://127.0.0.1:8395/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 51.6,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 29.8,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_063140_Qwen__Qwen2.5-0.5B-Instruct\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.10628340000403114, \"decode_tps\": 51.79389895479297, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 5.029849800019292, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.10702389999642037, \"decode_tps\": 51.402162293387995, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 5.06810940001742, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 51.6, \"ttft_short_s\": 0.107, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 3.4103536999900825, \"decode_tps\": 47.1605868275373, \"completion_tokens\": 16, \"prompt_tokens\": 1951, \"wall_s\": 3.728689799987478, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 572.1, \"lanes\": {\"1\": {\"aggregate_tps\": 50.97, \"wall_s\": 5.02, \"per_lane_decode_tps\": [52.0]}, \"4\": {\"aggregate_tps\": 95.66, \"wall_s\": 10.7, \"per_lane_decode_tps\": [24.3, 24.3, 24.3, 24.5]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 37,
+   "ts": "2026-11-18 06:32:39",
+   "model": "MadeAgents__Hammer2.0-0.5b",
+   "label": "MadeAgents__Hammer2.0-0.5b",
+   "base_url": "http://127.0.0.1:8396/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 52.88,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 29.8,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_063210_MadeAgents__Hammer2.0-0.5b\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.10207480000099167, \"decode_tps\": 52.17690967951057, \"completion_tokens\": 256, \"prompt_tokens\": 37, \"wall_s\": 4.989536000008229, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.09501140000065789, \"decode_tps\": 53.580394282385484, \"completion_tokens\": 256, \"prompt_tokens\": 37, \"wall_s\": 4.85456229999545, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 52.88, \"ttft_short_s\": 0.099, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 3.5228201000136323, \"decode_tps\": 38.0654817639839, \"completion_tokens\": 16, \"prompt_tokens\": 1941, \"wall_s\": 3.9171198999974877, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 551.0, \"lanes\": {\"1\": {\"aggregate_tps\": 49.28, \"wall_s\": 5.19, \"per_lane_decode_tps\": [50.1]}, \"4\": {\"aggregate_tps\": 96.06, \"wall_s\": 10.66, \"per_lane_decode_tps\": [24.4, 24.4, 24.4, 24.4]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 38,
+   "ts": "2026-11-18 06:33:16",
+   "model": "abuz8-olive-0.5b-hammer-slerp",
+   "label": "abuz8-olive-0.5b-hammer-slerp",
+   "base_url": "http://127.0.0.1:8394/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "speed",
+   "n": 0,
+   "correct": null,
+   "score": 50.69,
+   "metric": "tok/s",
+   "ci_lo": null,
+   "ci_hi": null,
+   "wall_s": 30.0,
+   "gen_tokens": null,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_063246_abuz8-olive-0.5b-hammer-slerp\\speed.json",
+   "extra": "{\"single\": [{\"ttft_s\": 0.1003367000084836, \"decode_tps\": 49.99449668420486, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 5.201104000007035, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, {\"ttft_s\": 0.11806670000078157, \"decode_tps\": 51.384311487083174, \"completion_tokens\": 256, \"prompt_tokens\": 47, \"wall_s\": 5.080867399985436, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}], \"single_decode_tps\": 50.69, \"ttft_short_s\": 0.109, \"rate_kind\": \"decode\", \"prefill\": {\"ttft_s\": 3.36649619997479, \"decode_tps\": 43.43178256543412, \"completion_tokens\": 16, \"prompt_tokens\": 1951, \"wall_s\": 3.712101299985079, \"streamed\": true, \"rate_kind\": \"decode\", \"token_count_source\": \"usage\"}, \"prefill_tps\": 579.5, \"lanes\": {\"1\": {\"aggregate_tps\": 51.16, \"wall_s\": 5.0, \"per_lane_decode_tps\": [52.0]}, \"4\": {\"aggregate_tps\": 95.02, \"wall_s\": 10.78, \"per_lane_decode_tps\": [24.2, 24.2, 24.2, 24.5]}}, \"note\": \"decode tok/s = (completion_tokens-1)/(last chunk - first chunk); lanes aggregate includes prefill and is wall-clock; ignore_eos requested so lengths are equal where the server honours it\"}"
+  },
+  {
+   "id": 39,
+   "ts": "2026-11-18 06:33:31",
+   "model": "abuz8-olive-0.63b-frankenmerge-v2",
+   "label": "abuz8-olive-0.63b-frankenmerge-v2",
+   "base_url": "http://127.0.0.1:8397/v1",
+   "route": "llama.cpp b11960 CPU q8_0 (direct endpoint)",
+   "suite": "aime",
+   "n": 15,
+   "correct": 0,
+   "score": 0.0,
+   "metric": "accuracy",
+   "ci_lo": 0.0,
+   "ci_hi": 0.2039,
+   "wall_s": 241.9,
+   "gen_tokens": 12588,
+   "details": "E:\\ABU\\FAIE2\\lab\\runs\\20261118_062929_abuz8-olive-0.63b-frankenmerge-v2\\aime.json",
+   "extra": "{\"errors\": 0, \"max_tokens\": 1536, \"workers\": 2}"
+  }
+ ]
+}
