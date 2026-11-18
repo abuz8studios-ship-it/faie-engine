@@ -40,17 +40,23 @@ template <> __device__ __forceinline__ void deq8<T_Q4_K>(const uint8_t * b, int 
     const float d = h2f(b), dmin = h2f(b + 2);
     const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31;
     float sc, m; scale_min_k4(2 * c + hi, b + 4, sc, m);
-    const uint8_t * qs = b + 16 + c * 32 + l0;
-    #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = d * sc * ((qs[t] >> (4 * hi)) & 0xF) - dmin * m;
+    const uint2 u = *(const uint2 *) (b + 16 + c * 32 + l0);   // 8-byte aligned: blocks are 144 B, l0 % 8 == 0
+    const float ds = d * sc, dm = dmin * m;
+    const uint32_t lo = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, hi4 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((lo >> (8 * t)) & 0xF) - dm; v[t + 4] = ds * (float) ((hi4 >> (8 * t)) & 0xF) - dm; }
 }
 template <> __device__ __forceinline__ void deq8<T_Q5_K>(const uint8_t * b, int j0, float * v) {  // d dmin sc[12] qh[32] qs[128]
     const float d = h2f(b), dmin = h2f(b + 2);
     const int c = j0 >> 6, w = j0 & 63, hi = w >= 32, l0 = w & 31, k = 2 * c + hi;
     float sc, m; scale_min_k4(k, b + 4, sc, m);
-    const uint8_t * qh = b + 16 + l0, * qs = b + 48 + c * 32 + l0;
-    #pragma unroll
-    for (int t = 0; t < 8; ++t) v[t] = d * sc * (((qs[t] >> (4 * hi)) & 0xF) | (((qh[t] >> k) & 1) << 4)) - dmin * m;
+    const uint2 h = *(const uint2 *) (b + 16 + l0), u = *(const uint2 *) (b + 48 + c * 32 + l0);   // 176 B blocks
+    const float ds = d * sc, dm = dmin * m;
+    const uint32_t q0 = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, q1 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
+    const uint32_t h0 = (h.x >> k) & 0x01010101u, h1 = (h.y >> k) & 0x01010101u;
+    const uint32_t a0 = q0 | (h0 << 4), a1 = q1 | (h1 << 4);
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((a0 >> (8 * t)) & 0x1F) - dm; v[t + 4] = ds * (float) ((a1 >> (8 * t)) & 0x1F) - dm; }
 }
 template <> __device__ __forceinline__ void deq8<T_Q6_K>(const uint8_t * b, int j0, float * v) {  // ql[128] qh[64] sc[16] d
     const float d = h2f(b + 208); const int8_t * sc = (const int8_t *) (b + 192);
@@ -73,11 +79,13 @@ template <> __device__ __forceinline__ void deq8<T_Q3_K>(const uint8_t * b, int 
     }
 }
 template <> __device__ __forceinline__ void deq8<T_IQ4_XS>(const uint8_t * b, int j0, float * v) {  // d sh(u16) sl[4] qs[128]
-    const float d = h2f(b); const uint16_t sh = *(const uint16_t *) (b + 2); const uint8_t * sl = b + 4, * qs = b + 8;
+    const float d = h2f(b); const uint16_t sh = *(const uint16_t *) (b + 2); const uint8_t * sl = b + 4;
     const int j = j0 >> 5, t0 = j0 & 31;
     const float dl = d * (float) ((int) (((sl[j >> 1] >> (4 * (j & 1))) & 0xF) | (((sh >> (2 * j)) & 3) << 4)) - 32);
-    #pragma unroll
-    for (int t = 0; t < 8; ++t) { const int u = t0 + t; v[t] = dl * g_skv[(qs[j * 16 + (u & 15)] >> (4 * (u >> 4))) & 0xF]; }
+    const uint2 u = *(const uint2 *) (b + 8 + j * 16 + (t0 & 15));   // 136 B blocks: 8-byte aligned
+    const int sft = 4 * (t0 >> 4);
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = dl * g_skv[(u.x >> (8 * t + sft)) & 0xF]; v[t + 4] = dl * g_skv[(u.y >> (8 * t + sft)) & 0xF]; }
 }
 template <> __device__ __forceinline__ void deq8<T_IQ3_XXS>(const uint8_t * b, int j0, float * v) {  // d qs[64] ss(u32)[8]
     const float d = h2f(b); const uint8_t * qs = b + 2; const uint8_t * ap = b + 66 + 4 * (j0 >> 5);  // 98-byte blocks: only 2-byte aligned, read bytewise
@@ -127,6 +135,66 @@ template <> struct Fmt<T_IQ3_S>   { enum { QK = 256, BB = 110 }; };
 template <> struct Fmt<T_IQ2_XS>  { enum { QK = 256, BB = 74 }; };
 template <> struct Fmt<T_IQ2_S>   { enum { QK = 256, BB = 82 }; };
 
+
+// Per-super-block header preload for the heavy formats (one 16 B / 8 B load per row per super-block instead of
+// several byte loads per 8 values). deqw<T>(b, hdr, w, q, v) == deq8<T>(b, w * 32 + 8 * q, v) value for value.
+template <int T> struct QHdr { };
+template <> struct QHdr<T_Q4_K> { uint4 h; };
+template <> struct QHdr<T_Q5_K> { uint4 h; uint2 qh; };
+template <> struct QHdr<T_IQ4_XS> { uint2 h; };
+__device__ __forceinline__ uint32_t qm_byte(const uint4 & h, int i) {   // i is a compile-time constant after unrolling
+    const uint32_t w = i < 4 ? h.x : i < 8 ? h.y : i < 12 ? h.z : h.w;
+    return (w >> (8 * (i & 3))) & 0xFF;
+}
+template <int T> __device__ __forceinline__ void load_hdr(const uint8_t * b, int q, QHdr<T> & H) { }
+template <> __device__ __forceinline__ void load_hdr<T_Q4_K>(const uint8_t * b, int q, QHdr<T_Q4_K> & H) { H.h = *(const uint4 *) b; }
+template <> __device__ __forceinline__ void load_hdr<T_Q5_K>(const uint8_t * b, int q, QHdr<T_Q5_K> & H) {
+    H.h = *(const uint4 *) b; H.qh = *(const uint2 *) (b + 16 + 8 * q);
+}
+template <> __device__ __forceinline__ void load_hdr<T_IQ4_XS>(const uint8_t * b, int q, QHdr<T_IQ4_XS> & H) { H.h = *(const uint2 *) b; }
+
+// scale/min of sub-block j (0..7) from the 12 scale bytes at header bytes 4..15 (same as scale_min_k4)
+__device__ __forceinline__ void qm_sm_k4(const uint4 & h, int j, float & sc, float & m) {
+    if (j < 4) { sc = qm_byte(h, 4 + j) & 63; m = qm_byte(h, 8 + j) & 63; }
+    else { sc = (qm_byte(h, 8 + j) & 0xF) | ((qm_byte(h, j) >> 6) << 4); m = (qm_byte(h, 8 + j) >> 4) | ((qm_byte(h, 4 + j) >> 6) << 4); }
+}
+__device__ __forceinline__ float qm_h2f(uint32_t bits16) { __half_raw r; r.x = (unsigned short) bits16; return __half2float(__half(r)); }
+
+template <int T> __device__ __forceinline__ void deqw(const uint8_t * b, const QHdr<T> & H, int w, int q, float * v) {
+    deq8<T>(b, w * 32 + 8 * q, v);
+}
+template <> __device__ __forceinline__ void deqw<T_Q4_K>(const uint8_t * b, const QHdr<T_Q4_K> & H, int w, int q, float * v) {
+    const float d = qm_h2f(H.h.x & 0xFFFF), dmin = qm_h2f(H.h.x >> 16);
+    float sc, m; qm_sm_k4(H.h, w, sc, m);
+    const int hi = w & 1;
+    const uint2 u = *(const uint2 *) (b + 16 + (w >> 1) * 32 + 8 * q);
+    const float ds = d * sc, dm = dmin * m;
+    const uint32_t lo = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, hi4 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((lo >> (8 * t)) & 0xF) - dm; v[t + 4] = ds * (float) ((hi4 >> (8 * t)) & 0xF) - dm; }
+}
+template <> __device__ __forceinline__ void deqw<T_Q5_K>(const uint8_t * b, const QHdr<T_Q5_K> & H, int w, int q, float * v) {
+    const float d = qm_h2f(H.h.x & 0xFFFF), dmin = qm_h2f(H.h.x >> 16);
+    float sc, m; qm_sm_k4(H.h, w, sc, m);
+    const int hi = w & 1, k = w;
+    const uint2 u = *(const uint2 *) (b + 48 + (w >> 1) * 32 + 8 * q);
+    const float ds = d * sc, dm = dmin * m;
+    const uint32_t q0 = (u.x >> (4 * hi)) & 0x0F0F0F0Fu, q1 = (u.y >> (4 * hi)) & 0x0F0F0F0Fu;
+    const uint32_t a0 = q0 | (((H.qh.x >> k) & 0x01010101u) << 4), a1 = q1 | (((H.qh.y >> k) & 0x01010101u) << 4);
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = ds * (float) ((a0 >> (8 * t)) & 0x1F) - dm; v[t + 4] = ds * (float) ((a1 >> (8 * t)) & 0x1F) - dm; }
+}
+template <> __device__ __forceinline__ void deqw<T_IQ4_XS>(const uint8_t * b, const QHdr<T_IQ4_XS> & H, int w, int q, float * v) {
+    const float d = qm_h2f(H.h.x & 0xFFFF);
+    const uint32_t sh = H.h.x >> 16, slb = (H.h.y >> (8 * (w >> 1))) & 0xFF;
+    const float dl = d * (float) ((int) (((slb >> (4 * (w & 1))) & 0xF) | (((sh >> (2 * w)) & 3) << 4)) - 32);
+    const int t0 = 8 * q;
+    const uint2 u = *(const uint2 *) (b + 8 + w * 16 + (t0 & 15));
+    const int sft = 4 * (t0 >> 4);
+#pragma unroll
+    for (int t = 0; t < 4; ++t) { v[t] = dl * g_skv[(u.x >> (8 * t + sft)) & 0xF]; v[t + 4] = dl * g_skv[(u.y >> (8 * t + sft)) & 0xF]; }
+}
+
 __device__ __forceinline__ void qm_mma(float d[4], const uint32_t a[4], const uint32_t b[2]) {
     asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 {%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, "
                  "{%0,%1,%2,%3};\n"
@@ -164,11 +232,12 @@ __global__ void __launch_bounds__(QM_NW * 32) k_qmma(const uint8_t * __restrict_
         }
         const uint8_t * b0 = R0 + (size_t) sb * S, * b1 = R1 + (size_t) sb * S;
         const __half * xb = x16 + (size_t) sb * 256 + 8 * q;
-#pragma unroll 4
+        QHdr<T> H0, H1;
+        load_hdr<T>(b0, q, H0); load_hdr<T>(b1, q, H1);
+#pragma unroll
         for (int w = 0; w < 8; ++w) {
-            const int j0 = w * 32 + 8 * q;
             float v0[8], v1[8];
-            if (QK == 256) { deq8<T>(b0, j0, v0); deq8<T>(b1, j0, v1); }
+            if (QK == 256) { deqw<T>(b0, H0, w, q, v0); deqw<T>(b1, H1, w, q, v1); }
             else { deq8<T>(b0 + w * BB, 8 * q, v0); deq8<T>(b1 + w * BB, 8 * q, v1); }
             __half2 h0[4], h1[4];
 #pragma unroll

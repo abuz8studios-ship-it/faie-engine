@@ -2840,6 +2840,40 @@ static int load_f32(Engine & e, const std::string & name, size_t n, float ** out
 }
 
 // Load Q6_K tensors with equal cols, concatenated by rows, in the tensor-core tile layout.
+static int load_q6_repacked(Engine & e, const std::vector<std::string> & names, int cols, const std::vector<int> & rows, Q6 & q) {
+    const int nb = cols / 256;
+    int total = 0;
+    for (int r : rows) {
+        if (r % 16) FAIL(names[0] + ": rows not a multiple of 16");
+        total += r;
+    }
+    uint8_t * d = nullptr;
+    if (dalloc(e, &d, (size_t) total * nb * Q6K_BYTES)) return -1;
+    int row0 = 0;
+    for (size_t i = 0; i < names.size(); ++i) {
+        auto it = e.gguf.tensors.find(names[i]);
+        if (it == e.gguf.tensors.end()) FAIL("missing tensor " + names[i]);
+        const GTensor & t = it->second;
+        if (t.type != GGML_TYPE_Q6_K) FAIL(names[i] + " is not Q6_K (type " + std::to_string(t.type) + ")");
+        if ((int) t.ne[0] != cols || (int) t.ne[1] != rows[i]) FAIL(names[i] + " has unexpected shape");
+        if (t.nbytes != (size_t) rows[i] * (cols / 256) * Q6K_BYTES) FAIL(names[i] + ": byte size mismatch");
+        if (t.nbytes > e.stage_bytes) {
+            if (e.stage) cudaFree(e.stage);
+            CK(cudaMalloc(&e.stage, t.nbytes));
+            e.stage_bytes = t.nbytes;
+        }
+        CK(cudaMemcpy(e.stage, t.host, t.nbytes, cudaMemcpyHostToDevice));
+        const size_t nthr = (size_t) rows[i] / 16 * nb * 32;
+        k_q6k_repack_mma<<<(unsigned) ((nthr + 255) / 256), 256>>>(e.stage, d + (size_t) row0 / 16 * nb * Q6T_BYTES, rows[i], nb);
+        CK(cudaGetLastError());
+        row0 += rows[i];
+    }
+    q.w = d;
+    q.rows = total;
+    q.cols = cols;
+    return 0;
+}
+
 // Keep original GGUF blocks; each concatenation component can have a different quant type.
 static int load_q6_group(Engine & e, const std::vector<std::string> & names, int cols, const std::vector<int> & rows, Q6 & q) {
     if (names.size() > 4 || names.size() != rows.size() || cols % 256) FAIL("bad mixed group");
@@ -3112,6 +3146,12 @@ static void gemm_n(bool q8, const Q6 & q, const __half * x16, const SegList & sl
 // one launch over a row-concatenated Q6 group; parts = {rows, output} in concatenation order
 static void gemv_seg(const Engine & e, const Q6 & q, std::initializer_list<std::pair<int, float *>> parts, int nt,
                      bool accumulate, cudaStream_t s) {
+    if (!q.nparts) {   // repacked Q6_K (LM head): the original engine path
+
+    if (nt > MAXT) gemm_n(false, q, e.x16, make_segs(parts), nt, accumulate, s);
+    else gemv4(e, false, q, e.x16, make_segs(parts), nt, accumulate, s);
+        return;
+    }
     // Every loader component must coincide with one output segment (same as original concatenation callers).
     auto it = parts.begin();
     if ((int)parts.size() != q.nparts) { fprintf(stderr, "qmix segment mismatch\n"); abort(); }
@@ -3353,7 +3393,7 @@ FAIE2_API int faie2_load(const char * path, int max_ctx) {
         if (load_q6_group(*e, {p + "ffn_down.weight"}, FF, {D}, w.ffn_down)) return -1;
     }
     if (load_f32(*e, "output_norm.weight", D, &e->out_norm)) return -1;
-    if (load_q6_group(*e, {"output.weight"}, D, {VOCAB}, e->lm_head)) return -1;
+    if (load_q6_repacked(*e, {"output.weight"}, D, {VOCAB}, e->lm_head)) return -1;   // Q6_K in both files: original fast path
     e->tok_type = e->gguf.tensors.at("token_embd.weight").type;
     { int qk, bb; if (qm_block_info(e->tok_type, qk, bb)) FAIL("unsupported embedding type"); }
     if (load_raw(*e, e->gguf, "token_embd.weight", e->tok_type, &e->tok_dev)) return -1;
