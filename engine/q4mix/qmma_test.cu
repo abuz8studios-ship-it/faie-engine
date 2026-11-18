@@ -51,3 +51,26 @@ API int faie_qembed_test(int type, const uint8_t * tok, size_t tok_bytes, int n,
     cudaFree(dt); cudaFree(di); cudaFree(dx);
     return rc ? -5 : (cudaGetLastError() ? -4 : 0);
 }
+
+// DRAM read ceiling for comparison: every byte of W read once with 16-byte loads (grid-stride), result XOR-folded.
+__global__ void k_read(const uint4 * __restrict__ p, size_t n, uint32_t * out) {
+    uint32_t a = 0;
+    for (size_t i = blockIdx.x * (size_t) blockDim.x + threadIdx.x; i < n; i += (size_t) gridDim.x * blockDim.x) {
+        const uint4 v = __ldcs(p + i); a ^= v.x ^ v.y ^ v.z ^ v.w;
+    }
+    if (a == 0x9e3779b9u) out[0] = a;
+}
+API int faie_read_test(size_t bytes, int iters, int blocks, float * ms) {
+    int copies = (int) ((256ull << 20) / bytes) + 1; if (copies > 64) copies = 64;
+    uint8_t * d; uint32_t * o;
+    if (cudaMalloc(&d, bytes * copies) || cudaMalloc(&o, 4)) return -2;
+    cudaMemset(d, 1, bytes * copies);
+    cudaEvent_t a, e; cudaEventCreate(&a); cudaEventCreate(&e);
+    k_read<<<blocks, 256>>>((const uint4 *) d, bytes / 16, o);
+    cudaEventRecord(a);
+    for (int i = 0; i < iters; ++i) k_read<<<blocks, 256>>>((const uint4 *) (d + (size_t) (i % copies) * bytes), bytes / 16, o);
+    cudaEventRecord(e); cudaEventSynchronize(e);
+    float t = 0; cudaEventElapsedTime(&t, a, e); *ms = t / iters;
+    cudaFree(d); cudaFree(o);
+    return cudaGetLastError() ? -4 : 0;
+}
