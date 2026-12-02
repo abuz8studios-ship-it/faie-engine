@@ -128,3 +128,4 @@ Mixed-context isolated/concurrent equality16/16eachrepeat,32concurrent/64total g
 - Added FAIE dense Qwen3 safetensors worker and public Hugging Face metadata commands, preserving exclusive selection.
 
 - Added dense qwen35 GGUF text execution to the FAIE worker; mixed-precision GGUF block decoding, recurrent state and attention, shape-driven layer placement.
+- 2026-12-02 long-context levers: Ornith llama-server on :8011 stopped (Ahmad OK). Qwen :8300 (host-KV DLL, 262144) measured twice: code 288.5/291.0 tok/s, thinking prose 149.4/149.3; '/no_think' is ignored, use enable_thinking:false. Cause: kvalloc() puts all KV in mapped host RAM. Read all donors (nothing run): docs/LONG_CONTEXT_LEVERS_2026-12-02.md, bar = MegaCapybara published Qwen3.8-27B 1x5090 262K in VRAM 372 (Large) to 537 (Tiny). Next: VMM-grown VRAM KV + our kv_q8 into the Qwen DLL. No engine code changed.
